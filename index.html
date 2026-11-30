@@ -1014,6 +1014,18 @@
     const id = idFoto(p.foto);
     return id ? "https://lh3.googleusercontent.com/d/" + id + "=w" + ancho : p.foto;
   }
+  // Vista pública: si el programa "Fotos Shoetam" ya dejó solo los tenis, se usa esa foto (no se vuelve a limpiar).
+  // El panel de admin sigue con urlFoto (la original, con letra y tallas).
+  const urlsYaLimpias = new Set();
+  function urlFotoVista(p, ancho) {
+    if (!p.fotoLimpia) return urlFoto(p, ancho);
+    const u = "https://lh3.googleusercontent.com/d/" + p.fotoLimpia + "=w" + ancho;
+    urlsYaLimpias.add(u);
+    return u;
+  }
+  function urlRespaldoVista(p, ancho) {
+    return p.fotoLimpia ? "https://drive.google.com/thumbnail?id=" + p.fotoLimpia + "&sz=w" + ancho : urlFotoRespaldo(p, ancho);
+  }
   function urlFotoRespaldo(p, ancho) {
     const id = idFoto(p.foto);
     return id ? "https://drive.google.com/thumbnail?id=" + id + "&sz=w" + ancho : p.foto;
@@ -1195,8 +1207,9 @@
   }, true);
   // <img> lista para limpiar: si ya se limpió antes, se usa directo
   function imgFoto(src, alt, extra) {
-    const hecha = CONFIG.LIMPIAR_FOTOS ? fotosLimpias.get(src) : undefined;
     const attrs = extra || "";
+    if (urlsYaLimpias.has(src)) return `<img class="js-limpiar" data-limpia="1" src="${esc(src)}" alt="${esc(alt)}" ${attrs}>`;
+    const hecha = CONFIG.LIMPIAR_FOTOS ? fotosLimpias.get(src) : undefined;
     if (hecha !== undefined) return `<img class="js-limpiar" data-limpia="1" src="${esc(hecha || src)}" alt="${esc(alt)}" ${attrs}>`;
     return `<img class="js-limpiar cargando"${CONFIG.LIMPIAR_FOTOS ? ' crossorigin="anonymous"' : ""} src="${esc(src)}" alt="${esc(alt)}" ${attrs}>`;
   }
@@ -1394,7 +1407,7 @@
     $("tdiaAntes").textContent = p.esOferta ? fmt(p.precioBase) : "";
     $("tdiaAhora").textContent = fmt(p.precio);
     $("tdiaAhorro").textContent = (p.esOferta ? `Ahorrás ${fmt(p.precioBase - p.precio)} · ` : "") + (p.tallas.length ? "Tallas " + formatearTallas(p.tallas, "–") : "Tallas por confirmar");
-    $("tdiaFoto").innerHTML = imgFoto(urlFoto(p, 600), `Tenis ${p.marca} ${p.codigo}`, `data-alt="${esc(urlFotoRespaldo(p, 600))}" fetchpriority="high"`);
+    $("tdiaFoto").innerHTML = imgFoto(urlFotoVista(p, 600), `Tenis ${p.marca} ${p.codigo}`, `data-alt="${esc(urlRespaldoVista(p, 600))}" fetchpriority="high"`);
     relojTenisDia();
   }
   function relojTenisDia() {
@@ -1427,7 +1440,7 @@
     const alt = `Tenis ${p.marca} ${p.codigo}${p.color ? ", color " + p.color : ""}`;
     return `<article class="card" data-id="${esc(p.id)}">
       <div class="card-open" role="button" tabindex="0" data-abrir="${esc(p.id)}" aria-label="Ver ${esc(p.marca)} ${esc(p.codigo)}">
-        <div class="photo">${imgFoto(urlFoto(p, 400), alt, `data-alt="${esc(urlFotoRespaldo(p, 400))}" ${prioridad === true ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"`)}${badgeHTML(p)}${pill}</div>
+        <div class="photo">${imgFoto(urlFotoVista(p, 400), alt, `data-alt="${esc(urlRespaldoVista(p, 400))}" ${prioridad === true ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"`)}${badgeHTML(p)}${pill}</div>
         <div class="card-body">
           <div class="pills"><span class="pill">${esc(p.marca)}</span><span class="pill pill-2">${esc(p.estilo)}</span></div>
           <strong>${esc(p.codigo)}</strong>
@@ -1546,10 +1559,10 @@
     if (!p) return;
     detalle = p;
     estProd(p).v = (estProd(p).v || 0) + 1;
-    const foto = $("mFoto"), srcFoto = urlFoto(p, 1000), hecha = CONFIG.LIMPIAR_FOTOS ? fotosLimpias.get(srcFoto) : undefined;
+    const foto = $("mFoto"), srcFoto = urlFotoVista(p, 1000), hecha = urlsYaLimpias.has(srcFoto) ? "" : CONFIG.LIMPIAR_FOTOS ? fotosLimpias.get(srcFoto) : undefined;
     foto.classList.add("js-limpiar");
     delete foto.dataset.limpia;
-    foto.dataset.alt = urlFotoRespaldo(p, 1000);
+    foto.dataset.alt = urlRespaldoVista(p, 1000);
     if (hecha !== undefined) { foto.dataset.limpia = "1"; foto.removeAttribute("crossorigin"); foto.classList.remove("cargando"); foto.src = hecha || srcFoto; }
     else { if (CONFIG.LIMPIAR_FOTOS) foto.setAttribute("crossorigin", "anonymous"); foto.classList.add("cargando"); foto.src = srcFoto; }
     foto.alt = `Tenis ${p.marca} ${p.codigo}${p.color ? ", color " + p.color : ""}`;
@@ -1609,7 +1622,7 @@
     const lista = candidatos.slice(0, 8);
     $("mSimilares").hidden = !lista.length;
     $("mSimilaresFila").innerHTML = lista.map(o => `<button type="button" class="mini" data-sim="${esc(o.id)}">
-        <div class="mini-foto">${imgFoto(urlFoto(o, 240), "Tenis " + o.marca + " " + o.codigo, `data-alt="${esc(urlFotoRespaldo(o, 240))}" loading="lazy"`)}</div>
+        <div class="mini-foto">${imgFoto(urlFotoVista(o, 240), "Tenis " + o.marca + " " + o.codigo, `data-alt="${esc(urlRespaldoVista(o, 240))}" loading="lazy"`)}</div>
         <strong>${fmt(o.precio)}</strong><span class="meta">${esc(o.marca)}</span></button>`).join("");
   }
   $("mSimilaresFila").addEventListener("click", e => { const b = e.target.closest("[data-sim]"); if (b) abrirDetalle(b.dataset.sim); });
@@ -1631,7 +1644,7 @@
     const f = detalle && carrito.find(x => x.id === detalle.id);
     if (f) { f.talla = $("mTalla").value; guardarCarrito(); }
   });
-  $("mFoto").addEventListener("click", () => detalle && abrirFoto($("mFoto").dataset.limpia === "1" ? $("mFoto").src : urlFoto(detalle, 1600), urlFotoRespaldo(detalle, 1600), $("mFoto").alt));
+  $("mFoto").addEventListener("click", () => detalle && abrirFoto($("mFoto").dataset.limpia === "1" ? $("mFoto").src : urlFotoVista(detalle, 1600), urlRespaldoVista(detalle, 1600), $("mFoto").alt));
 
   $("mPedir").addEventListener("click", e => {
     if (!detalle) return;
@@ -1726,7 +1739,7 @@
     $("btnVaciarCarrito").hidden = !items.length;
     $("carritoLista").innerHTML = items.map(({ f, p }) => `
       <div class="cart-item" data-id="${esc(p.id)}">
-        <div class="cart-thumb">${imgFoto(urlFoto(p, 200), "Tenis " + p.marca + " " + p.codigo, `data-alt="${esc(urlFotoRespaldo(p, 200))}" loading="lazy"`)}</div>
+        <div class="cart-thumb">${imgFoto(urlFotoVista(p, 200), "Tenis " + p.marca + " " + p.codigo, `data-alt="${esc(urlRespaldoVista(p, 200))}" loading="lazy"`)}</div>
         <div class="cart-details">
           <strong>${esc(p.marca)} · ${esc(p.codigo)}</strong>
           <span style="font-weight:700;color:${p.esOferta ? "var(--rojo)" : "#1d7f79"}">${fmt(p.precio)}</span>
