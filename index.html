@@ -3,12 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Catálogo Shoetam · Tenis por pedido en Costa Rica</title>
-<meta name="description" content="Catálogo Shoetam: tenis por pedido. Apartás con ₡10.000 y cancelás al recibir. Envío gratis a todo Costa Rica.">
-<meta property="og:title" content="Catálogo Shoetam">
-<meta property="og:description" content="Tenis por pedido. Apartás con ₡10.000 y cancelás al recibir. Envío gratis a todo Costa Rica.">
+<title>Shoetam · Tenis por pedido en Costa Rica | Apartá con ₡10.000</title>
+<meta name="description" content="Tenis por pedido en Costa Rica. Apartás con ₡10.000 por SINPE Móvil y el resto lo pagás al recibir. Entrega gratis en Cartago y San José, y envío gratis por Correos a todo el país.">
+<!-- Si algún día cambiás el link de la página (por ejemplo a un dominio propio), cambialo también en estas 4 líneas -->
+<link rel="canonical" href="https://kot7816.github.io/CatalogoShoetam/">
+<meta property="og:url" content="https://kot7816.github.io/CatalogoShoetam/">
+<meta property="og:image" content="https://kot7816.github.io/CatalogoShoetam/shoetam-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:title" content="Shoetam · Tenis por pedido en Costa Rica">
+<meta property="og:description" content="Apartás con ₡10.000 y el resto lo pagás al recibir. Envío gratis a todo Costa Rica.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CR">
+<meta property="og:site_name" content="Shoetam">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Shoetam","url":"https://kot7816.github.io/CatalogoShoetam/","logo":"https://kot7816.github.io/CatalogoShoetam/shoetam-og.jpg","description":"Tenis por pedido en Costa Rica. Apartás con ₡10.000 y pagás el resto al recibir.","areaServed":"CR","sameAs":["https://instagram.com/shoetam.cr"],"contactPoint":{"@type":"ContactPoint","telephone":"+506-7234-6922","contactType":"sales","areaServed":"CR","availableLanguage":"es"}}
+</script>
 <meta name="theme-color" content="#2BA8A0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232BA8A0'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='white'%3Es%3C/text%3E%3Ccircle cx='52' cy='12' r='8' fill='%23FF7A59' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,6 +42,12 @@
   button{cursor:pointer}
   img{display:block;max-width:100%;height:auto}
   [hidden]{display:none !important}
+  .ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+  .ico-fill{fill:currentColor;stroke:none}
+  .ico-sm{width:13px;height:13px;vertical-align:-2px;stroke-width:2.6}
+  .tag .ico,.confianza .ico,.nota .ico{color:#1d7f79}
+  .confianza li{display:flex;gap:8px;align-items:flex-start}
+  .confianza .ico{margin-top:1px}
   .wrap{max-width:1200px;margin:0 auto;padding:0 16px;width:100%}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -72,9 +89,45 @@
   .timer-box{display:inline-flex;align-items:center;background:rgba(255,255,255,.9);padding:3px 10px;border-radius:999px;font-weight:700;font-variant-numeric:tabular-nums}
 
   .hero{padding:24px 0 16px;text-align:center}
-  .hero h1{font-size:26px;margin-bottom:12px}
+  .hero h1{font-size:26px;margin-bottom:8px}
+  .hero .sub{margin:0 auto 14px;max-width:560px;color:var(--texto2);font-size:15px}
+  .hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+  .hero-cta .btn{min-height:46px;padding:10px 20px;font-size:15px}
+  #catalogo{scroll-margin-top:130px}
+  .mi-talla{margin:14px 0 2px}
+  .mi-talla-tit{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+  .mi-talla .chip{min-width:48px}
+  .tdia{margin:4px 0 20px}
+  .tdia-card{display:grid;grid-template-columns:42% 1fr;gap:14px;align-items:center;background:#fff;border:1.5px solid #bceae6;border-radius:var(--radio);box-shadow:var(--sombra);overflow:hidden;padding:0 14px 0 0}
+  .tdia-foto{aspect-ratio:1/1;background:var(--gris);overflow:hidden;cursor:pointer}
+  .tdia-foto img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+  .tdia-foto img.cargando{opacity:0}
+  .tdia-info{display:grid;gap:4px;padding:12px 0}
+  .tdia-et{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#1d7f79;flex-wrap:wrap}
+  .tdia-info h2{font-size:17px}
+  .tdia-precio{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .tdia-precio s{color:#8795a1;font-size:13px}
+  .tdia-precio b{font-size:22px;color:var(--rojo)}
+  .tdia-info small{color:var(--texto2);font-size:12px}
+  .tdia-info .btn{justify-self:start;margin-top:4px}
+  @media (min-width:640px){.tdia-card{grid-template-columns:260px 1fr;gap:22px}.tdia-info h2{font-size:20px}}
+  .club{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--carbon);color:#fff;border-radius:var(--radio);padding:18px 18px;margin:24px 0}
+  .club h2{font-size:18px;margin-bottom:4px}
+  .club p{margin:0;font-size:14px;color:#cbd5e0;max-width:520px}
+  .resenas{margin:8px 0 24px}
+  .resenas h2{font-size:18px;margin-bottom:12px;text-align:center}
+  .resenas-lista{display:grid;gap:10px}
+  .resena{background:#fff;border:1px solid var(--gris2);border-radius:var(--radio);padding:14px 16px;box-shadow:var(--sombra);margin:0}
+  .resena p{margin:0 0 6px;font-size:14px}
+  .resena footer{background:none;padding:0;margin:0;text-align:left;font-size:12px;color:var(--texto2)}
   .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
   .tag{background:var(--gris);border-radius:999px;padding:6px 12px;font-size:13px}
+  @media (max-width:639px){
+    .tags{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin:0 -16px;padding:2px 16px 6px}
+    .tags::-webkit-scrollbar{display:none}
+    .tag{flex:0 0 auto;white-space:nowrap}
+  }
+  .steps .nota{margin-top:12px}
   .tag a{color:var(--carbon);font-weight:700}
   .tag.clottam{background:#e6f6f5;border:1px solid #bceae6;color:#176d67}
   .nota{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px;margin:12px auto 0;max-width:760px;font-size:12px;color:#475569}
@@ -114,8 +167,14 @@
   .card{background:#fff;border-radius:var(--radio);box-shadow:var(--sombra);overflow:hidden;position:relative;display:flex;flex-direction:column}
   .card-open{display:flex;flex-direction:column;flex:1;cursor:pointer;outline-offset:-3px}
   .card-open:active{transform:scale(.99)}
-  .photo{position:relative;aspect-ratio:4/5;background:var(--gris);overflow:hidden}
-  .photo img{width:100%;height:100%;object-fit:cover}
+  .photo{position:relative;aspect-ratio:1/1;background:var(--gris);overflow:hidden}
+  .photo::before{content:"";position:absolute;inset:0;background:var(--gris2);animation:pulso 1.4s ease-in-out infinite}
+  .photo img{position:relative;width:100%;height:100%;object-fit:cover;transition:opacity .35s ease,transform .45s ease}
+  .photo img.cargando{opacity:0}
+  @media (hover:hover){.card:hover .photo img{transform:scale(1.04)}}
+  .tallas-pill{position:absolute;left:8px;bottom:8px;z-index:2;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(255,255,255,.94);color:var(--carbon);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  .tallas-pill.tuya{background:var(--turquesa)}
+  .ahorro{font-size:11px;font-weight:700;color:var(--rojo)}
   .badge{position:absolute;top:8px;left:8px;background:var(--coral);color:#fff;font-size:11px;font-weight:600;padding:4px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.15);z-index:2}
   .badge.oferta{background:var(--rojo)}
   .badge.nuevo{background:var(--turquesa);color:var(--carbon)}
@@ -161,7 +220,24 @@
   .modal.open{display:flex}
   .sheet{background:#fff;width:100%;max-width:640px;max-height:92vh;max-height:92dvh;overflow-y:auto;border-radius:24px 24px 0 0;padding:16px 18px 28px;position:relative}
   .sheet-close{position:sticky;top:6px;float:right;z-index:30;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--borde);background:rgba(255,255,255,.95);font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.12);margin-bottom:-40px}
-  .sheet .big{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radio);background:var(--gris);cursor:zoom-in}
+  .sheet .big{width:100%;height:auto;min-height:220px;max-height:62vh;max-height:62dvh;object-fit:contain;border-radius:var(--radio);background:var(--gris);cursor:zoom-in;transition:opacity .3s}
+  .sheet .big.cargando{opacity:0}
+  .sizeblock select.sr{width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;pointer-events:none}
+  .tallas-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;border-radius:14px;padding:2px}
+  .tallas-chips.falta{box-shadow:0 0 0 3px rgba(229,62,62,.25)}
+  .talla-chip{min-width:52px;min-height:46px;border-radius:12px;border:1.5px solid var(--borde);background:#fff;font-weight:700;font-size:15px}
+  .talla-chip[aria-pressed="true"]{background:var(--turquesa);border-color:var(--turquesa)}
+  .confianza{list-style:none;margin:2px 0 0;padding:10px 14px;display:grid;gap:5px;width:100%;max-width:360px;text-align:left;font-size:13px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px}
+  .info{grid-template-columns:minmax(0,1fr)}
+  .similares{width:100%;min-width:0;text-align:left;margin-top:6px}
+  .similares h3{font-size:15px;margin:4px 0 8px}
+  .similares .fila{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+  .similares .fila::-webkit-scrollbar{display:none}
+  .mini{flex:0 0 116px;border:none;background:none;padding:0;text-align:left;font-size:12px;color:var(--carbon)}
+  .mini .mini-foto{width:116px;height:116px;border-radius:12px;overflow:hidden;background:var(--gris)}
+  .mini img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+  .mini img.cargando{opacity:0}
+  .mini strong{display:block;margin-top:4px;font-size:13px}
   .info{display:grid;gap:8px;margin-top:16px;text-align:center;justify-items:center}
   .info h2{font-size:19px}
   .info .price{font-size:22px}
@@ -173,7 +249,7 @@
   .pago-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:10px}
   .pago-row.total{font-weight:700;border-top:1px dashed var(--borde);padding-top:6px;margin-top:2px}
   .pago-badge{background:var(--turquesa);padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700}
-  .acciones-detalle{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:320px}
+  .acciones-detalle{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:360px;position:sticky;bottom:-28px;z-index:5;background:#fff;padding:10px 0 14px;box-shadow:0 -10px 14px -12px rgba(31,41,51,.35)}
   .acciones-detalle .btn-wa{grid-column:1/-1;min-height:48px;font-size:16px}
 
   .full{position:fixed;inset:0;background:rgba(15,23,42,.96);display:none;align-items:center;justify-content:center;z-index:300;padding:16px}
@@ -192,9 +268,15 @@
   .cart-details select.falta{border-color:var(--rojo);box-shadow:0 0 0 3px rgba(229,62,62,.18)}
   .resumen{background:var(--gris);border-radius:14px;padding:16px;margin-top:14px}
   .resumen .pago-row{font-size:14px}
+  .nota-adelanto{display:block;margin-top:8px;font-size:12px;color:var(--texto2)}
 
   .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--carbon);color:#fff;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:600;z-index:400;display:none;box-shadow:var(--sombra-lg);text-align:center;max-width:92vw}
   .toast.show{display:block}
+  body.con-barra .toast{bottom:86px}
+  .barra-carrito{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:560px;margin:0 auto;background:var(--carbon);color:#fff;border-radius:18px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:var(--sombra-lg);font-size:14px;font-weight:600}
+  .barra-carrito strong{font-weight:700}
+  body.modal-abierto .barra-carrito{display:none}
+  body.con-admin .barra-carrito{bottom:78px}
 
   /* LOGIN */
   .login-sheet{max-width:400px;text-align:center}
@@ -300,6 +382,42 @@
   .caja .adm-check{margin-top:0;font-size:15px}
   .caja .adm-check input{width:22px;height:22px;min-height:0;padding:0;flex:none}
   .presets{display:flex;gap:6px;flex-wrap:wrap}
+  .od-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+  .od-campos label{font-size:13px;font-weight:600;color:var(--texto2);display:grid;gap:4px;min-width:0}
+  .od-campos input{min-width:0;max-width:100%}
+  @media (max-width:639px){.od-campos{grid-template-columns:1fr}}
+  .od-resumen{background:#fff;border-radius:10px;padding:10px 12px;font-size:14px;border:1px solid var(--borde)}
+  .od-lista{display:grid;gap:8px}
+  .od-item{display:grid;grid-template-columns:28px 56px 1fr auto;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:8px;border:1px solid var(--borde)}
+  .od-item.falta{border-color:#dd6b20;background:#fffaf0}
+  .od-n{font-weight:700;color:var(--texto2);text-align:center}
+  .od-item img{width:56px;height:56px;object-fit:cover;border-radius:8px;background:var(--gris)}
+  .od-txt{font-size:13px;display:grid;gap:2px;min-width:0}
+  .od-txt small{color:var(--texto2)}
+  .od-txt .aviso{color:#c05621;font-weight:600}
+  .od-acc{display:flex;gap:4px}
+  .od-acc button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--borde);background:#fff;display:flex;align-items:center;justify-content:center;padding:0}
+  .od-acc .arriba .ico{transform:rotate(180deg)}
+  .od-botones{display:flex;gap:8px;flex-wrap:wrap}
+  .adm-tdia{border:1.5px dashed var(--borde);background:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;color:var(--texto2)}
+  .adm-tdia[aria-pressed="true"]{border-style:solid;border-color:var(--turquesa);background:#e6f6f5;color:#1d7f79}
+  .est-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+  .est-top select{min-height:40px;border-radius:10px;border:1.5px solid var(--borde);padding:6px 10px;background:#fff}
+  .est-nota{font-size:12px;color:var(--texto2)}
+  .est-embudo{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+  .est-paso{background:var(--gris);border-radius:12px;padding:12px}
+  .est-paso b{display:block;font-size:24px;line-height:1.1}
+  .est-paso span{font-size:12px;color:var(--texto2)}
+  .est-paso em{font-style:normal;font-size:12px;font-weight:700;color:#1d7f79}
+  .est-grid{display:grid;gap:12px}
+  .est-grid .caja{margin:0;align-content:start}
+  .barra{position:relative;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;padding:5px 8px;border-radius:8px;overflow:hidden;min-height:30px}
+  .barra i{position:absolute;left:0;top:0;bottom:0;background:#d7f0ee;border-radius:8px;z-index:0}
+  .barra span,.barra b{position:relative;z-index:1}
+  .barra span{display:flex;gap:8px;align-items:center;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .barra img{width:30px;height:30px;object-fit:cover;border-radius:6px;flex:none}
+  .barra small{color:var(--texto2)}
+  @media (min-width:640px){.est-embudo{grid-template-columns:repeat(4,1fr)}.est-grid{grid-template-columns:1fr 1fr}}
 
   @media (min-width:640px){
     .hide-mobile{display:inline}
@@ -325,6 +443,22 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-carrito" viewBox="0 0 24 24"><path d="M3 4h2.2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-camion" viewBox="0 0 24 24"><path d="M2 6.5h12v9.5H2zM14 9.5h4.2l3.3 3.4V16H14"/><circle cx="6" cy="17.6" r="1.8"/><circle cx="17.5" cy="17.6" r="1.8"/></symbol>
+  <symbol id="i-ubicacion" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-tienda" viewBox="0 0 24 24"><path d="M4.5 10.5V20h15v-9.5M3 10.5L4.8 5h14.4l1.8 5.5zM10 20v-5h4v5"/></symbol>
+  <symbol id="i-tarjeta" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></symbol>
+  <symbol id="i-etiqueta" viewBox="0 0 24 24"><path d="M3.5 12.5V4h8.5l9 9-8.5 8.5z"/><circle cx="8" cy="8.5" r="1.4"/></symbol>
+  <symbol id="i-compartir" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></symbol>
+  <symbol id="i-basura" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-abajo" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.4"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3a2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+</svg>
 
 <header class="top">
   <div class="wrap">
@@ -334,10 +468,10 @@
     </a>
     <div class="header-actions">
       <button class="btn btn-ghost btn-sm btn-cart-badge" id="btnCarrito" aria-label="Ver mi carrito de compras">
-        🛒 <span class="hide-mobile">Mi </span>Carrito <span class="badge-cnt" id="carritoCount" hidden>0</span>
+        <svg class="ico" aria-hidden="true"><use href="#i-carrito"/></svg> <span class="hide-mobile">Mi </span>Carrito <span class="badge-cnt" id="carritoCount" hidden>0</span>
       </button>
       <a class="btn btn-primary btn-sm" id="btnEscribinos" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
-        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1F2933" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+        <svg class="ico ico-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg>
         <span class="hide-mobile">Escribinos</span><span class="show-mobile">Chat</span>
       </a>
     </div>
@@ -345,44 +479,56 @@
 </header>
 
 <div class="banner">
-  <span>⏰ Próximo corte semanal: <strong id="bannerDia">viernes</strong>. Quedan:</span>
+  <span><svg class="ico" aria-hidden="true"><use href="#i-reloj"/></svg> Próximo corte: <strong><span id="bannerDia">sábado</span> <span class="js-hora-limite">10:00 a.m.</span></strong> · Quedan:</span>
   <span class="timer-box" id="timerBox">–</span>
 </div>
 
 <main class="wrap">
   <section class="hero" aria-labelledby="h-hero">
-    <h1 id="h-hero">Catálogo de Tenis por Pedido</h1>
-    <div class="tags">
-      <span class="tag">📍 Entrega gratis en Cartago centro y San José</span>
-      <span class="tag clottam">🏪 Retiro gratis en sucursal Clottam (Paraíso de Cartago) · <a id="linkMapsClottam" target="_blank" rel="noopener">Ver en Maps</a></span>
-      <span class="tag">📦 Envío gratis a todo Costa Rica por Correos</span>
-      <span class="tag">💬 Pedidos por WhatsApp</span>
-      <span class="tag" id="tagCalidad">🏷️ Calidad 1.1 · Réplicas, no originales</span>
+    <h1 id="h-hero">Tenis por pedido en Costa Rica</h1>
+    <p class="sub">Apartás con <b class="js-adelanto">₡10.000</b> y el resto lo pagás al recibir. Envío gratis a todo el país.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#catalogo" id="btnVerCatalogo">Ver los tenis <svg class="ico" aria-hidden="true"><use href="#i-abajo"/></svg></a>
+      <a class="btn btn-outline" id="btnHeroWa" target="_blank" rel="noopener"><svg class="ico ico-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg> Consultar por WhatsApp</a>
     </div>
-    <div class="nota">ℹ️ <strong>Sucursal Clottam:</strong> es un punto exclusivo para <strong>retirar pedidos previamente apartados</strong>; no hay inventario físico de tenis en la tienda.</div>
+    <div class="tags">
+      <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-ubicacion"/></svg> Entrega gratis en Cartago centro y San José</span>
+      <span class="tag clottam"><svg class="ico" aria-hidden="true"><use href="#i-tienda"/></svg> Retiro gratis en sucursal Clottam (Paraíso de Cartago) · <a id="linkMapsClottam" target="_blank" rel="noopener">Ver en Maps</a></span>
+      <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-camion"/></svg> Envío gratis a todo Costa Rica por Correos</span>
+      <span class="tag"><svg class="ico ico-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg> Pedidos por WhatsApp</span>
+      <span class="tag" id="tagCalidad"><svg class="ico" aria-hidden="true"><use href="#i-etiqueta"/></svg> Calidad 1.1 · Réplicas, no originales</span>
+    </div>
+  </section>
+
+  <section class="tdia" id="secTenisDia" aria-labelledby="h-tdia" hidden>
+    <div class="tdia-card">
+      <div class="tdia-foto" id="tdiaFoto"></div>
+      <div class="tdia-info">
+        <span class="tdia-et"><svg class="ico" aria-hidden="true"><use href="#i-reloj"/></svg> Tenis del día · termina en <b id="tdiaReloj">--</b></span>
+        <h2 id="h-tdia"></h2>
+        <div class="tdia-precio"><s id="tdiaAntes"></s><b id="tdiaAhora"></b></div>
+        <small id="tdiaAhorro"></small>
+        <button class="btn btn-primary btn-sm" id="tdiaVer">Ver tallas y pedir</button>
+      </div>
+    </div>
   </section>
 
   <section class="carousel-section" id="secCarousel" hidden>
     <div class="section-header">
-      <h2 id="carruselTitulo">🔥 Ofertas y Destacados de la Semana</h2>
+      <h2 id="carruselTitulo">Ofertas y Destacados de la Semana</h2>
       <small id="carruselSub"></small>
     </div>
     <div class="carousel-scroll" id="carouselList"></div>
   </section>
 
-  <section class="steps" aria-labelledby="h-steps">
-    <h2 id="h-steps">Cómo pedir en 3 pasos</h2>
-    <ol>
-      <li><span class="step-n">1</span><div><strong>Elegí tu modelo</strong><small>Mirá el catálogo, agregá tus pares al carrito o tocá el que te guste.</small></div></li>
-      <li><span class="step-n">2</span><div><strong>Apartá tu pedido</strong><small>Confirmamos disponibilidad y apartás con solo <span class="js-adelanto">₡10.000</span> por par.</small></div></li>
-      <li><span class="step-n">3</span><div><strong>Cancelás al recibir</strong><small>Cancelás el saldo al retirar en Clottam, en la entrega en Cartago/San José o antes del despacho por Correos.</small></div></li>
-    </ol>
-  </section>
-
   <nav aria-label="Marcas" class="brands"><div class="chips" id="chipsMarcas"></div></nav>
 
-  <section aria-labelledby="h-cat">
+  <section aria-labelledby="h-cat" id="catalogo">
     <h2 id="h-cat" class="sr">Catálogo</h2>
+    <div class="mi-talla" id="miTallaBox" hidden>
+      <span class="mi-talla-tit">¿Qué talla usás?</span>
+      <div class="chips" id="chipsTalla" aria-label="Elegí tu talla"></div>
+    </div>
     <div class="search">
       <label class="sr" for="buscar">Buscar por marca, color o código</label>
       <input id="buscar" type="search" placeholder="Buscar por marca, color o código" autocomplete="off">
@@ -399,13 +545,13 @@
         </select>
       </div>
       <div class="filter-checks">
-        <label class="row-check"><input type="checkbox" id="soloOfertas"> <strong>🔥 Solo ofertas</strong></label>
-        <label class="row-check" id="lblNuevos" hidden><input type="checkbox" id="soloNuevos"> <strong>✨ Solo nuevos</strong></label>
+        <label class="row-check"><input type="checkbox" id="soloOfertas"> <strong>Solo ofertas</strong></label>
+        <label class="row-check" id="lblNuevos" hidden><input type="checkbox" id="soloNuevos"> <strong>Solo nuevos</strong></label>
       </div>
     </div>
 
     <div class="notice" id="estadoConexion" hidden></div>
-    <div class="count" id="conteo" aria-live="polite">👟 Cargando catálogo de tenis...</div>
+    <div class="count" id="conteo" aria-live="polite">Cargando catálogo de tenis...</div>
     <div class="grid" id="grid">
       <div class="skeleton-card"><div class="skeleton-photo"></div><div class="skeleton-body"><div class="skeleton-line" style="width:40%"></div><div class="skeleton-line" style="width:75%"></div></div></div>
       <div class="skeleton-card"><div class="skeleton-photo"></div><div class="skeleton-body"><div class="skeleton-line" style="width:45%"></div><div class="skeleton-line" style="width:80%"></div></div></div>
@@ -416,6 +562,29 @@
     <div class="empty" id="vacio" hidden>No encontramos pares con esos filtros. Probá con otra opción.</div>
   </section>
 
+  <section class="club" id="secClub" aria-labelledby="h-club" hidden>
+    <div>
+      <h2 id="h-club">Club Shoetam en WhatsApp</h2>
+      <p>Los modelos nuevos de cada semana antes que nadie, el Tenis del día y las dinámicas del Club.</p>
+    </div>
+    <a class="btn btn-primary" id="btnClub" target="_blank" rel="noopener"><svg class="ico ico-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg> Unirme al Club</a>
+  </section>
+
+  <section class="steps" aria-labelledby="h-steps">
+    <h2 id="h-steps">Cómo pedir en 3 pasos</h2>
+    <ol>
+      <li><span class="step-n">1</span><div><strong>Elegí tu modelo</strong><small>Mirá el catálogo, agregá tus pares al carrito o tocá el que te guste.</small></div></li>
+      <li><span class="step-n">2</span><div><strong>Apartá tu pedido</strong><small>Confirmamos disponibilidad y apartás con solo <span class="js-adelanto">₡10.000</span> por par.</small></div></li>
+      <li><span class="step-n">3</span><div><strong>Pagás el resto al recibir</strong><small>Pagás el saldo al retirar en Clottam, en la entrega en Cartago/San José o antes del despacho por Correos.</small></div></li>
+    </ol>
+    <div class="nota"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg> <strong>Sucursal Clottam:</strong> es un punto exclusivo para <strong>retirar pedidos previamente apartados</strong>; no hay inventario físico de tenis en la tienda.</div>
+  </section>
+
+  <section class="resenas" id="secResenas" aria-labelledby="h-resenas" hidden>
+    <h2 id="h-resenas">Lo que dicen nuestros clientes</h2>
+    <div class="resenas-lista" id="resenasLista"></div>
+  </section>
+
   <section class="ask">
     <p><strong>¿No ves lo que buscás?</strong><br>Escribinos y te ayudamos a encontrarlo.</p>
     <a class="btn btn-wa" id="btnAsk" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
@@ -423,12 +592,12 @@
 
   <section class="faq" aria-labelledby="h-faq">
     <h2 id="h-faq">Preguntas frecuentes</h2>
-    <details class="q"><summary>¿Cómo funciona el pago y el apartado?</summary><p>Confirmamos disponibilidad. Apartás tu par con solo <span class="js-adelanto">₡10.000</span> por SINPE Móvil o transferencia. El saldo restante lo cancelás al recibir tu entrega personal o antes de despachar si es por Correos.</p></details>
-    <details class="q"><summary>¿Cuál es la fecha límite semanal?</summary><p>Cada semana, la fecha límite para apartar es el <span id="faqDia">viernes</span> a las 11:59 p.m. Lo que se aparte después entra en el pedido de la semana siguiente.</p></details>
+    <details class="q"><summary>¿Cómo funciona el pago y el apartado?</summary><p>Confirmamos disponibilidad. Apartás tu par con solo <span class="js-adelanto">₡10.000</span> por SINPE Móvil o transferencia. El saldo restante lo pagás al recibir tu entrega personal o antes de despachar si es por Correos.</p></details>
+    <details class="q"><summary>¿Cuál es la fecha límite semanal?</summary><p>Cada semana, la fecha límite para apartar es el <span id="faqDia">sábado</span> a las <span class="js-hora-limite">10:00 a.m.</span> Lo que se aparte después entra en el pedido de la semana siguiente.</p></details>
     <details class="q"><summary>¿Cómo pago?</summary><p>Por SINPE Móvil, transferencia o efectivo. El saldo se paga al recibir, o antes de despachar si es por Correos de Costa Rica.</p></details>
-    <details class="q"><summary>¿Dónde puedo retirar o recibir mi pedido?</summary><p>Tenés 3 opciones: entrega personal gratis en Cartago centro y San José (día y hora a coordinar); retiro gratis en la sucursal de Clottam en Paraíso de Cartago (solo entrega de pedidos previamente apartados); o envío gratis a todo el país por Correos de Costa Rica.</p></details>
+    <details class="q"><summary>¿Dónde puedo retirar o recibir mi pedido?</summary><p>Tenés 3 opciones: entrega personal gratis en Cartago centro y San José (día y hora a coordinar); retiro gratis en la sucursal de Clottam en Paraíso de Cartago (solo entrega de pedidos previamente apartados; tenés 7 días para retirarlo desde que te avisamos que está listo); o envío gratis a todo el país por Correos de Costa Rica.</p></details>
     <details class="q"><summary>¿Puedo hacer cambios?</summary><p>Solo por defecto de producto, dentro de 7 días de la entrega y con fotos del defecto.</p></details>
-    <details class="q"><summary>¿Puedo cancelar?</summary><p>El adelanto se reembolsa solo si el pedido aún no se apartó con el proveedor.</p></details>
+    <details class="q"><summary>¿Puedo anular mi pedido?</summary><p>Sí, mientras todavía no hayamos hecho el pedido al proveedor: en ese caso te devolvemos el adelanto completo. Una vez hecho el pedido al proveedor, el adelanto ya no se devuelve.</p></details>
     <details class="q"><summary>¿Qué calidad tienen?</summary><p>Réplicas calidad 1.1, no originales. Cada par se revisa antes de entregarse.</p></details>
   </section>
 </main>
@@ -445,7 +614,7 @@
 <!-- DETALLE DE PRODUCTO -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitulo">
   <div class="sheet">
-    <button class="sheet-close" data-cerrar="modal" aria-label="Cerrar">✕</button>
+    <button class="sheet-close" data-cerrar="modal" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
     <img class="big" id="mFoto" alt="" tabindex="0">
     <div class="info">
       <div class="pills"><span class="pill" id="mMarca"></span><span class="pill pill-2" id="mEstilo"></span></div>
@@ -455,16 +624,27 @@
       <div class="price-container price" style="justify-content:center"><span class="old-price" id="mOldPrice" hidden></span><span id="mPrecio"></span></div>
       <div class="pago-box">
         <div class="pago-row"><span>Adelanto para apartar:</span><span class="pago-badge js-adelanto">₡10.000</span></div>
-        <div class="pago-row total"><span>Cancelás al recibir:</span><span id="mSaldo" style="color:#1d7f79"></span></div>
+        <div class="pago-row total"><span>Pagás al recibir:</span><span id="mSaldo" style="color:#1d7f79"></span></div>
       </div>
       <div class="sizeblock">
-        <label for="mTalla">Elegí tu talla:</label>
-        <select id="mTalla"></select>
+        <label for="mTalla" id="mTallaLbl">Elegí tu talla:</label>
+        <div class="tallas-chips" id="mTallasChips" role="group" aria-labelledby="mTallaLbl"></div>
+        <select id="mTalla" class="sr" tabindex="-1" aria-hidden="true"></select>
       </div>
+      <ul class="confianza">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-camion"/></svg><span>Envío gratis a todo Costa Rica por Correos</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-ubicacion"/></svg><span>Entrega gratis en Cartago centro y San José</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tarjeta"/></svg><span>Apartás por SINPE Móvil o transferencia. Si anulás antes de que hagamos el pedido al proveedor, te devolvemos el adelanto</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-reloj"/></svg><span>Pedí antes del <span class="js-dia-limite">sábado</span> <span class="js-hora-limite">10:00 a.m.</span> para que entre en el pedido de esta semana</span></li>
+      </ul>
       <div class="acciones-detalle">
-        <button class="btn btn-ghost btn-sm" id="mCarrito">🛒 Agregar al carrito</button>
-        <button class="btn btn-ghost btn-sm" id="mCompartir">🔗 Compartir</button>
+        <button class="btn btn-ghost btn-sm" id="mCarrito"><svg class="ico" aria-hidden="true"><use href="#i-carrito"/></svg> Agregar al carrito</button>
+        <button class="btn btn-ghost btn-sm" id="mCompartir"><svg class="ico" aria-hidden="true"><use href="#i-compartir"/></svg> Compartir</button>
         <a class="btn btn-wa" id="mPedir" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      </div>
+      <div class="similares" id="mSimilares" hidden>
+        <h3>También te puede gustar</h3>
+        <div class="fila" id="mSimilaresFila"></div>
       </div>
     </div>
   </div>
@@ -474,22 +654,23 @@
 <div class="modal" id="modalCarrito" role="dialog" aria-modal="true" aria-labelledby="carritoTitulo">
   <div class="sheet">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:10px;border-bottom:1.5px solid var(--gris);gap:8px">
-      <h3 id="carritoTitulo" style="font-size:18px">🛒 Mi carrito</h3>
+      <h3 id="carritoTitulo" style="font-size:18px;display:flex;gap:8px;align-items:center"><svg class="ico" aria-hidden="true"><use href="#i-carrito"/></svg> Mi carrito</h3>
       <div style="display:flex;gap:8px;align-items:center">
         <button class="btn btn-outline btn-sm" id="btnVaciarCarrito" style="color:var(--rojo)" hidden>Vaciar</button>
-        <button class="btn btn-ghost btn-sm" data-cerrar="modalCarrito" aria-label="Cerrar">✕</button>
+        <button class="btn btn-ghost btn-sm" data-cerrar="modalCarrito" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
       </div>
     </div>
     <div id="carritoLista"></div>
     <div class="resumen" id="carritoResumen" hidden>
       <div class="pago-row"><span>Total de los pares:</span><strong id="carritoTotal">₡0</strong></div>
       <div class="pago-row"><span>Adelanto para apartar:</span><strong id="carritoAdelanto">₡0</strong></div>
-      <div class="pago-row total"><span>Cancelás al recibir:</span><strong id="carritoSaldo" style="color:#1d7f79">₡0</strong></div>
-      <a class="btn btn-wa" id="btnPedirCarrito" target="_blank" rel="noopener" style="margin-top:12px">📲 Pedir mi carrito por WhatsApp</a>
+      <div class="pago-row total"><span>Pagás al recibir:</span><strong id="carritoSaldo" style="color:#1d7f79">₡0</strong></div>
+      <small class="nota-adelanto">Si anulás antes de que hagamos el pedido al proveedor, te devolvemos el adelanto. Después ya no se devuelve.</small>
+      <a class="btn btn-wa" id="btnPedirCarrito" target="_blank" rel="noopener" style="margin-top:12px"><svg class="ico ico-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg> Pedir mi carrito por WhatsApp</a>
     </div>
     <div id="carritoVacio" style="text-align:center;padding:36px 16px;color:var(--texto2)">
       <p style="margin:0 0 10px">Tu carrito está vacío.</p>
-      <small>Tocá <b>🛒 Agregar al carrito</b> en cualquier par para pedir varios a la vez.</small>
+      <small>Tocá <b>Agregar al carrito</b> en cualquier par para pedir varios a la vez.</small>
     </div>
   </div>
 </div>
@@ -497,7 +678,7 @@
 <!-- FOTO AMPLIADA -->
 <div class="full" id="full" aria-label="Foto ampliada">
   <div class="full-box">
-    <button class="btn-full-cerrar" id="btnFullCerrar">✕ Cerrar foto</button>
+    <button class="btn-full-cerrar" id="btnFullCerrar"><svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg> Cerrar foto</button>
     <img id="fullImg" alt="">
     <small>Podés acercar con dos dedos</small>
   </div>
@@ -506,7 +687,7 @@
 <!-- ACCESO ADMIN -->
 <div class="modal" id="modalLogin" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
   <div class="sheet login-sheet">
-    <button class="sheet-close" data-cerrar="modalLogin" aria-label="Cerrar">✕</button>
+    <button class="sheet-close" data-cerrar="modalLogin" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
     <h3 id="loginTitle" style="margin-top:8px">Acceso de administrador</h3>
     <p style="font-size:14px;color:var(--texto2);margin:8px 0">Ingresá tu contraseña:</p>
     <form id="formLogin">
@@ -522,13 +703,15 @@
   <div class="sheet admin-sheet">
     <div class="adm-top">
       <div class="adm-titulo">
-        <h2 id="admTitle">⚙️ Panel de Shoetam</h2>
-        <button class="btn btn-ghost btn-sm" data-cerrar="modalAdmin">👁️ Ver como cliente</button>
+        <h2 id="admTitle">Panel de Shoetam</h2>
+        <button class="btn btn-ghost btn-sm" data-cerrar="modalAdmin">Ver como cliente</button>
       </div>
       <div class="adm-tabs" role="tablist">
-        <button class="adm-tab" role="tab" data-tab="tabModelos" aria-selected="true">👟 Modelos</button>
-        <button class="adm-tab" role="tab" data-tab="tabPrecios" aria-selected="false">💲 Precios por letra</button>
-        <button class="adm-tab" role="tab" data-tab="tabAjustes" aria-selected="false">🔧 Ajustes</button>
+        <button class="adm-tab" role="tab" data-tab="tabModelos" aria-selected="true">Modelos</button>
+        <button class="adm-tab" role="tab" data-tab="tabPrecios" aria-selected="false">Precios por letra</button>
+        <button class="adm-tab" role="tab" data-tab="tabOfertas" aria-selected="false">Ofertas</button>
+        <button class="adm-tab" role="tab" data-tab="tabEstadisticas" aria-selected="false">Estadísticas</button>
+        <button class="adm-tab" role="tab" data-tab="tabAjustes" aria-selected="false">Ajustes</button>
       </div>
     </div>
 
@@ -536,19 +719,19 @@
       <!-- MODELOS -->
       <div class="adm-pane" id="tabModelos">
         <div class="adm-toolbar">
-          <input type="search" id="admBuscar" placeholder="🔍 Buscar por marca, código o color" autocomplete="off">
+          <input type="search" id="admBuscar" placeholder="Buscar por marca, código o color" autocomplete="off">
           <select id="admFiltro">
-            <option value="pendientes">⏳ Pendientes (sin letra o sin tallas)</option>
-            <option value="automaticas">🤖 Letra leída de la foto (para revisar)</option>
-            <option value="sugerencias">🔎 Con sugerencia sin usar</option>
+            <option value="pendientes">Pendientes (sin letra o sin tallas)</option>
+            <option value="automaticas">Letra leída de la foto (para revisar)</option>
+            <option value="sugerencias">Con sugerencia sin usar</option>
             <option value="sinletra">Sin letra</option>
-            <option value="nuevos">✨ Nuevos de esta semana</option>
+            <option value="nuevos">Nuevos de esta semana</option>
             <option value="todos">Todos los modelos</option>
             <option value="visibles">Visibles en la web</option>
-            <option value="ocultos">🚫 Ocultos</option>
-            <option value="carrusel">⭐ En carrusel</option>
-            <option value="ofertas">🔥 En oferta</option>
-            <option value="cambiados">✏️ Con cambios sin guardar</option>
+            <option value="ocultos">Ocultos</option>
+            <option value="carrusel">En carrusel</option>
+            <option value="ofertas">En oferta</option>
+            <option value="cambiados">Con cambios sin guardar</option>
           </select>
           <select id="admMarca"><option value="">Todas las marcas</option></select>
         </div>
@@ -556,12 +739,12 @@
         <div class="adm-resumen">
           <span id="admResumen"></span>
           <span style="display:flex;gap:6px;flex-wrap:wrap">
-            <button class="btn btn-primary btn-sm" id="admUsarSug" hidden>✓ Usar las sugerencias de la lista</button>
-            <button class="btn btn-outline btn-sm" id="admColores" title="Mira la foto de cada modelo sin color y le pone el color principal">🎨 Detectar colores</button>
-            <button class="btn btn-outline btn-sm" id="admSelTodos">☑️ Elegir todos los de la lista</button>
+            <button class="btn btn-primary btn-sm" id="admUsarSug" hidden>Usar las sugerencias de la lista</button>
+            <button class="btn btn-outline btn-sm" id="admColores" title="Mira la foto de cada modelo sin color y le pone el color principal">Detectar colores</button>
+            <button class="btn btn-outline btn-sm" id="admSelTodos">Elegir todos los de la lista</button>
           </span>
         </div>
-        <div class="adm-tip">💡 Tocá la letra que dice la foto y escribí las tallas tal como aparecen (36-40 · 30 al 33 · 40/41/43). Con <b>Enter</b> pasás al siguiente. En computadora también podés tocar la letra en el teclado.</div>
+        <div class="adm-tip">Tocá la letra que dice la foto y escribí las tallas tal como aparecen (36-40 · 30 al 33 · 40/41/43). Con <b>Enter</b> pasás al siguiente. En computadora también podés tocar la letra en el teclado.</div>
 
         <div class="adm-lote" id="admLote" hidden>
           <div class="adm-lote-top"><strong id="loteCuenta">0 elegidos</strong><button class="btn btn-sm btn-ghost" id="loteQuitar">Quitar selección</button></div>
@@ -573,9 +756,9 @@
           <div class="adm-lote-fila">
             <button class="btn btn-ghost btn-sm" data-lote="Casual">Casual</button>
             <button class="btn btn-ghost btn-sm" data-lote="Deportiva">Deportiva</button>
-            <button class="btn btn-ghost btn-sm" data-lote="ocultar">🚫 Ocultar</button>
-            <button class="btn btn-ghost btn-sm" data-lote="mostrar">👁️ Mostrar</button>
-            <button class="btn btn-ghost btn-sm" data-lote="sinnuevo" id="loteSinNuevo">✨ Quitar "Nuevo"</button>
+            <button class="btn btn-ghost btn-sm" data-lote="ocultar">Ocultar</button>
+            <button class="btn btn-ghost btn-sm" data-lote="mostrar">Mostrar</button>
+            <button class="btn btn-ghost btn-sm" data-lote="sinnuevo" id="loteSinNuevo">Quitar "Nuevo"</button>
           </div>
         </div>
 
@@ -587,42 +770,79 @@
       <div class="adm-pane" id="tabPrecios" hidden>
         <p style="font-size:14px;color:var(--texto2);margin:0 0 14px">Precio base en colones de cada letra. Todos los modelos con esa letra cambian juntos. También podés editarlos en la hoja <b>Precios</b>.</p>
         <div class="price-table" id="admPrecios"></div>
-        <div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn btn-primary" id="btnGuardarPrecios">💾 Guardar precios</button></div>
+        <div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn btn-primary" id="btnGuardarPrecios">Guardar precios</button></div>
+      </div>
+
+      <!-- OFERTAS -->
+      <div class="adm-pane" id="tabOfertas" hidden>
+        <div class="caja" id="odCaja">
+          <h3>Tenis del día</h3>
+          <p>Cada día entre las fechas elegidas, un modelo de tu lista sale con descuento hasta la medianoche. La lista queda guardada: la activás cuando quieras.</p>
+          <label class="adm-check"><input type="checkbox" id="odActiva"> Activar el Tenis del día</label>
+          <div class="od-campos">
+            <label>Desde <input type="date" id="odInicio"></label>
+            <label>Hasta (vacío = sin fin) <input type="date" id="odFin"></label>
+            <label>Descuento (₡) <input type="number" id="odMonto" min="500" max="10000" step="500" inputmode="numeric"></label>
+          </div>
+          <div class="od-resumen" id="odResumen"></div>
+          <div class="od-lista" id="odLista"></div>
+          <div class="od-botones">
+            <button type="button" class="btn btn-outline btn-sm" id="odMasVistos">Agregar los 10 más vistos de la semana</button>
+            <button type="button" class="btn btn-outline btn-sm" id="odLimpiar">Quitar los que ya no están</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="odVaciar">Vaciar la lista</button>
+          </div>
+          <p>Para agregar un modelo: pestaña <b>Modelos</b> → botón <b>Tenis del día</b> en su tarjeta. Ojo: como el proveedor cambia todas las fotos cada semana, los modelos de semanas anteriores dejan de existir y se saltan solos.</p>
+          <div><button class="btn btn-primary btn-sm" id="odGuardar">Guardar</button></div>
+        </div>
+      </div>
+
+      <!-- ESTADÍSTICAS -->
+      <div class="adm-pane" id="tabEstadisticas" hidden>
+        <div class="est-top">
+          <select id="estPeriodo" aria-label="Período">
+            <option value="1">Esta semana</option>
+            <option value="4">Últimas 4 semanas</option>
+            <option value="12">Últimas 12 semanas</option>
+          </select>
+          <button type="button" class="btn btn-outline btn-sm" id="estRecargar">Actualizar</button>
+          <span class="est-nota">Sin datos personales. Tus visitas con sesión de admin no se cuentan.</span>
+        </div>
+        <div id="estCuerpo"><p class="adm-cargando">Abrí esta pestaña para ver los números.</p></div>
       </div>
 
       <!-- AJUSTES -->
       <div class="adm-pane" id="tabAjustes" hidden>
         <div class="caja">
-          <h3>✨ Etiqueta "Nuevo"</h3>
-          <label class="adm-check"><input type="checkbox" id="admMostrarNuevo"> Mostrar "✨ Nuevo" en los modelos que llegaron en los últimos 7 días</label>
+          <h3>Etiqueta "Nuevo"</h3>
+          <label class="adm-check"><input type="checkbox" id="admMostrarNuevo"> Mostrar "Nuevo" en los modelos que llegaron en los últimos 7 días</label>
           <p id="admNuevoInfo"></p>
-          <p>Como el proveedor cambia los nombres de todas las fotos cada semana, al actualizar con la carpeta nueva <b>todos</b> los modelos quedan como nuevos. Apagala para que ningún modelo diga "Nuevo". Para destacar solo algunos, poneles la insignia <b>✨ Nuevo Ingreso</b> (no depende de este interruptor). También podés quitarla de un modelo tocando su etiqueta ✨ Nuevo en el panel, o de varios con "Elegir" → ✨ Quitar "Nuevo".</p>
-          <div><button class="btn btn-primary btn-sm" id="btnGuardarNuevo">💾 Guardar</button></div>
+          <p>Como el proveedor cambia los nombres de todas las fotos cada semana, al actualizar con la carpeta nueva <b>todos</b> los modelos quedan como nuevos. Apagala para que ningún modelo diga "Nuevo". Para destacar solo algunos, poneles la insignia <b>Nuevo Ingreso</b> (no depende de este interruptor). También podés quitarla de un modelo tocando su etiqueta Nuevo en el panel, o de varios con "Elegir" → Quitar "Nuevo".</p>
+          <div><button class="btn btn-primary btn-sm" id="btnGuardarNuevo">Guardar</button></div>
         </div>
         <div class="caja">
-          <h3>🎯 Carrusel de portada</h3>
+          <h3>Carrusel de portada</h3>
           <div class="presets">
-            <button type="button" class="btn btn-outline btn-sm js-preset" data-t="🔥 Ofertas de la Semana" data-s="Precios especiales por tiempo limitado">🔥 Ofertas</button>
-            <button type="button" class="btn btn-outline btn-sm js-preset" data-t="✨ Nuevos Ingresos de la Semana" data-s="Modelos recién llegados disponibles para apartar">✨ Nuevos</button>
-            <button type="button" class="btn btn-outline btn-sm js-preset" data-t="⚡ Liquidación Especial" data-s="Últimos pares en precio de remate">⚡ Liquidación</button>
+            <button type="button" class="btn btn-outline btn-sm js-preset" data-t="Ofertas de la Semana" data-s="Precios especiales por tiempo limitado">Ofertas</button>
+            <button type="button" class="btn btn-outline btn-sm js-preset" data-t="Nuevos Ingresos de la Semana" data-s="Modelos recién llegados disponibles para apartar">Nuevos</button>
+            <button type="button" class="btn btn-outline btn-sm js-preset" data-t="Liquidación Especial" data-s="Últimos pares en precio de remate">Liquidación</button>
           </div>
           <label class="adm-lbl" for="admCarTitulo">Título</label>
           <input id="admCarTitulo" maxlength="120">
           <label class="adm-lbl" for="admCarSub">Subtítulo</label>
           <input id="admCarSub" maxlength="160">
-          <p>En el carrusel salen los modelos marcados con ⭐, los que tienen oferta y los de insignia "Nuevo Ingreso".</p>
-          <div><button class="btn btn-primary btn-sm" id="btnGuardarCarrusel">💾 Guardar carrusel</button></div>
+          <p>En el carrusel salen los modelos marcados para el carrusel, los que tienen oferta y los de insignia "Nuevo Ingreso".</p>
+          <div><button class="btn btn-primary btn-sm" id="btnGuardarCarrusel">Guardar carrusel</button></div>
         </div>
         <form class="caja" id="formClave">
-          <h3>🔐 Cambiar contraseña</h3>
+          <h3>Cambiar contraseña</h3>
           <input type="password" id="claveActual" placeholder="Contraseña actual" autocomplete="current-password" required>
           <input type="password" id="claveNueva" placeholder="Nueva contraseña (mínimo 10 caracteres)" autocomplete="new-password" minlength="10" required>
           <input type="password" id="claveNueva2" placeholder="Repetí la nueva contraseña" autocomplete="new-password" minlength="10" required>
-          <p>Al cambiarla se cierra la sesión en todos tus otros dispositivos. Si la olvidás, cambiala desde la hoja: menú 👟 Shoetam → 🔐 Cambiar contraseña del panel.</p>
+          <p>Al cambiarla se cierra la sesión en todos tus otros dispositivos. Si la olvidás, cambiala desde la hoja: menú Shoetam → Cambiar contraseña del panel.</p>
           <div><button class="btn btn-primary btn-sm" type="submit" id="btnCambiarClave">Actualizar contraseña</button></div>
         </form>
         <div class="caja">
-          <h3>🚪 Sesión</h3>
+          <h3>Sesión</h3>
           <p>Tu sesión dura 30 días en este dispositivo.</p>
           <div><button class="btn btn-outline btn-sm" id="btnSalirAdmin">Cerrar sesión</button></div>
         </div>
@@ -633,16 +853,21 @@
       <strong id="admCambiosTxt"></strong>
       <div style="display:flex;gap:8px">
         <button class="btn btn-ghost btn-sm" id="admDescartar">Descartar</button>
-        <button class="btn btn-primary" id="admGuardar">💾 Guardar y publicar</button>
+        <button class="btn btn-primary" id="admGuardar">Guardar y publicar</button>
       </div>
     </div>
   </div>
 </div>
 
 <div class="admin-bar" id="adminBar" hidden>
-  <span id="adminBarTxt">👑 Admin</span>
-  <button class="abrir" id="adminBarAbrir">⚙️ Abrir panel</button>
+  <span id="adminBarTxt">Admin</span>
+  <button class="abrir" id="adminBarAbrir">Abrir panel</button>
   <button class="salir" id="adminBarSalir" aria-label="Cerrar sesión de administrador">Salir</button>
+</div>
+
+<div class="barra-carrito" id="barraCarrito" hidden>
+  <span id="barraCarritoTxt">Tu carrito</span>
+  <button class="btn btn-primary btn-sm" id="barraCarritoBtn">Ver carrito →</button>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -657,10 +882,15 @@
     API_URL: "https://script.google.com/macros/s/AKfycbwbygyUe84eqysWe_hcibf_e5tuSzKMX_X7lZUNPlc6VBh53j0Ch36lnH33-i52K0ZP/exec",
     WHATSAPP: "50672346922",
     INSTAGRAM: "https://instagram.com/shoetam.cr",
+    // Link de invitación de tu comunidad o canal de WhatsApp (vacío = no se muestra la sección del Club)
+    LINK_CLUB: "",
+    // Resumen anónimo de cada visita para la pestaña Estadísticas del panel (false = no se manda nada)
+    ESTADISTICAS: true,
     MAPS_CLOTTAM: "https://www.google.com/maps/search/?api=1&query=Clottam+Paraiso+Cartago+Costa+Rica",
     MONTO_ADELANTO: 10000,
-    DIA_LIMITE: "viernes",
-    DIA_CORTE: 5, HORA_CORTE: 23, MINUTO_CORTE: 59,     // viernes 11:59 p.m., hora de Costa Rica
+    // Corte semanal: lo que se aparta antes del sábado 10:00 a.m. entra en el retiro de ese sábado
+    DIA_LIMITE: "sábado", HORA_LIMITE: "10:00 a.m.",
+    DIA_CORTE: 6, HORA_CORTE: 10, MINUTO_CORTE: 0,       // 0 = domingo … 6 = sábado, hora de Costa Rica
     MOSTRAR_CALIDAD: true,
     MARCAS_DESTACADAS: ["Nike", "Adidas", "New Balance", "Jordan", "Puma"],
     POR_PAGINA: 24,
@@ -671,7 +901,13 @@
     TALLAS_NINO: ["20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35"],
     CLAVE_CACHE: "shoetam_catalogo_v2",
     CLAVE_CARRITO: "shoetam_favoritos_v2", // mismo nombre que la "lista" de antes: así nadie pierde lo que ya tenía guardado
-    CLAVE_SESION: "shoetam_sesion_v2"
+    CLAVE_SESION: "shoetam_sesion_v2",
+    CLAVE_TALLA: "shoetam_mi_talla_v1",
+    // Borra de las fotos las etiquetas blancas del proveedor (letra de precio y tallas). false = mostrar las fotos tal cual.
+    LIMPIAR_FOTOS: true,
+    // Opiniones reales de clientes (si está vacío no se muestra la sección). Ejemplo:
+    // { texto: "Me llegaron rapidísimo y en la talla exacta.", nombre: "María", lugar: "Cartago" },
+    RESENAS: []
   };
   // Para probar en tu computadora: abrí la página con ?dev desde localhost
   const API = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has("dev")) ? "/api" : CONFIG.API_URL;
@@ -679,6 +915,7 @@
   // ═══════════════ UTILIDADES ═══════════════
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const quitarEmojis = s => String(s ?? "").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2300}-\u{23FF}\u{FE0F}\u{200D}]/gu, "").replace(/\s{2,}/g, " ").trim();
   const fmt = n => "₡" + Math.round(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   const norm = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
   const waLink = msg => "https://wa.me/" + CONFIG.WHATSAPP + "?text=" + encodeURIComponent(msg);
@@ -705,6 +942,7 @@
     el.classList.add("open");
     pila.push(id);
     document.documentElement.style.overflow = "hidden";
+    document.body.classList.add("modal-abierto");
   }
   function cerrarModal(id) {
     const el = $(id);
@@ -712,7 +950,7 @@
     el.classList.remove("open");
     const i = pila.lastIndexOf(id);
     if (i >= 0) pila.splice(i, 1);
-    if (!pila.length) document.documentElement.style.overflow = "";
+    if (!pila.length) { document.documentElement.style.overflow = ""; document.body.classList.remove("modal-abierto"); }
     if (id === "modal") limpiarHashProducto();
   }
   document.addEventListener("click", e => {
@@ -780,11 +1018,188 @@
     const id = idFoto(p.foto);
     return id ? "https://drive.google.com/thumbnail?id=" + id + "&sz=w" + ancho : p.foto;
   }
-  // Si lh3 falla, se intenta con el link de Drive
+  // Si lh3 falla, se intenta con el link de Drive; si también falla al pedirla para limpiarla, se muestra tal cual
   document.addEventListener("error", e => {
     const img = e.target;
-    if (img.tagName === "IMG" && img.dataset.alt && img.src !== img.dataset.alt) img.src = img.dataset.alt;
+    if (img.tagName !== "IMG") return;
+    if (img.dataset.alt && img.src !== img.dataset.alt) { img.src = img.dataset.alt; return; }
+    if (img.hasAttribute("crossorigin")) { img.dataset.limpia = "0"; img.removeAttribute("crossorigin"); return; }
+    img.classList.remove("cargando");
   }, true);
+
+  // ── Fotos más limpias: borra las etiquetas blancas que pega el proveedor (letra de precio y tallas) ──
+  // Busca recuadros blancos puros con texto negro cerca de los bordes y los rellena con el fondo de alrededor.
+  // Nunca toca el tenis: un blanco de tenis no es tan puro ni tan parejo como una etiqueta pegada.
+  function reducirParaDetectar(img, ancho) {
+    let src = img, w = img.naturalWidth, h = img.naturalHeight;
+    while (w > ancho * 2) {
+      const c = document.createElement("canvas");
+      c.width = Math.round(w / 2); c.height = Math.max(1, Math.round(h / 2));
+      c.getContext("2d").drawImage(src, 0, 0, c.width, c.height);
+      src = c; w = c.width; h = c.height;
+    }
+    const c = document.createElement("canvas");
+    c.width = ancho; c.height = Math.max(1, Math.round(ancho * img.naturalHeight / img.naturalWidth));
+    const cx = c.getContext("2d", { willReadFrequently: true });
+    cx.imageSmoothingQuality = "high";
+    cx.drawImage(src, 0, 0, c.width, c.height);
+    return cx.getImageData(0, 0, c.width, c.height);
+  }
+  function detectarEtiquetas(img) {
+    const d = reducirParaDetectar(img, 200), W = d.width, H = d.height, N = W * H, a = d.data;
+    const R = i => a[i * 4], G = i => a[i * 4 + 1], B = i => a[i * 4 + 2];
+    const mx = i => Math.max(R(i), G(i), B(i)), mn = i => Math.min(R(i), G(i), B(i));
+    const blanco = new Uint8Array(N), visto = new Uint8Array(N);
+    for (let i = 0; i < N; i++) if (mn(i) >= 232 && mx(i) - mn(i) <= 22) blanco[i] = 1;
+    const cajas = [], pila = [];
+    for (let s = 0; s < N; s++) {
+      if (!blanco[s] || visto[s]) continue;
+      pila.length = 0; pila.push(s); visto[s] = 1;
+      let n = 0, x0 = W, y0 = H, x1 = -1, y1 = -1;
+      while (pila.length) {
+        const i = pila.pop(); n++;
+        const x = i % W, y = (i - x) / W;
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+        if (x > 0 && blanco[i - 1] && !visto[i - 1]) { visto[i - 1] = 1; pila.push(i - 1); }
+        if (x < W - 1 && blanco[i + 1] && !visto[i + 1]) { visto[i + 1] = 1; pila.push(i + 1); }
+        if (y > 0 && blanco[i - W] && !visto[i - W]) { visto[i - W] = 1; pila.push(i - W); }
+        if (y < H - 1 && blanco[i + W] && !visto[i + W]) { visto[i + W] = 1; pila.push(i + W); }
+      }
+      if (n < N * 0.002) continue;
+      const w = x1 - x0 + 1, h = y1 - y0 + 1, bw = w / W, bh = h / H;
+      if (bw < 0.06 || bw > 0.45 || bh < 0.035 || bh > 0.18) continue;   // tamaño de etiqueta
+      if (w / h < 1.05 || w / h > 6.5) continue;                         // forma
+      if (n / (w * h) < 0.55) continue;                                  // casi todo blanco
+      let oscuros = 0, negros = 0, sumaBlanco = 0;
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+        const i = y * W + x, m = mx(i);
+        if (m < 120) oscuros++;
+        if (m < 70) negros++;
+        if (blanco[i]) sumaBlanco += (R(i) + G(i) + B(i)) / 3;
+      }
+      const fo = oscuros / (w * h);
+      if (fo < 0.02 || fo > 0.45) continue;                              // tiene texto
+      let anillo = 0, nAnillo = 0;
+      const mirar = (x, y) => { if (x >= 0 && x < W && y >= 0 && y < H) { anillo += blanco[y * W + x]; nAnillo++; } };
+      for (let x = x0 - 2; x <= x1 + 2; x++) { mirar(x, y0 - 2); mirar(x, y1 + 2); }
+      for (let y = y0 - 2; y <= y1 + 2; y++) { mirar(x0 - 2, y); mirar(x1 + 2, y); }
+      if (anillo / Math.max(1, nAnillo) > 0.35) continue;                // el fondo de alrededor no es blanco
+      if (sumaBlanco / n < 246) continue;                                // blanco puro y parejo
+      let per = 0, nPer = 0;
+      for (let x = x0 + 2; x < x1 - 1; x++) { per += blanco[(y0 + 1) * W + x] + blanco[(y1 - 1) * W + x]; nPer += 2; }
+      for (let y = y0 + 2; y < y1 - 1; y++) { per += blanco[y * W + x0 + 1] + blanco[y * W + x1 - 1]; nPer += 2; }
+      if (per / Math.max(1, nPer) < 0.65) continue;                      // bordes limpios (recuadro)
+      if (negros / (w * h) < 0.012) continue;                            // texto negro de verdad
+      const bv = Math.min(y0, H - 1 - y1) / H, bhz = Math.min(x0, W - 1 - x1) / W;
+      if (!(bhz <= 0.15 || (bv <= 0.3 && bhz <= 0.4))) continue;         // cerca de un borde
+      cajas.push({ rx: x0 / W, ry: y0 / H, rw: w / W, rh: h / H });
+    }
+    return cajas;
+  }
+  // Rellena cada recuadro con los colores de alrededor (bordes promediados, sin cuadriculado)
+  // y le agrega un grano con la misma intensidad que el fondo, para que no parezca un parche liso.
+  function borrarEtiquetas(img, cajas) {
+    const W = img.naturalWidth, H = img.naturalHeight;
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const cx = cv.getContext("2d", { willReadFrequently: true });
+    cx.drawImage(img, 0, 0);
+    const PAD = 0.024, RV = 4, M = RV + 6;
+    cajas.forEach(c => {
+      const x0 = Math.max(0, Math.floor((c.rx - PAD) * W)), y0 = Math.max(0, Math.floor((c.ry - PAD) * H));
+      const x1 = Math.min(W - 1, Math.floor((c.rx + c.rw + PAD) * W)), y1 = Math.min(H - 1, Math.floor((c.ry + c.rh + PAD) * H));
+      const w = x1 - x0 + 1, h = y1 - y0 + 1;
+      const mx0 = Math.max(0, x0 - M), my0 = Math.max(0, y0 - M), mx1 = Math.min(W - 1, x1 + M), my1 = Math.min(H - 1, y1 + M);
+      const rw = mx1 - mx0 + 1, rh = my1 - my0 + 1;
+      const datos = cx.getImageData(mx0, my0, rw, rh), a = datos.data, orig = new Uint8ClampedArray(a);
+      const k = (x, y) => ((Math.min(my1, Math.max(my0, y)) - my0) * rw + (Math.min(mx1, Math.max(mx0, x)) - mx0)) * 4;
+      const luz = (x, y) => { const i = k(x, y); return (orig[i] + orig[i + 1] + orig[i + 2]) / 3; };
+      // promedio de una franja de 3 px de fondo y 9 px de largo, del lado indicado
+      const prom = (fx, fy) => {
+        let r = 0, g = 0, b = 0, n = 0;
+        for (let p = 0; p < 3; p++) for (let d = -RV; d <= RV; d++) { const [xx, yy] = fx(p, d), i = k(xx, yy); r += orig[i]; g += orig[i + 1]; b += orig[i + 2]; n++; }
+        return [r / n, g / n, b / n];
+      };
+      let izq = [], der = [], arr = [], aba = [];
+      for (let j = 0; j < h; j++) {
+        izq.push(prom((p, d) => [x0 - 2 - p, y0 + j + d]));
+        der.push(prom((p, d) => [x1 + 2 + p, y0 + j + d]));
+      }
+      for (let i = 0; i < w; i++) {
+        arr.push(prom((p, d) => [x0 + i + d, y0 - 2 - p]));
+        aba.push(prom((p, d) => [x0 + i + d, y1 + 2 + p]));
+      }
+      if (x0 - 2 < 0) izq = der; if (x1 + 2 >= W) der = izq;
+      if (y0 - 2 < 0) arr = aba; if (y1 + 2 >= H) aba = arr;
+      // intensidad del grano: diferencias entre vecinos alrededor de la etiqueta
+      // (se usa la mediana: los bordes de objetos que pasan cerca no cuentan como "textura")
+      const difs = [];
+      for (let x = x0; x < x1; x++) for (const y of [y0 - 3, y1 + 3]) if (y >= 0 && y < H) difs.push(Math.abs(luz(x, y) - luz(x + 1, y)));
+      for (let y = y0; y < y1; y++) for (const x of [x0 - 3, x1 + 3]) if (x >= 0 && x < W) difs.push(Math.abs(luz(x, y) - luz(x, y + 1)));
+      difs.sort((p, q) => p - q);
+      const mediana = difs.length ? difs[difs.length >> 1] : 0;
+      const sigma = Math.min(10, Math.max(1, 1.4826 * mediana / Math.SQRT2));
+      const ruido = new Float32Array(w * h), grano = new Float32Array(w * h);
+      for (let i = 0; i < w * h; i++) ruido[i] = Math.random() + Math.random() + Math.random() - 1.5;
+      let varianza = 0;
+      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+        let s = 0, n = 0;
+        for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
+          const jj = j + dj, ii = i + di;
+          if (jj >= 0 && jj < h && ii >= 0 && ii < w) { s += ruido[jj * w + ii]; n++; }
+        }
+        grano[j * w + i] = s / n; varianza += (s / n) * (s / n);
+      }
+      varianza /= w * h;
+      const escala = varianza ? sigma / Math.sqrt(varianza) : 0;
+      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+        const fx = (i + 1) / (w + 1), fy = (j + 1) / (h + 1);
+        const borde = Math.min(1, Math.min(i + 1, j + 1, w - i, h - j) / 4);
+        const g = grano[j * w + i] * escala * borde, q = k(x0 + i, y0 + j);
+        for (let ch = 0; ch < 3; ch++) a[q + ch] = ((izq[j][ch] * (1 - fx) + der[j][ch] * fx) + (arr[i][ch] * (1 - fy) + aba[i][ch] * fy)) / 2 + g;
+      }
+      cx.putImageData(datos, mx0, my0);
+    });
+    return cv.toDataURL("image/jpeg", 0.9);
+  }
+
+  // Las fotos con class="js-limpiar" se limpian al cargar (una por vez, sin trabar el scroll)
+  const fotosLimpias = new Map();          // link original → foto limpia (o "" si no tenía etiquetas)
+  const colaLimpieza = [];
+  let limpiando = false;
+  const enEspera = cb => (window.requestIdleCallback ? requestIdleCallback(cb, { timeout: 400 }) : setTimeout(cb, 16));
+  function limpiarSiguiente() {
+    const tarea = colaLimpieza.shift();
+    if (!tarea) { limpiando = false; return; }
+    const img = tarea.img, original = tarea.src;
+    // Si la foto ya no está en pantalla o cambió (otro modelo), se salta sin guardar nada
+    if (!img.isConnected || img.getAttribute("src") !== original || !img.complete || !img.naturalWidth) { enEspera(limpiarSiguiente); return; }
+    try {
+      const cajas = detectarEtiquetas(img);
+      const limpia = cajas.length ? borrarEtiquetas(img, cajas) : "";
+      if (fotosLimpias.size > 150) fotosLimpias.delete(fotosLimpias.keys().next().value);
+      fotosLimpias.set(original, limpia);
+      img.dataset.limpia = "1";
+      if (limpia) img.src = limpia; else img.classList.remove("cargando");
+    } catch (err) {
+      img.dataset.limpia = "0";
+      img.classList.remove("cargando");
+    }
+    enEspera(limpiarSiguiente);
+  }
+  document.addEventListener("load", e => {
+    const img = e.target;
+    if (img.tagName !== "IMG" || !img.classList.contains("js-limpiar")) return;
+    if (img.dataset.limpia || !CONFIG.LIMPIAR_FOTOS || !img.hasAttribute("crossorigin")) { img.classList.remove("cargando"); return; }
+    colaLimpieza.push({ img: img, src: img.getAttribute("src") });
+    if (!limpiando) { limpiando = true; enEspera(limpiarSiguiente); }
+  }, true);
+  // <img> lista para limpiar: si ya se limpió antes, se usa directo
+  function imgFoto(src, alt, extra) {
+    const hecha = CONFIG.LIMPIAR_FOTOS ? fotosLimpias.get(src) : undefined;
+    const attrs = extra || "";
+    if (hecha !== undefined) return `<img class="js-limpiar" data-limpia="1" src="${esc(hecha || src)}" alt="${esc(alt)}" ${attrs}>`;
+    return `<img class="js-limpiar cargando"${CONFIG.LIMPIAR_FOTOS ? ' crossorigin="anonymous"' : ""} src="${esc(src)}" alt="${esc(alt)}" ${attrs}>`;
+  }
 
   // ═══════════════ CATÁLOGO PÚBLICO ═══════════════
   let productos = [];
@@ -795,6 +1210,43 @@
   let detalle = null;
   let carrito = [];
   let firmaDatos = "";
+  let miTalla = almacen.get(CONFIG.CLAVE_TALLA) || "";
+  let ofertaDia = null;
+  const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  const hoyCR = () => new Date(Date.now() - 6 * 3600000).toISOString().slice(0, 10);
+  const sumarDias = (f, n) => new Date(Date.parse(f) + n * 86400000).toISOString().slice(0, 10);
+  const fechaCorta = f => Number(f.slice(8, 10)) + " " + MESES[Number(f.slice(5, 7)) - 1];
+
+  // ── Estadísticas anónimas: un solo resumen por visita, al salir de la página ──
+  const est = { p: {}, t: {}, b: {}, q: {} };
+  const ultimaActividad = Number(almacen.get("shoetam_ultima_visita") || 0);
+  const conSesionAdmin = !!almacen.get(CONFIG.CLAVE_SESION);       // vos con el panel abierto: no cuenta
+  let visitaNueva = !conSesionAdmin && Date.now() - ultimaActividad > 30 * 60000;   // si vuelve antes de 30 minutos, es la misma visita
+  if (!conSesionAdmin) almacen.set("shoetam_ultima_visita", String(Date.now()));
+  // Cada paso del embudo (abrió un tenis, agregó, pidió) se cuenta una sola vez por visita
+  let pasosVisita = {};
+  try { pasosVisita = visitaNueva ? {} : (JSON.parse(almacen.get("shoetam_pasos_visita") || "{}") || {}); } catch (e) { pasosVisita = {}; }
+  const estProd = p => est.p[p.id] || (est.p[p.id] = { m: p.marca, c: p.color, e: p.estilo, pr: p.precioBase });
+  const estSumar = (o, k) => { if (k) o[k] = (o[k] || 0) + 1; };
+  function estEnviar() {
+    if (!CONFIG.ESTADISTICAS || admin.token) return;   // tus propias visitas no se cuentan
+    const hay = ["p", "t", "b", "q"].some(k => Object.keys(est[k]).length);
+    if (!hay && !visitaNueva) return;
+    const prods = Object.values(est.p), pasos = {};
+    [["vieron", "v"], ["agregaron", "a"], ["pidieron", "w"]].forEach(([paso, k]) => {
+      if (!pasosVisita[paso] && prods.some(x => x[k])) { pasos[paso] = 1; pasosVisita[paso] = 1; }
+    });
+    almacen.set("shoetam_pasos_visita", JSON.stringify(pasosVisita));
+    const cuerpo = JSON.stringify({ accion: "eventos", v: visitaNueva ? 1 : 0, f: pasos, p: est.p, t: est.t, b: est.b, q: est.q });
+    let mandado = false;
+    try { mandado = !!(navigator.sendBeacon && navigator.sendBeacon(API, new Blob([cuerpo], { type: "text/plain;charset=utf-8" }))); } catch (e) {}
+    if (!mandado) { try { fetch(API, { method: "POST", body: cuerpo, keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" } }).catch(() => {}); } catch (e) {} }
+    visitaNueva = false;
+    est.p = {}; est.t = {}; est.b = {}; est.q = {};
+    almacen.set("shoetam_ultima_visita", String(Date.now()));
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") estEnviar(); });
+  window.addEventListener("pagehide", estEnviar);
 
   function prepararProducto(p) {
     const tallas = Array.isArray(p.tallas) ? p.tallas.map(String) : parsearTallas(p.tallas);
@@ -843,17 +1295,19 @@
   }
 
   function aplicarDatos(data) {
-    const firma = JSON.stringify([data.productos || data.filas, data.carrusel]);
+    const firma = JSON.stringify([data.productos || data.filas, data.carrusel, data.ofertaDia]);
     if (firma === firmaDatos) return false;
     firmaDatos = firma;
     productos = desempacar(data).map(prepararProducto);
     porId = {};
     productos.forEach(p => { porId[p.id] = p; });
     if (data.carrusel) {
-      $("carruselTitulo").textContent = data.carrusel.titulo || "🔥 Ofertas y Destacados de la Semana";
-      $("carruselSub").textContent = data.carrusel.subtitulo || "";
+      $("carruselTitulo").textContent = quitarEmojis(data.carrusel.titulo) || "Ofertas y destacados de la semana";
+      $("carruselSub").textContent = quitarEmojis(data.carrusel.subtitulo);
       $("carruselSub").hidden = !data.carrusel.subtitulo;
     }
+    ofertaDia = data.ofertaDia && porId[data.ofertaDia.id] ? data.ofertaDia : null;
+    pintarTenisDia();
     carrito = carrito.filter(f => porId[f.id]);
     guardarCarrito();
     construirMarcas();
@@ -890,8 +1344,28 @@
     llenarSelect("fColor", "Todos los colores", colores);
     const tallas = [...new Set(productos.flatMap(p => p.tallas))].sort((a, b) => parseFloat(a) - parseFloat(b));
     llenarSelect("fTalla", "Todas las tallas", tallas, t => "Talla " + t);
+    if (miTalla && !tallas.includes(miTalla)) miTalla = "";
+    $("fTalla").value = miTalla;
+    pintarChipsTalla(tallas);
     $("lblNuevos").hidden = !productos.some(p => p.nuevo);
   }
+
+  // ── Mi talla: el cliente ve primero lo que hay en su número (queda recordada) ──
+  function pintarChipsTalla(tallas) {
+    tallas = tallas || [...new Set(productos.flatMap(p => p.tallas))].sort((a, b) => parseFloat(a) - parseFloat(b));
+    $("miTallaBox").hidden = tallas.length < 2;
+    const chip = (t, txt) => `<button class="chip" data-talla="${esc(t)}" aria-pressed="${miTalla === t}">${esc(txt)}</button>`;
+    $("chipsTalla").innerHTML = chip("", "Todas") + tallas.map(t => chip(t, t)).join("");
+  }
+  function elegirMiTalla(t) {
+    miTalla = t || "";
+    estSumar(est.t, miTalla);
+    if (miTalla) almacen.set(CONFIG.CLAVE_TALLA, miTalla); else almacen.del(CONFIG.CLAVE_TALLA);
+    $("fTalla").value = miTalla;
+    $("chipsTalla").querySelectorAll("[data-talla]").forEach(b => b.setAttribute("aria-pressed", b.dataset.talla === miTalla));
+    render(true);
+  }
+  $("chipsTalla").addEventListener("click", e => { const b = e.target.closest("[data-talla]"); if (b) elegirMiTalla(b.dataset.talla); });
 
   function filtrar() {
     const palabras = norm($("buscar").value).split(/\s+/).filter(Boolean);
@@ -911,30 +1385,59 @@
     return lista;
   }
 
+  // ── Tenis del día (lo elige el panel → Ofertas; el descuento ya viene en el precio) ──
+  function pintarTenisDia() {
+    const p = ofertaDia && porId[ofertaDia.id];
+    $("secTenisDia").hidden = !p;
+    if (!p) return;
+    $("h-tdia").textContent = `${p.marca} · ${p.codigo}`;
+    $("tdiaAntes").textContent = p.esOferta ? fmt(p.precioBase) : "";
+    $("tdiaAhora").textContent = fmt(p.precio);
+    $("tdiaAhorro").textContent = (p.esOferta ? `Ahorrás ${fmt(p.precioBase - p.precio)} · ` : "") + (p.tallas.length ? "Tallas " + formatearTallas(p.tallas, "–") : "Tallas por confirmar");
+    $("tdiaFoto").innerHTML = imgFoto(urlFoto(p, 600), `Tenis ${p.marca} ${p.codigo}`, `data-alt="${esc(urlFotoRespaldo(p, 600))}" fetchpriority="high"`);
+    relojTenisDia();
+  }
+  function relojTenisDia() {
+    if ($("secTenisDia").hidden) return;
+    const dia = 86400000, off = 6 * 3600000, ahora = Date.now();
+    const fin = (Math.floor((ahora - off) / dia) + 1) * dia + off;   // medianoche en Costa Rica
+    const dif = Math.max(0, fin - ahora), h = Math.floor(dif / 3600000), m = Math.floor(dif / 60000) % 60;
+    $("tdiaReloj").textContent = `${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m`;
+    if (dif < 60000) setTimeout(recargarPublico, 90000);   // al cambiar el día se pide el nuevo
+  }
+  setInterval(relojTenisDia, 30000);
+  $("tdiaVer").addEventListener("click", () => ofertaDia && abrirDetalle(ofertaDia.id));
+  $("tdiaFoto").addEventListener("click", () => ofertaDia && abrirDetalle(ofertaDia.id));
+
   function badgeHTML(p) {
-    if (p.esOferta) return `<span class="badge oferta">🔥 ${esc(p.oferta === "Oferta" ? "Oferta" : "Oferta " + p.oferta)}</span>`;
-    if (p.badge === "Más Vendido") return `<span class="badge vendido">⭐ Más vendido</span>`;
-    if (p.badge === "Nuevo Ingreso") return `<span class="badge nuevo">✨ Nuevo ingreso</span>`;
-    if (p.nuevo) return `<span class="badge nuevo">✨ Nuevo</span>`;
+    if (p.esOferta && p.oferta === "Tenis del día") return `<span class="badge oferta">Tenis del día</span>`;
+    if (p.esOferta) return `<span class="badge oferta">${esc(p.oferta === "Oferta" ? "Oferta" : "Oferta " + p.oferta)}</span>`;
+    if (p.badge === "Más Vendido") return `<span class="badge vendido">Más vendido</span>`;
+    if (p.badge === "Nuevo Ingreso") return `<span class="badge nuevo">Nuevo ingreso</span>`;
+    if (p.nuevo) return `<span class="badge nuevo">Nuevo</span>`;
     return "";
   }
 
   const enCarrito = id => carrito.some(f => f.id === id);
 
-  function tarjetaHTML(p) {
+  function tarjetaHTML(p, prioridad) {
     const item = enCarrito(p.id);
+    const tuya = miTalla && p.tallas.includes(miTalla);
+    const pill = !p.tallas.length ? "" : tuya ? `<span class="tallas-pill tuya"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-check"/></svg> Hay en tu talla ${esc(miTalla)}</span>` : `<span class="tallas-pill">Tallas ${esc(formatearTallas(p.tallas, "–"))}</span>`;
+    const alt = `Tenis ${p.marca} ${p.codigo}${p.color ? ", color " + p.color : ""}`;
     return `<article class="card" data-id="${esc(p.id)}">
       <div class="card-open" role="button" tabindex="0" data-abrir="${esc(p.id)}" aria-label="Ver ${esc(p.marca)} ${esc(p.codigo)}">
-        <div class="photo"><img loading="lazy" decoding="async" src="${esc(urlFoto(p, 400))}" data-alt="${esc(urlFotoRespaldo(p, 400))}" alt="${esc(p.marca)} ${esc(p.codigo)}">${badgeHTML(p)}</div>
+        <div class="photo">${imgFoto(urlFoto(p, 400), alt, `data-alt="${esc(urlFotoRespaldo(p, 400))}" ${prioridad === true ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"`)}${badgeHTML(p)}${pill}</div>
         <div class="card-body">
           <div class="pills"><span class="pill">${esc(p.marca)}</span><span class="pill pill-2">${esc(p.estilo)}</span></div>
           <strong>${esc(p.codigo)}</strong>
-          <span class="meta">${p.color ? "Color: " + esc(p.color) + "<br>" : ""}Tallas: ${esc(p.tallasTexto || "consultar")}</span>
+          <span class="meta">${p.color ? "Color: " + esc(p.color) : ""}${!p.tallas.length ? (p.color ? "<br>" : "") + "Tallas: consultar" : ""}</span>
           <div class="price-container">${p.esOferta ? `<span class="old-price">${fmt(p.precioBase)}</span>` : ""}<span class="price ${p.esOferta ? "oferta-precio" : ""}">${fmt(p.precio)}</span></div>
+          ${p.esOferta ? `<span class="ahorro">Ahorrás ${fmt(p.precioBase - p.precio)}</span>` : ""}
           <span class="abono-tag">Apartás con ${fmt(CONFIG.MONTO_ADELANTO)} · Saldo al recibir: ${fmt(p.saldo)}</span>
         </div>
       </div>
-      <button type="button" class="btn-card-cart" data-carrito="${esc(p.id)}" aria-pressed="${item}" aria-label="Agregar ${esc(p.marca)} ${esc(p.codigo)} al carrito"><span class="agregar">🛒 Agregar<span class="hide-mobile"> al carrito</span></span><span class="en">✓ En el carrito</span></button>
+      <button type="button" class="btn-card-cart" data-carrito="${esc(p.id)}" aria-pressed="${item}" aria-label="Agregar ${esc(p.marca)} ${esc(p.codigo)} al carrito"><span class="agregar"><svg class="ico" aria-hidden="true"><use href="#i-carrito"/></svg> Agregar<span class="hide-mobile"> al carrito</span></span><span class="en"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> En el carrito</span></button>
     </article>`;
   }
 
@@ -942,10 +1445,11 @@
     const grid = $("grid");
     if (reiniciar) { listaActual = filtrar(); mostrados = 0; grid.innerHTML = ""; }
     const trozo = listaActual.slice(mostrados, mostrados + CONFIG.POR_PAGINA);
-    grid.insertAdjacentHTML("beforeend", trozo.map(tarjetaHTML).join(""));
+    const primeras = mostrados === 0;
+    grid.insertAdjacentHTML("beforeend", trozo.map((p, i) => tarjetaHTML(p, primeras && i < 4)).join(""));
     mostrados += trozo.length;
     const n = listaActual.length;
-    $("conteo").textContent = n + (n === 1 ? " par disponible" : " pares disponibles");
+    $("conteo").textContent = n + (n === 1 ? " par disponible" : " pares disponibles") + ($("fTalla").value ? " en talla " + $("fTalla").value : "");
     $("vacio").hidden = n > 0;
     $("btnVerMas").hidden = mostrados >= n;
     $("btnVerMas").textContent = `Ver más tenis (${n - mostrados} más)`;
@@ -954,7 +1458,7 @@
   function renderCarrusel() {
     const destacados = productos.filter(p => p.carrusel || p.esOferta || p.badge === "Nuevo Ingreso").slice(0, 30);
     $("secCarousel").hidden = !destacados.length;
-    $("carouselList").innerHTML = destacados.map(tarjetaHTML).join("");
+    $("carouselList").innerHTML = destacados.map(p => tarjetaHTML(p, false)).join("");
   }
 
   // Clics en tarjetas (catálogo y carrusel)
@@ -973,6 +1477,7 @@
     const b = e.target.closest("[data-marca]");
     if (!b) return;
     marcaActiva = b.dataset.marca;
+    if (marcaActiva !== "Todas") estSumar(est.b, marcaActiva);
     document.querySelectorAll("#chipsMarcas .chip").forEach(c => c.setAttribute("aria-pressed", c === b));
     b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
     render(true);
@@ -988,20 +1493,66 @@
     const v = norm($("buscar").value);
     if (v === "admin" || v === "/admin" || v === "#admin") { $("buscar").value = ""; entrarAdmin(); return; }
     clearTimeout(buscarTimer);
-    buscarTimer = setTimeout(() => render(true), 150);
+    buscarTimer = setTimeout(() => {
+      render(true);
+      const texto = norm($("buscar").value);
+      if (texto.length >= 3) est.q[texto] = { n: 1, r: listaActual.length ? 1 : 0 };   // queda la última búsqueda escrita
+    }, 400);
   });
-  ["fEstilo", "fColor", "fTalla", "fOrden", "soloOfertas", "soloNuevos"].forEach(id => $(id).addEventListener("change", () => render(true)));
+  ["fEstilo", "fColor", "fOrden", "soloOfertas", "soloNuevos"].forEach(id => $(id).addEventListener("change", () => render(true)));
+  $("fTalla").addEventListener("change", () => elegirMiTalla($("fTalla").value));
 
   // ── Detalle ──
   const linkProducto = p => location.origin + location.pathname + "#p=" + encodeURIComponent(p.id);
+
+  // ── Pedidos de WhatsApp → ERP (D68): cada "Pedir por WhatsApp" lleva un código (S-7K3Q9) y, en
+  //    segundo plano, el Apps Script lo registra en el ERP con la foto original. WhatsApp se abre igual de rápido.
+  const LETRAS_CODIGO = "ABCDFGHJKMNPQRSTUVWXYZ23456789";   // sin E, I, L, O, 0 ni 1 (no se confunden)
+  function azar(n) {
+    const a = new Uint32Array(n);
+    try { crypto.getRandomValues(a); } catch (e) { for (let i = 0; i < n; i++) a[i] = Math.floor(Math.random() * 4294967296); }
+    return Array.from(a, x => LETRAS_CODIGO[x % LETRAS_CODIGO.length]).join("");
+  }
+  function uuidNuevo() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    const h = Array.from({ length: 32 }, () => "0123456789abcdef"[Math.floor(Math.random() * 16)]);
+    h[12] = "4"; h[16] = "89ab"[Math.floor(Math.random() * 4)];
+    const t = h.join("");
+    return `${t.slice(0, 8)}-${t.slice(8, 12)}-${t.slice(12, 16)}-${t.slice(16, 20)}-${t.slice(20)}`;
+  }
+  function idNavegador() {
+    let id = almacen.get("shoetam_navegador");
+    if (!id) { id = uuidNuevo(); almacen.set("shoetam_navegador", id); }
+    return id;
+  }
+  // Devuelve el código para el mensaje. Si el cliente vuelve a tocar "Pedir" con los mismos pares en
+  // menos de 30 minutos, se reusa el mismo código (y el ERP no lo duplica).
+  function registrarPedidoWhatsapp(lineas) {
+    const firma = JSON.stringify(lineas.map(l => [l.id, l.talla]));
+    let previo = null;
+    try { previo = JSON.parse(almacen.get("shoetam_ultimo_pedido_wa") || "null"); } catch (e) {}
+    if (previo && previo.firma === firma && Date.now() - previo.t < 30 * 60000) return previo.codigo;
+    const pedido = { codigo: "S-" + azar(5), id: uuidNuevo() };
+    almacen.set("shoetam_ultimo_pedido_wa", JSON.stringify({ firma: firma, t: Date.now(), codigo: pedido.codigo }));
+    const cuerpo = JSON.stringify({ accion: "pedidoWhatsapp", codigo: pedido.codigo, id: pedido.id, cliente: idNavegador(), lineas: lineas });
+    let mandado = false;
+    try { mandado = !!(navigator.sendBeacon && navigator.sendBeacon(API, new Blob([cuerpo], { type: "text/plain;charset=utf-8" }))); } catch (e) {}
+    if (!mandado) { try { fetch(API, { method: "POST", body: cuerpo, keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" } }).catch(() => {}); } catch (e) {} }
+    return pedido.codigo;
+  }
 
   function abrirDetalle(id) {
     const p = porId[id];
     if (!p) return;
     detalle = p;
-    $("mFoto").src = urlFoto(p, 1000);
-    $("mFoto").dataset.alt = urlFotoRespaldo(p, 1000);
-    $("mFoto").alt = p.marca + " " + p.codigo;
+    estProd(p).v = (estProd(p).v || 0) + 1;
+    const foto = $("mFoto"), srcFoto = urlFoto(p, 1000), hecha = CONFIG.LIMPIAR_FOTOS ? fotosLimpias.get(srcFoto) : undefined;
+    foto.classList.add("js-limpiar");
+    delete foto.dataset.limpia;
+    foto.dataset.alt = urlFotoRespaldo(p, 1000);
+    if (hecha !== undefined) { foto.dataset.limpia = "1"; foto.removeAttribute("crossorigin"); foto.classList.remove("cargando"); foto.src = hecha || srcFoto; }
+    else { if (CONFIG.LIMPIAR_FOTOS) foto.setAttribute("crossorigin", "anonymous"); foto.classList.add("cargando"); foto.src = srcFoto; }
+    foto.alt = `Tenis ${p.marca} ${p.codigo}${p.color ? ", color " + p.color : ""}`;
     $("mMarca").textContent = p.marca;
     $("mEstilo").textContent = p.estilo;
     $("mTitulo").textContent = p.codigo;
@@ -1011,11 +1562,11 @@
       $("mOldPrice").hidden = false;
       $("mOldPrice").textContent = "Antes: " + fmt(p.precioBase);
       $("mPrecio").className = "oferta-precio";
-      $("mPrecio").textContent = fmt(p.precio) + (p.oferta && p.oferta !== "Oferta" ? " (" + p.oferta + ")" : "");
+      $("mPrecio").textContent = fmt(p.precio) + (p.oferta && p.oferta !== "Oferta" ? " (" + p.oferta + ")" : "") + " · ahorrás " + fmt(p.precioBase - p.precio);
     } else {
       $("mOldPrice").hidden = true;
       $("mPrecio").className = "";
-      $("mPrecio").textContent = fmt(p.precio) + (p.letra ? " (Letra " + p.letra + ")" : "");
+      $("mPrecio").textContent = fmt(p.precio);
     }
     $("mSaldo").textContent = fmt(p.saldo);
     const item = carrito.find(f => f.id === p.id);
@@ -1023,12 +1574,45 @@
       ? `<option value="">Elegí tu talla</option>` + p.tallas.map(t => `<option value="${esc(t)}">Talla ${esc(t)}</option>`).join("")
       : `<option value="">Por confirmar</option>`;
     if (item && item.talla) $("mTalla").value = item.talla;
-    $("mTalla").classList.remove("falta");
+    else if (miTalla && p.tallas.includes(miTalla)) $("mTalla").value = miTalla;
+    marcarFaltaTalla(false);
+    pintarChipsDetalle();
+    pintarSimilares(p);
     pintarBotonCarrito();
     abrirModal("modal");
     $("modal").querySelector(".sheet").scrollTop = 0;
     if (location.hash !== "#p=" + encodeURIComponent(p.id)) history.replaceState(null, "", "#p=" + encodeURIComponent(p.id));
   }
+
+  function marcarFaltaTalla(falta) {
+    $("mTalla").classList.toggle("falta", falta);
+    $("mTallasChips").classList.toggle("falta", falta);
+  }
+  function pintarChipsDetalle() {
+    const p = detalle;
+    $("mTallasChips").innerHTML = p && p.tallas.length
+      ? p.tallas.map(t => `<button type="button" class="talla-chip" data-t="${esc(t)}" aria-pressed="${$("mTalla").value === t}">${esc(t)}</button>`).join("")
+      : `<span class="meta">Por confirmar: te ayudamos por WhatsApp</span>`;
+  }
+  $("mTallasChips").addEventListener("click", e => {
+    const b = e.target.closest("[data-t]");
+    if (!b) return;
+    $("mTalla").value = $("mTalla").value === b.dataset.t ? "" : b.dataset.t;
+    if ($("mTalla").value) estSumar(est.t, $("mTalla").value);
+    $("mTalla").dispatchEvent(new Event("change"));
+    pintarChipsDetalle();
+  });
+  // "También te puede gustar": misma marca primero, después precio parecido; si eligió su talla, solo los que la tienen
+  function pintarSimilares(p) {
+    const candidatos = productos.filter(o => o.id !== p.id && (!miTalla || o.tallas.includes(miTalla)));
+    candidatos.sort((a, b) => ((b.marca === p.marca) - (a.marca === p.marca)) || (Math.abs(a.precio - p.precio) - Math.abs(b.precio - p.precio)));
+    const lista = candidatos.slice(0, 8);
+    $("mSimilares").hidden = !lista.length;
+    $("mSimilaresFila").innerHTML = lista.map(o => `<button type="button" class="mini" data-sim="${esc(o.id)}">
+        <div class="mini-foto">${imgFoto(urlFoto(o, 240), "Tenis " + o.marca + " " + o.codigo, `data-alt="${esc(urlFotoRespaldo(o, 240))}" loading="lazy"`)}</div>
+        <strong>${fmt(o.precio)}</strong><span class="meta">${esc(o.marca)}</span></button>`).join("");
+  }
+  $("mSimilaresFila").addEventListener("click", e => { const b = e.target.closest("[data-sim]"); if (b) abrirDetalle(b.dataset.sim); });
 
   function limpiarHashProducto() {
     if (location.hash.indexOf("#p=") === 0) history.replaceState(null, "", location.pathname + location.search);
@@ -1036,18 +1620,18 @@
 
   function pintarBotonCarrito() {
     const dentro = detalle && enCarrito(detalle.id);
-    $("mCarrito").textContent = dentro ? "✓ En el carrito" : "🛒 Agregar al carrito";
+    $("mCarrito").innerHTML = dentro ? '<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> En el carrito' : '<svg class="ico" aria-hidden="true"><use href="#i-carrito"/></svg> Agregar al carrito';
     $("mCarrito").className = dentro ? "btn btn-coral btn-sm" : "btn btn-ghost btn-sm";
     $("mCarrito").title = dentro ? "Tocá para quitarlo del carrito" : "";
   }
 
   $("mCarrito").addEventListener("click", () => { if (detalle) alternarCarrito(detalle.id, $("mTalla").value); });
   $("mTalla").addEventListener("change", () => {
-    $("mTalla").classList.remove("falta");
+    marcarFaltaTalla(false);
     const f = detalle && carrito.find(x => x.id === detalle.id);
     if (f) { f.talla = $("mTalla").value; guardarCarrito(); }
   });
-  $("mFoto").addEventListener("click", () => detalle && abrirFoto(urlFoto(detalle, 1600), urlFotoRespaldo(detalle, 1600), $("mFoto").alt));
+  $("mFoto").addEventListener("click", () => detalle && abrirFoto($("mFoto").dataset.limpia === "1" ? $("mFoto").src : urlFoto(detalle, 1600), urlFotoRespaldo(detalle, 1600), $("mFoto").alt));
 
   $("mPedir").addEventListener("click", e => {
     if (!detalle) return;
@@ -1055,19 +1639,24 @@
     const talla = $("mTalla").value;
     if (p.tallas.length && !talla) {
       e.preventDefault();
-      $("mTalla").classList.add("falta");
-      $("mTalla").focus();
-      toast("👟 Elegí tu talla primero");
+      marcarFaltaTalla(true);
+      $("mTallasChips").scrollIntoView({ block: "center", behavior: "smooth" });
+      toast("Elegí tu talla primero");
       return;
     }
-    const precio = p.esOferta ? `${fmt(p.precio)} en oferta (antes ${fmt(p.precioBase)})` : fmt(p.precio);
+    const precio = !p.esOferta ? fmt(p.precio)
+      : p.oferta === "Tenis del día" ? `${fmt(p.precio)} (Tenis del día de hoy, antes ${fmt(p.precioBase)})`
+      : `${fmt(p.precio)} en oferta (antes ${fmt(p.precioBase)})`;
+    estProd(p).w = (estProd(p).w || 0) + 1;
+    estEnviar();
+    const codigoPedido = registrarPedidoWhatsapp([{ id: p.id, talla: talla || "", precio: p.precio, link: linkProducto(p) }]);
     e.currentTarget.href = waLink(
-      `¡Hola Shoetam! Me interesa este par:\n` +
-      `👟 ${p.marca} · ${p.codigo} (${p.estilo}${p.color ? ", " + p.color : ""})\n` +
-      `📏 Talla: ${talla || "por confirmar"}\n` +
-      `💰 ${precio}\n` +
+      `¡Hola Shoetam! Me interesa este par (pedido ${codigoPedido}):\n` +
+      `Modelo: ${p.marca} · ${p.codigo} (${p.estilo}${p.color ? ", " + p.color : ""})\n` +
+      `Talla: ${talla || "por confirmar"}\n` +
+      `Precio: ${precio}\n` +
       `(Aparto con ${fmt(CONFIG.MONTO_ADELANTO)} · Saldo al recibir: ${fmt(p.saldo)})\n` +
-      `🔗 ${linkProducto(p)}\n\n¿Está disponible?`);
+      `Foto: ${linkProducto(p)}\n\n¿Está disponible?`);
   });
 
   $("mCompartir").addEventListener("click", async () => {
@@ -1077,7 +1666,7 @@
       try { await navigator.share({ title: `${detalle.marca} · ${detalle.codigo} | Shoetam`, text: `Mirá este par en Shoetam: ${detalle.marca} a ${fmt(detalle.precio)}`, url: url }); } catch (e) {}
       return;
     }
-    try { await navigator.clipboard.writeText(url); toast("🔗 Link copiado"); }
+    try { await navigator.clipboard.writeText(url); toast("Link copiado"); }
     catch (e) { window.prompt("Copiá este link:", url); }
   });
 
@@ -1099,7 +1688,15 @@
     pintarContadorCarrito();
   }
   function guardarCarrito() { almacen.set(CONFIG.CLAVE_CARRITO, JSON.stringify(carrito)); pintarContadorCarrito(); }
-  function pintarContadorCarrito() { const b = $("carritoCount"); b.textContent = carrito.length; b.hidden = !carrito.length; }
+  function pintarContadorCarrito() {
+    const b = $("carritoCount"); b.textContent = carrito.length; b.hidden = !carrito.length;
+    const conocidos = carrito.map(f => porId[f.id]).filter(Boolean);
+    const total = conocidos.reduce((s, p) => s + p.precio, 0);
+    $("barraCarrito").hidden = !carrito.length;
+    document.body.classList.toggle("con-barra", carrito.length > 0);
+    $("barraCarritoTxt").innerHTML = `<svg class="ico" aria-hidden="true"><use href="#i-carrito"/></svg> <strong>${carrito.length} ${carrito.length === 1 ? "par" : "pares"}</strong>${total ? " · " + fmt(total) : ""}`;
+  }
+  $("barraCarritoBtn").addEventListener("click", () => { renderCarrito(); abrirModal("modalCarrito"); });
   function animarCarrito() {
     const b = $("btnCarrito");
     b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
@@ -1107,7 +1704,14 @@
 
   function alternarCarrito(id, talla) {
     if (enCarrito(id)) { carrito = carrito.filter(f => f.id !== id); toast("Quitado del carrito"); }
-    else { carrito.push({ id: id, talla: talla || "" }); toast("🛒 Agregado al carrito"); animarCarrito(); }
+    else {
+      const p = porId[id];
+      const auto = !talla && p && miTalla && p.tallas.includes(miTalla) ? miTalla : "";
+      carrito.push({ id: id, talla: talla || auto });
+      if (p) estProd(p).a = (estProd(p).a || 0) + 1;
+      toast(auto ? `Agregado en talla ${auto}` : "Agregado al carrito");
+      animarCarrito();
+    }
     guardarCarrito();
     const activo = enCarrito(id);
     document.querySelectorAll(`[data-carrito="${CSS.escape(id)}"]`).forEach(b => b.setAttribute("aria-pressed", activo));
@@ -1122,13 +1726,13 @@
     $("btnVaciarCarrito").hidden = !items.length;
     $("carritoLista").innerHTML = items.map(({ f, p }) => `
       <div class="cart-item" data-id="${esc(p.id)}">
-        <div class="cart-thumb"><img loading="lazy" src="${esc(urlFoto(p, 200))}" data-alt="${esc(urlFotoRespaldo(p, 200))}" alt="${esc(p.marca)}"></div>
+        <div class="cart-thumb">${imgFoto(urlFoto(p, 200), "Tenis " + p.marca + " " + p.codigo, `data-alt="${esc(urlFotoRespaldo(p, 200))}" loading="lazy"`)}</div>
         <div class="cart-details">
           <strong>${esc(p.marca)} · ${esc(p.codigo)}</strong>
           <span style="font-weight:700;color:${p.esOferta ? "var(--rojo)" : "#1d7f79"}">${fmt(p.precio)}</span>
           ${p.tallas.length ? `<select class="js-cart-talla" aria-label="Talla"><option value="">Elegir talla</option>${p.tallas.map(t => `<option value="${esc(t)}" ${f.talla === t ? "selected" : ""}>Talla ${esc(t)}</option>`).join("")}</select>` : `<small>Talla por confirmar</small>`}
         </div>
-        <button class="cart-remove js-cart-quitar" aria-label="Quitar del carrito">🗑️</button>
+        <button class="cart-remove js-cart-quitar" aria-label="Quitar del carrito"><svg class="ico" aria-hidden="true"><use href="#i-basura"/></svg></button>
       </div>`).join("");
     const total = items.reduce((s, x) => s + x.p.precio, 0);
     const adelanto = items.length * CONFIG.MONTO_ADELANTO;
@@ -1162,18 +1766,21 @@
       sinTalla.forEach(({ p }) => { const sel = $("carritoLista").querySelector(`.cart-item[data-id="${CSS.escape(p.id)}"] .js-cart-talla`); if (sel) sel.classList.add("falta"); });
       const primero = $("carritoLista").querySelector(".js-cart-talla.falta");
       if (primero) { primero.scrollIntoView({ block: "center", behavior: "smooth" }); primero.focus({ preventScroll: true }); }
-      toast(sinTalla.length === 1 ? "👟 Elegí la talla del par marcado" : `👟 Elegí la talla de los ${sinTalla.length} pares marcados`);
+      toast(sinTalla.length === 1 ? "Elegí la talla del par marcado" : `Elegí la talla de los ${sinTalla.length} pares marcados`);
       return;
     }
-    let msg = "¡Hola Shoetam! Quiero pedir estos pares de mi carrito:\n";
+    const codigoPedido = registrarPedidoWhatsapp(items.map(({ f, p }) => ({ id: p.id, talla: f.talla || "", precio: p.precio, link: linkProducto(p) })));
+    let msg = `¡Hola Shoetam! Quiero pedir estos pares de mi carrito (pedido ${codigoPedido}):\n`;
     items.forEach(({ f, p }, i) => {
-      msg += `\n${i + 1}) ${p.marca} · ${p.codigo} · Talla ${f.talla || "por confirmar"} · ${fmt(p.precio)}\n   🔗 ${linkProducto(p)}`;
+      msg += `\n${i + 1}) ${p.marca} · ${p.codigo} · Talla ${f.talla || "por confirmar"} · ${fmt(p.precio)}\n   Foto: ${linkProducto(p)}`;
     });
-    msg += `\n\n📌 Total: ${fmt(items.reduce((s, x) => s + x.p.precio, 0))}`;
-    msg += `\n💳 Aparto con: ${fmt(items.length * CONFIG.MONTO_ADELANTO)}`;
-    msg += `\n🤝 Saldo al recibir: ${fmt(items.reduce((s, x) => s + x.p.saldo, 0))}`;
+    msg += `\n\nTotal: ${fmt(items.reduce((s, x) => s + x.p.precio, 0))}`;
+    msg += `\nAparto con: ${fmt(items.length * CONFIG.MONTO_ADELANTO)}`;
+    msg += `\nSaldo al recibir: ${fmt(items.reduce((s, x) => s + x.p.saldo, 0))}`;
     msg += `\n\n¿Cuáles tienen disponibles?`;
     e.currentTarget.href = waLink(msg);
+    items.forEach(({ f, p }) => { estProd(p).w = (estProd(p).w || 0) + 1; estSumar(est.t, f.talla); });
+    estEnviar();
   });
   $("btnCarrito").addEventListener("click", () => { renderCarrito(); abrirModal("modalCarrito"); });
 
@@ -1184,7 +1791,7 @@
       const ahora = Date.now();
       const cr = new Date(ahora + OFFSET);
       const dias = (CONFIG.DIA_CORTE - cr.getUTCDay() + 7) % 7;
-      let meta = Date.UTC(cr.getUTCFullYear(), cr.getUTCMonth(), cr.getUTCDate() + dias, CONFIG.HORA_CORTE, CONFIG.MINUTO_CORTE, 59) - OFFSET;
+      let meta = Date.UTC(cr.getUTCFullYear(), cr.getUTCMonth(), cr.getUTCDate() + dias, CONFIG.HORA_CORTE, CONFIG.MINUTO_CORTE, 0) - OFFSET;
       if (meta <= ahora) meta += 7 * 86400000;
       const dif = meta - ahora;
       const d = Math.floor(dif / 86400000), h = Math.floor(dif / 3600000) % 24, m = Math.floor(dif / 60000) % 60, s = Math.floor(dif / 1000) % 60;
@@ -1201,6 +1808,7 @@
     cambios: {}, seleccion: new Set(), lista: [], mostrados: 0
   };
   const hayCambios = () => Object.keys(admin.cambios).length;
+  const haySinGuardar = () => hayCambios() || !!admin.odSucio;
   const esNino = marca => CONFIG.MARCAS_NINOS.some(m => norm(marca).includes(m));
 
   async function apiPost(cuerpo) {
@@ -1212,8 +1820,9 @@
 
   function actualizarBarraAdmin() {
     $("adminBar").hidden = !admin.token || $("modalAdmin").classList.contains("open");
-    const n = hayCambios();
-    $("adminBarTxt").textContent = n ? `👑 ${n} sin guardar` : "👑 Admin";
+    document.body.classList.toggle("con-admin", !$("adminBar").hidden);
+    const n = hayCambios() + (admin.odSucio ? 1 : 0);
+    $("adminBarTxt").textContent = n ? `${n} sin guardar` : "Admin";
   }
 
   function entrarAdmin() { if (admin.token) abrirPanel(); else abrirLogin(); }
@@ -1255,18 +1864,18 @@
     almacen.del(CONFIG.CLAVE_SESION);
     cerrarModal("modalAdmin");
     actualizarBarraAdmin();
-    toast("🔒 Tu sesión venció. Entrá de nuevo.");
+    toast("Tu sesión venció. Entrá de nuevo.");
     abrirLogin();
   }
 
   async function salirAdmin() {
-    if (hayCambios() && !confirm(`Tenés ${hayCambios()} modelos con cambios sin guardar. ¿Salir igual?`)) return;
+    if (haySinGuardar() && !confirm("Tenés cambios sin guardar. ¿Salir igual?")) return;
     const token = admin.token;
     admin.token = ""; admin.cargado = false; admin.cambios = {};
     almacen.del(CONFIG.CLAVE_SESION);
     cerrarModal("modalAdmin");
     actualizarBarraAdmin();
-    toast("🔒 Sesión de administrador cerrada");
+    toast("Sesión de administrador cerrada");
     try { await apiPost({ accion: "salir", token: token }); } catch (e) {}
   }
 
@@ -1282,23 +1891,28 @@
     let r;
     try { r = await apiPost({ accion: "admin", token: admin.token }); }
     catch (e) {
-      $("admLista").innerHTML = `<p class="adm-cargando">⚠️ No se pudo conectar. <button class="btn btn-outline btn-sm" id="admReintentar">Reintentar</button></p>`;
+      $("admLista").innerHTML = `<p class="adm-cargando">No se pudo conectar. <button class="btn btn-outline btn-sm" id="admReintentar">Reintentar</button></p>`;
       $("admReintentar").addEventListener("click", cargarAdmin);
       return;
     }
-    if (!r.ok) { if (r.codigo !== "SESION") $("admLista").innerHTML = `<p class="adm-cargando">⚠️ ${esc(r.error)}</p>`; return; }
+    if (!r.ok) { if (r.codigo !== "SESION") $("admLista").innerHTML = `<p class="adm-cargando">${esc(r.error)}</p>`; return; }
     admin.productos = r.productos.map(p => Object.assign({}, p, {
       id: String(p.id), tallas: (p.tallas || []).map(String), oferta: String(p.oferta || ""),
       letraSugerida: String(p.letraSugerida || ""), tallasSugeridas: (p.tallasSugeridas || []).map(String), lectura: String(p.lectura || "")
     }));
     $("admLectura").hidden = !r.lecturaEstado;
-    $("admLectura").textContent = "🔎 " + (r.lecturaEstado || "");
+    $("admLectura").textContent = (r.lecturaEstado || "");
     admin.porId = {};
     admin.productos.forEach(p => { admin.porId[p.id] = p; });
     Object.keys(admin.cambios).forEach(id => { if (!admin.porId[id]) delete admin.cambios[id]; });
     admin.precios = r.precios || {};
     admin.letras = Object.keys(admin.precios).sort();
     admin.carrusel = r.carrusel || {};
+    admin.odSoportado = !!r.ofertaDia;
+    admin.ofertaDia = r.ofertaDia || { activa: false, inicio: "", fin: "", monto: 2000, modelos: [] };
+    admin.ofertaDiaGuardada = JSON.parse(JSON.stringify(admin.ofertaDia));
+    admin.odSucio = false;
+    admin.estadisticas = null;
     // Los servidores viejos (sin el interruptor) no mandan "mostrarNuevo"
     admin.nuevoSoportado = !!(r.ajustes && "mostrarNuevo" in r.ajustes);
     admin.mostrarNuevo = !admin.nuevoSoportado || r.ajustes.mostrarNuevo !== false;
@@ -1309,13 +1923,14 @@
     const conSug = admin.productos.filter(tieneSugerencia).length;
     const automaticas = admin.productos.filter(esAutomatica).length;
     $("admFiltro").value = pendientes ? "pendientes" : conSug ? "sugerencias" : "todos";
-    $("admFiltro").options[0].textContent = `⏳ Pendientes (sin letra o sin tallas): ${pendientes}`;
-    $("admFiltro").options[1].textContent = `🤖 Letra leída de la foto (para revisar): ${automaticas}`;
-    $("admFiltro").options[2].textContent = `🔎 Con sugerencia sin usar: ${conSug}`;
+    $("admFiltro").options[0].textContent = `Pendientes (sin letra o sin tallas): ${pendientes}`;
+    $("admFiltro").options[1].textContent = `Letra leída de la foto (para revisar): ${automaticas}`;
+    $("admFiltro").options[2].textContent = `Con sugerencia sin usar: ${conSug}`;
     $("admFiltro").options[2].hidden = !conSug;
     $("loteLetras").innerHTML = admin.letras.map(l => `<button type="button" class="adm-letra" data-lote-letra="${l}" title="${fmt(admin.precios[l])}">${l}</button>`).join("");
     renderPrecios();
     renderAjustes();
+    renderOfertas();
     renderAdmin(true);
     actualizarBarraGuardar();
   }
@@ -1393,11 +2008,11 @@
     trozo.forEach(p => { const c = tarjetaAdmin(p.id); if (c) refrescarTarjeta(c, false); });
     admin.mostrados += trozo.length;
     const n = admin.lista.length;
-    if (!n) cont.innerHTML = `<p class="adm-cargando">${$("admFiltro").value === "pendientes" ? "🎉 No hay modelos pendientes." : "No hay modelos con ese filtro."}</p>`;
+    if (!n) cont.innerHTML = `<p class="adm-cargando">${$("admFiltro").value === "pendientes" ? "No hay modelos pendientes." : "No hay modelos con ese filtro."}</p>`;
     $("admResumen").textContent = `Mostrando ${Math.min(admin.mostrados, n)} de ${n} · Total en la hoja: ${admin.productos.length}`;
     const sugEnLista = admin.lista.filter(p => tieneSugerencia(p) && !val(p, "letra")).length;
     $("admUsarSug").hidden = !sugEnLista;
-    $("admUsarSug").textContent = `✓ Usar las ${sugEnLista} sugerencias de la lista`;
+    $("admUsarSug").textContent = `Usar las ${sugEnLista} sugerencias de la lista`;
     $("admVerMas").hidden = admin.mostrados >= n;
     $("admVerMas").textContent = `Ver más modelos (${n - admin.mostrados} más)`;
   }
@@ -1417,6 +2032,7 @@
       </div>
       <div class="adm-body">
         <div class="adm-head"><div><strong>${esc(p.marca)}</strong> <span class="adm-ref">${esc(p.codigo)}</span></div><span class="adm-precio"></span></div>
+        ${admin.odSoportado ? `<div><button type="button" class="adm-tdia js-tdia" aria-pressed="false">Tenis del día</button></div>` : ""}
         <div class="adm-sug"></div>
         <div class="adm-sec">
           <span class="adm-lbl">Letra de precio</span>
@@ -1454,12 +2070,12 @@
             </div>
             <div class="adm-sec">
               <label class="adm-lbl">Insignia</label>
-              <select class="adm-input js-insignia"><option value="">Ninguna</option><option value="Nuevo Ingreso">✨ Nuevo Ingreso</option><option value="Más Vendido">⭐ Más Vendido</option></select>
+              <select class="adm-input js-insignia"><option value="">Ninguna</option><option value="Nuevo Ingreso">Nuevo Ingreso</option><option value="Más Vendido">Más Vendido</option></select>
             </div>
           </div>
-          <label class="adm-check"><input type="checkbox" class="js-nuevo"> ✨ Etiqueta "Nuevo" <small class="js-nuevo-nota"></small></label>
-          <label class="adm-check"><input type="checkbox" class="js-carrusel"> ⭐ Mostrar en el carrusel</label>
-          <label class="adm-check"><input type="checkbox" class="js-oculto"> 🚫 Ocultar de la web</label>
+          <label class="adm-check"><input type="checkbox" class="js-nuevo"> Etiqueta "Nuevo" <small class="js-nuevo-nota"></small></label>
+          <label class="adm-check"><input type="checkbox" class="js-carrusel"> Mostrar en el carrusel</label>
+          <label class="adm-check"><input type="checkbox" class="js-oculto"> Ocultar de la web</label>
         </details>
       </div>
     </article>`;
@@ -1469,6 +2085,12 @@
   function refrescarTarjeta(card, actualizarTallasInput) {
     const p = admin.porId[card.dataset.id];
     if (!p) return;
+    const bTdia = card.querySelector(".js-tdia");
+    if (bTdia) {
+      const pos = admin.ofertaDia.modelos.indexOf(p.id);
+      bTdia.setAttribute("aria-pressed", pos >= 0);
+      bTdia.textContent = pos >= 0 ? `En el Tenis del día (${pos + 1})` : "Agregar al Tenis del día";
+    }
     const letra = val(p, "letra"), tallas = val(p, "tallas"), estilo = val(p, "estilo"), color = val(p, "color");
     const oferta = val(p, "oferta"), oculto = !!val(p, "oculto");
     const editado = !!admin.cambios[p.id];
@@ -1485,13 +2107,13 @@
     const textoSug = [p.letraSugerida ? `letra <b>${esc(p.letraSugerida)}</b>` : "", p.tallasSugeridas.length ? `tallas <b>${esc(formatearTallas(p.tallasSugeridas))}</b>` : ""].filter(Boolean).join(" · ");
     const yaUsada = (!p.letraSugerida || letra === p.letraSugerida) && (!p.tallasSugeridas.length || tallas.length);
     if (!p.letra && textoSug && !yaUsada) {
-      sug.innerHTML = `<span>🔎 La foto dice: ${textoSug}</span><button type="button" class="btn btn-primary btn-sm js-usar-sug">✓ Usar</button>`;
+      sug.innerHTML = `<span>La foto dice: ${textoSug}</span><button type="button" class="btn btn-primary btn-sm js-usar-sug">Usar</button>`;
     } else if (!letra && p.lectura.indexOf("ERROR") === 0) {
       sug.classList.add("aviso");
-      sug.textContent = "⚠️ No se pudo leer esta foto automáticamente.";
+      sug.textContent = "No se pudo leer esta foto automáticamente.";
     } else if (!letra && p.lectura && !textoSug) {
       sug.classList.add("aviso");
-      sug.textContent = "🔎 No se reconoció la letra en la foto: ponela a mano.";
+      sug.textContent = "No se reconoció la letra en la foto: ponela a mano.";
     } else {
       sug.innerHTML = "";
     }
@@ -1503,12 +2125,12 @@
     cbNuevo.checked = nuevo && admin.mostrarNuevo;
     cbNuevo.disabled = !admin.nuevoSoportado || !admin.mostrarNuevo;
     card.querySelector(".js-nuevo-nota").textContent = !admin.nuevoSoportado ? "(actualizá Código.gs para usar esto)"
-      : !admin.mostrarNuevo ? "(apagada para toda la página en 🔧 Ajustes)" : nuevo ? "(se quita sola a los 7 días)" : "(la muestra 7 días desde hoy)";
+      : !admin.mostrarNuevo ? "(apagada para toda la página en Ajustes)" : nuevo ? "(se quita sola a los 7 días)" : "(la muestra 7 días desde hoy)";
     card.querySelector(".js-carrusel").checked = !!val(p, "carrusel");
     card.querySelector(".js-oculto").checked = oculto;
     card.querySelector(".js-sel").checked = admin.seleccion.has(p.id);
     if (actualizarTallasInput) card.querySelector(".js-tallas").value = formatearTallas(tallas);
-    card.querySelector(".adm-tallas-prev").textContent = tallas.length ? "✔ " + tallas.length + " tallas: " + tallas.join(", ") : "Sin tallas todavía";
+    card.querySelector(".adm-tallas-prev").textContent = tallas.length ? tallas.length + " tallas: " + tallas.join(", ") : "Sin tallas todavía";
     const base = Number(admin.precios[letra]) || 0;
     const o = parsearOferta(oferta);
     const final = base ? calcularPrecio(base, o) : 0;
@@ -1518,12 +2140,12 @@
     const b = [];
     if (!letra) b.push('<span class="b-warn">Sin letra · no sale en la web</span>');
     if (!tallas.length) b.push('<span class="b-warn">Sin tallas</span>');
-    if (oculto) b.push('<span class="b-off">🚫 Oculto</span>');
+    if (oculto) b.push('<span class="b-off">Oculto</span>');
     if (nuevo && admin.mostrarNuevo) {
-      b.push(admin.nuevoSoportado ? '<button type="button" class="b-new js-quitar-nuevo" title="Quitar la etiqueta Nuevo de este modelo">✨ Nuevo ✕</button>' : '<span class="b-new">✨ Nuevo</span>');
+      b.push(admin.nuevoSoportado ? '<button type="button" class="b-new js-quitar-nuevo" title="Quitar la etiqueta Nuevo de este modelo">Nuevo <svg class="ico ico-sm" aria-hidden="true"><use href="#i-cerrar"/></svg></button>' : '<span class="b-new">Nuevo</span>');
     }
-    if (esAutomatica(p)) b.push('<span>🤖 Letra leída de la foto</span>');
-    if (editado) b.push('<span class="b-edit">✏️ Sin guardar</span>');
+    if (esAutomatica(p)) b.push('<span>Letra leída de la foto</span>');
+    if (editado) b.push('<span class="b-edit">Sin guardar</span>');
     card.querySelector(".adm-badges").innerHTML = b.join("");
   }
 
@@ -1536,7 +2158,15 @@
     const letra = e.target.closest(".js-letra");
     if (letra) { setCambio(id, "letra", letra.dataset.l); return; }
     if (e.target.closest(".js-usar-sug")) { usarSugerencia(p); return; }
-    if (e.target.closest(".js-quitar-nuevo")) { setCambio(id, "nuevo", false); toast('✨ "Nuevo" quitado. Tocá Guardar para publicarlo.'); return; }
+    if (e.target.closest(".js-tdia")) {
+      const m = admin.ofertaDia.modelos, i = m.indexOf(id);
+      if (i >= 0) m.splice(i, 1); else m.push(id);
+      marcarOfertaSucia();
+      refrescarTarjeta(card, false);
+      toast(i >= 0 ? "Quitado del Tenis del día" : `Agregado al Tenis del día (${m.length} en la lista). Tocá Guardar.`);
+      return;
+    }
+    if (e.target.closest(".js-quitar-nuevo")) { setCambio(id, "nuevo", false); toast('"Nuevo" quitado. Tocá Guardar para publicarlo.'); return; }
     const pill = e.target.closest(".js-pill");
     if (pill) {
       const actuales = new Set(val(p, "tallas"));
@@ -1586,7 +2216,7 @@
     const i = cards.indexOf(card);
     if (i + 1 >= cards.length && admin.mostrados < admin.lista.length) { renderAdmin(false); cards = [...lista.querySelectorAll(".adm-card")]; }
     const sig = cards[i + 1];
-    if (!sig) { toast("✅ Llegaste al final de la lista"); return; }
+    if (!sig) { toast("Llegaste al final de la lista"); return; }
     sig.scrollIntoView({ block: "start", behavior: "smooth" });
     sig.querySelector(".js-tallas").focus({ preventScroll: true });
   }
@@ -1617,7 +2247,7 @@
     lista.forEach(usarSugerencia);
     renderAdmin(false);
     $("admUsarSug").hidden = true;
-    toast(`✓ Sugerencias puestas en ${lista.length} modelos. Revisá las fotos y tocá Guardar.`, 5000);
+    toast(`Sugerencias puestas en ${lista.length} modelos. Revisá las fotos y tocá Guardar.`, 5000);
   });
   // ── Detector de color: mira los píxeles de la foto y elige el color principal del tenis ──
   // Saca el fondo (los colores que dominan el borde de la foto) y cuenta el resto por color.
@@ -1699,8 +2329,8 @@
     const btn = $("admColores");
     if (detectando) { detectando = false; btn.textContent = "Deteniendo…"; return; }
     const pendientes = admin.productos.filter(p => !val(p, "color"));
-    if (!pendientes.length) { toast("🎨 Todos los modelos ya tienen color"); return; }
-    if (!confirm(`Se va a detectar el color de ${pendientes.length} modelos sin color mirando sus fotos (acierta ~3 de cada 4).\n\nTarda unos minutos. Al terminar quedan como cambios sin guardar: revisalos con el filtro "✏️ Con cambios sin guardar" y tocá Guardar.\n\n¿Empezar?`)) return;
+    if (!pendientes.length) { toast("Todos los modelos ya tienen color"); return; }
+    if (!confirm(`Se va a detectar el color de ${pendientes.length} modelos sin color mirando sus fotos (acierta ~3 de cada 4).\n\nTarda unos minutos. Al terminar quedan como cambios sin guardar: revisalos con el filtro "Con cambios sin guardar" y tocá Guardar.\n\n¿Empezar?`)) return;
     detectando = true;
     let hechos = 0, puestos = 0, seguidos = 0, cortado = false;
     const cola = pendientes.slice();
@@ -1722,17 +2352,17 @@
           await espera(2500);
         }
         hechos++;
-        if (detectando) btn.textContent = `⏹ Detener (${hechos}/${pendientes.length})`;
+        if (detectando) btn.textContent = `Detener (${hechos}/${pendientes.length})`;
         await espera(200);
       }
     };
-    btn.textContent = `⏹ Detener (0/${pendientes.length})`;
+    btn.textContent = `Detener (0/${pendientes.length})`;
     await Promise.all([trabajador(), trabajador()]);
     detectando = false;
-    btn.textContent = "🎨 Detectar colores";
+    btn.textContent = "Detectar colores";
     toast(cortado
-      ? `⚠️ Google está limitando las fotos. Se detectaron ${puestos}: guardalos y probá el resto en un rato.`
-      : `🎨 Color puesto en ${puestos} modelos. Revisá y tocá Guardar.`, 7000);
+      ? `Google está limitando las fotos. Se detectaron ${puestos}: guardalos y probá el resto en un rato.`
+      : `Color puesto en ${puestos} modelos. Revisá y tocá Guardar.`, 7000);
   });
 
   $("admSelTodos").addEventListener("click", () => {
@@ -1762,7 +2392,7 @@
     else if (a === "mostrar") aplicarLote("oculto", false, "{n} modelos visibles");
     else if (a === "sinnuevo") {
       if (!admin.nuevoSoportado) { toast("Primero actualizá Código.gs en Apps Script (Nueva versión)", 5000); return; }
-      aplicarLote("nuevo", false, '✨ "Nuevo" quitado de {n} modelos. Tocá Guardar.');
+      aplicarLote("nuevo", false, '"Nuevo" quitado de {n} modelos. Tocá Guardar.');
     }
     else aplicarLote("estilo", a, `Estilo ${a} para {n} modelos`);
   });
@@ -1770,48 +2400,222 @@
   // ── Guardar ──
   function actualizarBarraGuardar() {
     const n = hayCambios();
-    $("admGuardarBar").hidden = !n;
-    $("admCambiosTxt").textContent = n === 1 ? "1 modelo con cambios sin guardar" : n + " modelos con cambios sin guardar";
+    $("admGuardarBar").hidden = !haySinGuardar();
+    const partes = [];
+    if (n) partes.push(n === 1 ? "1 modelo con cambios" : n + " modelos con cambios");
+    if (admin.odSucio) partes.push("Tenis del día con cambios");
+    $("admCambiosTxt").textContent = partes.join(" · ") + " sin guardar";
     actualizarBarraAdmin();
   }
 
-  $("admGuardar").addEventListener("click", async () => {
+  $("admGuardar").addEventListener("click", guardarTodo);
+  $("odGuardar").addEventListener("click", guardarTodo);
+  async function guardarTodo() {
     const cambios = admin.cambios;
-    if (!hayCambios()) return;
+    if (!haySinGuardar()) { toast("No hay cambios para guardar"); return; }
+    const od = admin.odSucio ? admin.ofertaDia : undefined;
+    if (od && od.activa && (!od.inicio || !od.modelos.length)) { toast("Para activar el Tenis del día elegí la fecha de inicio y al menos un modelo", 5000); return; }
     const btn = $("admGuardar");
     btn.disabled = true; btn.textContent = "Guardando…";
     try {
-      const r = await apiPost({ accion: "guardar", token: admin.token, cambios: cambios });
-      if (!r.ok) { if (r.codigo !== "SESION") toast("⚠️ " + (r.error || "No se pudo guardar")); return; }
+      const r = await apiPost({ accion: "guardar", token: admin.token, cambios: hayCambios() ? cambios : undefined, ofertaDia: od });
+      if (!r.ok) { if (r.codigo !== "SESION") toast((r.error || "No se pudo guardar")); return; }
       Object.keys(cambios).forEach(id => { if (admin.porId[id]) Object.assign(admin.porId[id], cambios[id]); });
+      const n = hayCambios();
       admin.cambios = {};
+      if (r.ofertaDia) { admin.ofertaDia = r.ofertaDia; admin.odSucio = false; renderOfertas(); }
       lista.querySelectorAll(".adm-card").forEach(c => refrescarTarjeta(c, false));
       actualizarBarraGuardar();
-      toast(`✅ ${r.guardados} ${r.guardados === 1 ? "modelo guardado" : "modelos guardados"} y publicados`);
+      toast(n ? `${r.guardados} ${r.guardados === 1 ? "modelo guardado" : "modelos guardados"} y publicados` : "Tenis del día guardado y publicado");
       recargarPublico();
     } catch (e) {
-      toast("⚠️ No se pudo guardar. Revisá tu internet y probá de nuevo.", 5000);
+      toast("No se pudo guardar. Revisá tu internet y probá de nuevo.", 5000);
     } finally {
-      btn.disabled = false; btn.textContent = "💾 Guardar y publicar";
+      btn.disabled = false; btn.textContent = "Guardar y publicar";
     }
-  });
+  }
 
   $("admDescartar").addEventListener("click", () => {
     if (!confirm("¿Descartar todos los cambios sin guardar?")) return;
     admin.cambios = {};
+    if (admin.odSucio) { admin.ofertaDia = JSON.parse(JSON.stringify(admin.ofertaDiaGuardada)); admin.odSucio = false; renderOfertas(); }
     renderAdmin(true);
     actualizarBarraGuardar();
   });
 
-  window.addEventListener("beforeunload", e => { if (hayCambios()) { e.preventDefault(); e.returnValue = ""; } });
+  window.addEventListener("beforeunload", e => { if (haySinGuardar()) { e.preventDefault(); e.returnValue = ""; } });
 
   // ── Pestañas ──
   document.querySelectorAll(".adm-tab").forEach(tab => tab.addEventListener("click", () => {
     document.querySelectorAll(".adm-tab").forEach(t => t.setAttribute("aria-selected", t === tab));
     document.querySelectorAll(".adm-pane").forEach(p => { p.hidden = p.id !== tab.dataset.tab; });
     if (tab.dataset.tab === "tabAjustes" && admin.cargado) pintarInfoNuevo();
+    if (tab.dataset.tab === "tabOfertas" && admin.cargado) renderOfertas();
+    if (tab.dataset.tab === "tabEstadisticas" && admin.cargado) cargarEstadisticas(false);
     $("admScroll").scrollTop = 0;
   }));
+
+  // ── Ofertas: Tenis del día ──
+  function marcarOfertaSucia() {
+    admin.odSucio = JSON.stringify(admin.ofertaDia) !== JSON.stringify(admin.ofertaDiaGuardada);
+    actualizarBarraGuardar();
+    if (!$("tabOfertas").hidden) renderOfertas();
+  }
+  const sigueEnWeb = id => { const p = admin.porId[id]; return !!(p && p.letra && !p.oculto); };
+  function modeloDelDia(o, dia) {
+    if (!o.activa || !o.modelos.length || !o.inicio || dia < o.inicio || (o.fin && dia > o.fin)) return "";
+    const d = Math.round((Date.parse(dia) - Date.parse(o.inicio)) / 86400000), n = o.modelos.length;
+    for (let k = 0; k < n; k++) { const id = o.modelos[(d + k) % n]; if (sigueEnWeb(id)) return id; }
+    return "";
+  }
+  function renderOfertas() {
+    const caja = $("odCaja");
+    if (!admin.odSoportado) {
+      caja.querySelectorAll("input,button").forEach(el => { el.disabled = true; });
+      $("odResumen").innerHTML = "Para usar esto, primero pegá el <b>Código.gs</b> nuevo y agregá el archivo <b>Ventas.gs</b> en Apps Script, y publicá una <b>Nueva versión</b>.";
+      return;
+    }
+    const o = admin.ofertaDia, hoy = hoyCR();
+    $("odActiva").checked = o.activa;
+    $("odInicio").value = o.inicio; $("odFin").value = o.fin; $("odMonto").value = o.monto;
+    const ref = id => { const p = admin.porId[id]; return p ? `${p.codigo} (${p.marca})` : id; };
+    let resumen;
+    if (!o.modelos.length) resumen = "La lista está vacía.";
+    else if (!o.activa) resumen = `Apagado. Tenés ${o.modelos.length} ${o.modelos.length === 1 ? "modelo" : "modelos"} en la lista.`;
+    else if (!o.inicio) resumen = "Falta la fecha de inicio.";
+    else if (hoy < o.inicio) resumen = `Empieza el ${fechaCorta(o.inicio)} con ${ref(modeloDelDia(o, o.inicio)) || "—"}.`;
+    else if (o.fin && hoy > o.fin) resumen = `Terminó el ${fechaCorta(o.fin)}.`;
+    else {
+      const h = modeloDelDia(o, hoy), m = modeloDelDia(o, sumarDias(hoy, 1));
+      resumen = `<b>Hoy:</b> ${h ? ref(h) : "ninguno (los de la lista ya no están)"}${m && (!o.fin || sumarDias(hoy, 1) <= o.fin) ? ` · <b>Mañana:</b> ${ref(m)}` : ""}`;
+    }
+    $("odResumen").innerHTML = resumen + (admin.odSucio ? " <b>· Sin guardar</b>" : "");
+    // Fechas que le tocan a cada modelo (los próximos días dentro del rango)
+    const fechas = {};
+    if (o.inicio && o.modelos.length) {
+      const desde = o.inicio > hoy ? o.inicio : hoy;
+      for (let i = 0; i < 60; i++) {
+        const dia = sumarDias(desde, i);
+        if (o.fin && dia > o.fin) break;
+        const id = modeloDelDia(Object.assign({}, o, { activa: true }), dia);
+        if (id) (fechas[id] = fechas[id] || []).push(dia);
+      }
+    }
+    $("odLista").innerHTML = o.modelos.map((id, i) => {
+      const p = admin.porId[id], ok = sigueEnWeb(id);
+      const dias = (fechas[id] || []).slice(0, 3).map(fechaCorta).join(", ");
+      return `<div class="od-item ${ok ? "" : "falta"}" data-id="${esc(id)}">
+        <span class="od-n">${i + 1}</span>
+        ${p ? `<img src="${esc(urlFoto(p, 120))}" data-alt="${esc(urlFotoRespaldo(p, 120))}" alt="" loading="lazy">` : `<span></span>`}
+        <div class="od-txt"><strong>${p ? esc(p.codigo + " · " + p.marca) : esc(id)}</strong>
+          ${p ? `<small>${fmt(p.precioBase)} → ${fmt(Math.max(0, p.precioBase - o.monto))}${dias ? " · " + dias : ""}</small>` : ""}
+          ${!p ? `<small class="aviso">Ya no está en el catálogo: se salta</small>` : !ok ? `<small class="aviso">No sale en la web (sin letra u oculto): se salta</small>` : ""}</div>
+        <div class="od-acc">
+          <button type="button" class="arriba" data-od="subir" aria-label="Subir" ${i === 0 ? "disabled" : ""}><svg class="ico" aria-hidden="true"><use href="#i-abajo"/></svg></button>
+          <button type="button" data-od="bajar" aria-label="Bajar" ${i === o.modelos.length - 1 ? "disabled" : ""}><svg class="ico" aria-hidden="true"><use href="#i-abajo"/></svg></button>
+          <button type="button" data-od="quitar" aria-label="Quitar"><svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+        </div></div>`;
+    }).join("");
+  }
+  $("odLista").addEventListener("click", e => {
+    const b = e.target.closest("[data-od]");
+    if (!b) return;
+    const m = admin.ofertaDia.modelos, i = m.indexOf(b.closest(".od-item").dataset.id);
+    if (b.dataset.od === "quitar") m.splice(i, 1);
+    else if (b.dataset.od === "subir" && i > 0) [m[i - 1], m[i]] = [m[i], m[i - 1]];
+    else if (b.dataset.od === "bajar" && i < m.length - 1) [m[i + 1], m[i]] = [m[i], m[i + 1]];
+    marcarOfertaSucia();
+    lista.querySelectorAll(".adm-card").forEach(c => refrescarTarjeta(c, false));
+  });
+  $("odActiva").addEventListener("change", () => { admin.ofertaDia.activa = $("odActiva").checked; if (admin.ofertaDia.activa && !admin.ofertaDia.inicio) admin.ofertaDia.inicio = hoyCR(); marcarOfertaSucia(); });
+  $("odInicio").addEventListener("change", () => { admin.ofertaDia.inicio = $("odInicio").value; marcarOfertaSucia(); });
+  $("odFin").addEventListener("change", () => { admin.ofertaDia.fin = $("odFin").value; marcarOfertaSucia(); });
+  $("odMonto").addEventListener("change", () => { admin.ofertaDia.monto = Math.min(10000, Math.max(500, Math.round(Number($("odMonto").value) / 100) * 100 || 2000)); marcarOfertaSucia(); });
+  $("odVaciar").addEventListener("click", () => { if (admin.ofertaDia.modelos.length && confirm("¿Vaciar la lista del Tenis del día?")) { admin.ofertaDia.modelos = []; marcarOfertaSucia(); lista.querySelectorAll(".adm-card").forEach(c => refrescarTarjeta(c, false)); } });
+  $("odLimpiar").addEventListener("click", () => {
+    const antes = admin.ofertaDia.modelos.length;
+    admin.ofertaDia.modelos = admin.ofertaDia.modelos.filter(sigueEnWeb);
+    toast(antes === admin.ofertaDia.modelos.length ? "Todos los de la lista siguen en la web" : `Se quitaron ${antes - admin.ofertaDia.modelos.length}`);
+    marcarOfertaSucia();
+  });
+  $("odMasVistos").addEventListener("click", async () => {
+    const datosEst = await pedirEstadisticas(1);
+    if (!datosEst) return;
+    const vistos = (datosEst.top.vistas || []).map(x => x.clave).filter(id => sigueEnWeb(id) && !admin.ofertaDia.modelos.includes(id)).slice(0, 10);
+    if (!vistos.length) { toast("Todavía no hay suficientes visitas esta semana"); return; }
+    admin.ofertaDia.modelos.push(...vistos);
+    marcarOfertaSucia();
+    lista.querySelectorAll(".adm-card").forEach(c => refrescarTarjeta(c, false));
+    toast(`Se agregaron ${vistos.length} modelos. Tocá Guardar.`);
+  });
+
+  // ── Estadísticas ──
+  async function pedirEstadisticas(semanas) {
+    try {
+      const r = await apiPost({ accion: "estadisticas", token: admin.token, semanas: semanas });
+      if (r.ok) return r;
+      if (r.codigo !== "SESION") toast(/desconocida/i.test(r.error || "") ? "Primero actualizá Apps Script (Código.gs y Ventas.gs)" : (r.error || "No se pudieron cargar"), 5000);
+    } catch (e) { toast("No se pudo conectar. Revisá tu internet."); }
+    return null;
+  }
+  async function cargarEstadisticas(forzar) {
+    const semanas = Number($("estPeriodo").value);
+    if (!forzar && admin.estadisticas && admin.estadisticas.semanas === semanas) return;
+    $("estCuerpo").innerHTML = `<p class="adm-cargando">Cargando…</p>`;
+    const r = await pedirEstadisticas(semanas);
+    if (!r) { $("estCuerpo").innerHTML = `<p class="adm-cargando">No se pudieron cargar las estadísticas.</p>`; return; }
+    admin.estadisticas = r;
+    pintarEstadisticas(r);
+  }
+  $("estPeriodo").addEventListener("change", () => cargarEstadisticas(true));
+  $("estRecargar").addEventListener("click", () => cargarEstadisticas(true));
+  function pintarEstadisticas(r) {
+    const e = r.embudo || {}, top = r.top || {};
+    const visitas = e.visitas || 0;
+    if (!visitas && !(top.vistas || []).length) {
+      $("estCuerpo").innerHTML = `<p class="adm-cargando">Todavía no hay datos en este período. Se empiezan a juntar desde que la página nueva está publicada.</p>`;
+      return;
+    }
+    const pct = (a, b) => b ? Math.min(100, Math.round((a || 0) * 100 / b)) + "%" : "–";
+    const paso = (n, txt, extra) => `<div class="est-paso"><b>${n || 0}</b><span>${txt}</span>${extra ? `<br><em>${extra}</em>` : ""}</div>`;
+    let html = `<div class="est-embudo">
+      ${paso(visitas, "visitas")}
+      ${paso(e.vieron, "abrieron un tenis", pct(e.vieron, visitas) + " de las visitas")}
+      ${paso(e.agregaron, "agregaron al carrito", pct(e.agregaron, e.vieron) + " de los que abrieron")}
+      ${paso(e.pidieron, "pidieron por WhatsApp", pct(e.pidieron, visitas) + " de las visitas")}
+    </div>`;
+    const barras = (items, etiqueta, n) => {
+      items = (items || []).slice(0, n || 10);
+      if (!items.length) return `<p class="est-nota">Sin datos todavía.</p>`;
+      const max = Math.max(...items.map(x => x.n));
+      return items.map(x => `<div class="barra"><i style="width:${Math.max(4, Math.round(x.n * 100 / max))}%"></i><span>${etiqueta(x)}</span><b>${x.n}</b></div>`).join("");
+    };
+    const modelo = x => {
+      const p = admin.porId[x.clave], d = (x.detalle || "").split("|");
+      const desc = p ? `${esc(p.codigo)} · ${esc(p.marca)}` : `${esc(x.clave)} · ${esc(d[0] || "")}`;
+      return `${p ? `<img src="${esc(urlFoto(p, 80))}" data-alt="${esc(urlFotoRespaldo(p, 80))}" alt="" loading="lazy">` : ""}${desc}${d[1] ? ` <small>${esc(d[1])}</small>` : ""}${p ? "" : " <small>(ya no está)</small>"}`;
+    };
+    const simple = x => esc(x.clave);
+    // El precio base dice de qué letra es (solo vos ves la letra, en el panel)
+    const precioLetra = x => { const l = Object.keys(admin.precios).filter(k => Number(admin.precios[k]) === Number(x.clave)); return `${fmt(x.clave)}${l.length ? ` <small>letra ${esc(l.join(" / "))}</small>` : ""}`; };
+    const caja = (titulo, contenido) => `<div class="caja"><h3>${titulo}</h3>${contenido}</div>`;
+    html += `<div class="est-grid">
+      ${caja("Modelos más vistos", barras(top.vistas, modelo, 12))}
+      ${caja("Más agregados al carrito", barras(top.carrito, modelo, 8))}
+      ${caja("Más pedidos por WhatsApp", barras(top.pedidos, modelo, 8))}
+      ${caja("Marcas más vistas", barras(top.marca, simple))}
+      ${caja("Colores más vistos", barras(top.color, simple))}
+      ${caja("Tallas que buscan y eligen", barras(top.talla, x => "Talla " + esc(x.clave), 12))}
+      ${caja("Estilo", barras(top.estilo, simple))}
+      ${caja("Precio más visto", barras(top.precio, precioLetra))}
+      ${caja("Lo que más buscan", barras(top.busqueda, simple))}
+      ${caja("Búsquedas sin resultados", barras(top.busqueda_vacia, simple) + `<p class="est-nota">Lo que te piden y no tenés: buena pista para el próximo pedido al proveedor.</p>`)}
+    </div>`;
+    if ((r.porSemana || []).length > 1) {
+      html += caja("Por semana", r.porSemana.map(s => `<div class="barra"><span>Semana del ${fechaCorta(s.semana)}</span><b>${s.visitas || 0} visitas · ${s.pidieron || 0} pedidos</b></div>`).join(""));
+    }
+    $("estCuerpo").innerHTML = html;
+  }
 
   // ── Precios ──
   function renderPrecios() {
@@ -1826,12 +2630,12 @@
     btn.disabled = true;
     try {
       const r = await apiPost({ accion: "guardar", token: admin.token, precios: precios });
-      if (!r.ok) { if (r.codigo !== "SESION") toast("⚠️ " + r.error); return; }
+      if (!r.ok) { if (r.codigo !== "SESION") toast(r.error); return; }
       Object.assign(admin.precios, precios);
       lista.querySelectorAll(".adm-card").forEach(c => refrescarTarjeta(c, false));
-      toast("✅ Precios guardados y publicados");
+      toast("Precios guardados y publicados");
       recargarPublico();
-    } catch (e) { toast("⚠️ No se pudo guardar. Revisá tu internet."); }
+    } catch (e) { toast("No se pudo guardar. Revisá tu internet."); }
     finally { btn.disabled = false; }
   });
 
@@ -1846,7 +2650,7 @@
   function pintarInfoNuevo() {
     const conEtiqueta = admin.productos.filter(p => p.nuevo).length;
     $("admNuevoInfo").innerHTML = !admin.nuevoSoportado
-      ? "⚠️ Para usar esto, primero pegá el <b>Código.gs</b> nuevo en Apps Script y publicá una <b>Nueva versión</b>."
+      ? "Para usar esto, primero pegá el <b>Código.gs</b> nuevo en Apps Script y publicá una <b>Nueva versión</b>."
       : !admin.mostrarNuevo ? "Apagada: ahora mismo ningún modelo dice \"Nuevo\" en la página."
       : `Encendida: <b>${conEtiqueta}</b> de ${admin.productos.length} modelos dicen "Nuevo" (llegaron en los últimos 7 días).`;
   }
@@ -1856,13 +2660,13 @@
     btn.disabled = true;
     try {
       const r = await apiPost({ accion: "guardar", token: admin.token, ajustes: { mostrarNuevo: mostrar } });
-      if (!r.ok) { if (r.codigo !== "SESION") toast("⚠️ " + r.error); return; }
+      if (!r.ok) { if (r.codigo !== "SESION") toast(r.error); return; }
       admin.mostrarNuevo = mostrar;
       renderAjustes();
       lista.querySelectorAll(".adm-card").forEach(c => refrescarTarjeta(c, false));
-      toast(mostrar ? '✨ Etiqueta "Nuevo" encendida' : '✅ Listo: ningún modelo dice "Nuevo" en la página');
+      toast(mostrar ? 'Etiqueta "Nuevo" encendida' : 'Listo: ningún modelo dice "Nuevo" en la página');
       recargarPublico();
-    } catch (e) { toast("⚠️ No se pudo guardar. Revisá tu internet."); }
+    } catch (e) { toast("No se pudo guardar. Revisá tu internet."); }
     finally { btn.disabled = !admin.nuevoSoportado; }
   });
   document.querySelectorAll(".js-preset").forEach(b => b.addEventListener("click", () => { $("admCarTitulo").value = b.dataset.t; $("admCarSub").value = b.dataset.s; }));
@@ -1870,11 +2674,11 @@
     const carrusel = { titulo: $("admCarTitulo").value.trim(), subtitulo: $("admCarSub").value.trim() };
     try {
       const r = await apiPost({ accion: "guardar", token: admin.token, carrusel: carrusel });
-      if (!r.ok) { if (r.codigo !== "SESION") toast("⚠️ " + r.error); return; }
+      if (!r.ok) { if (r.codigo !== "SESION") toast(r.error); return; }
       admin.carrusel = carrusel;
-      toast("✅ Carrusel guardado");
+      toast("Carrusel guardado");
       recargarPublico();
-    } catch (e) { toast("⚠️ No se pudo guardar. Revisá tu internet."); }
+    } catch (e) { toast("No se pudo guardar. Revisá tu internet."); }
   });
   $("formClave").addEventListener("submit", async e => {
     e.preventDefault();
@@ -1882,12 +2686,12 @@
     if (nueva !== nueva2) { toast("Las contraseñas nuevas no coinciden"); return; }
     try {
       const r = await apiPost({ accion: "cambiarClave", token: admin.token, actual: actual, nueva: nueva });
-      if (!r.ok) { if (r.codigo !== "SESION") toast("⚠️ " + r.error, 5000); return; }
+      if (!r.ok) { if (r.codigo !== "SESION") toast(r.error, 5000); return; }
       admin.token = r.token;
       almacen.set(CONFIG.CLAVE_SESION, r.token);
       $("formClave").reset();
-      toast("🔐 Contraseña actualizada");
-    } catch (err) { toast("⚠️ No se pudo conectar. Revisá tu internet."); }
+      toast("Contraseña actualizada");
+    } catch (err) { toast("No se pudo conectar. Revisá tu internet."); }
   });
   $("btnSalirAdmin").addEventListener("click", salirAdmin);
   $("adminBarSalir").addEventListener("click", salirAdmin);
@@ -1905,7 +2709,14 @@
   }
   window.addEventListener("hashchange", revisarHash);
 
-  $("btnEscribinos").href = $("btnAsk").href = $("footWa").href = waLink("¡Hola Shoetam! Tengo una consulta sobre sus tenis.");
+  $("btnEscribinos").href = $("btnAsk").href = $("footWa").href = $("btnHeroWa").href = waLink("¡Hola Shoetam! Tengo una consulta sobre sus tenis.");
+  document.querySelectorAll(".js-dia-limite").forEach(el => { el.textContent = CONFIG.DIA_LIMITE; });
+  document.querySelectorAll(".js-hora-limite").forEach(el => { el.textContent = CONFIG.HORA_LIMITE; });
+  if (CONFIG.LINK_CLUB) { $("secClub").hidden = false; $("btnClub").href = CONFIG.LINK_CLUB; }
+  if (CONFIG.RESENAS.length) {
+    $("secResenas").hidden = false;
+    $("resenasLista").innerHTML = CONFIG.RESENAS.map(r => `<blockquote class="resena"><p>“${esc(r.texto)}”</p><footer>— ${esc(r.nombre)}${r.lugar ? ", " + esc(r.lugar) : ""}</footer></blockquote>`).join("");
+  }
   $("footIg").href = CONFIG.INSTAGRAM;
   $("linkMapsClottam").href = CONFIG.MAPS_CLOTTAM;
   $("faqDia").textContent = $("bannerDia").textContent = CONFIG.DIA_LIMITE;
