@@ -1259,10 +1259,12 @@
     const tallas = Array.isArray(p.tallas) ? p.tallas.map(String) : parsearTallas(p.tallas);
     const precio = Number(p.precio) || 0;
     const precioBase = Number(p.precioBase) || precio;
+    // "Modelo 153" (número corto); el ID interno (p.id) sigue sirviendo para links, carrito y pedidos
+    const codigo = String(p.codigo || (Number(p.numero) ? "Modelo " + p.numero : "Ref. " + p.id));
     return Object.assign({}, p, {
       id: String(p.id),
       marca: String(p.marca || "Sin marca"),
-      codigo: String(p.codigo || "Ref. " + p.id),
+      codigo: codigo,
       estilo: p.estilo === "Deportiva" ? "Deportiva" : "Casual",
       color: String(p.color || ""),
       tallas: tallas,
@@ -1272,7 +1274,7 @@
       sinPrecio: !precio,   // letra y tallas todavía por aprobar: se ve la foto y se consulta por WhatsApp
       esOferta: !!p.oferta && precio < precioBase,
       saldo: Math.max(0, precio - CONFIG.MONTO_ADELANTO),
-      buscable: norm([p.marca, p.codigo, p.id, p.color, p.estilo].join(" "))
+      buscable: norm([p.marca, codigo, p.id, p.color, p.estilo].join(" "))
     });
   }
 
@@ -1458,7 +1460,7 @@
   // Modelos sin precio todavía (letra y tallas por aprobar): el cliente pregunta por WhatsApp, con el link de la foto.
   function textoConsulta(p) {
     return `¡Hola Shoetam! Me interesa este par:\n` +
-      `Modelo: ${p.marca} · ${p.codigo}${p.color ? " (" + p.color + ")" : ""}\n` +
+      `Tenis: ${p.marca} · ${p.codigo}${p.color ? " (" + p.color + ")" : ""}\n` +
       `Foto: ${linkProducto(p)}\n\n¿Qué precio tiene y en qué tallas lo hay?`;
   }
 
@@ -1549,14 +1551,15 @@
     return id;
   }
   // Devuelve el código para el mensaje. Si el cliente vuelve a tocar "Pedir" con los mismos pares en
-  // menos de 30 minutos, se reusa el mismo código (y el ERP no lo duplica).
+  // menos de 30 minutos, se reusa el mismo código y el mismo id, y se vuelve a mandar: si ya había llegado,
+  // el Apps Script lo reconoce y no lo duplica; si no había llegado (sin señal, error), llega ahora.
   function registrarPedidoWhatsapp(lineas) {
     const firma = JSON.stringify(lineas.map(l => [l.id, l.talla]));
     let previo = null;
     try { previo = JSON.parse(almacen.get("shoetam_ultimo_pedido_wa") || "null"); } catch (e) {}
-    if (previo && previo.firma === firma && Date.now() - previo.t < 30 * 60000) return previo.codigo;
-    const pedido = { codigo: "S-" + azar(5), id: uuidNuevo() };
-    almacen.set("shoetam_ultimo_pedido_wa", JSON.stringify({ firma: firma, t: Date.now(), codigo: pedido.codigo }));
+    const repetido = previo && previo.firma === firma && previo.id && Date.now() - previo.t < 30 * 60000;
+    const pedido = repetido ? { codigo: previo.codigo, id: previo.id } : { codigo: "S-" + azar(5), id: uuidNuevo() };
+    if (!repetido) almacen.set("shoetam_ultimo_pedido_wa", JSON.stringify({ firma: firma, t: Date.now(), codigo: pedido.codigo, id: pedido.id }));
     const cuerpo = JSON.stringify({ accion: "pedidoWhatsapp", codigo: pedido.codigo, id: pedido.id, cliente: idNavegador(), lineas: lineas });
     let mandado = false;
     try { mandado = !!(navigator.sendBeacon && navigator.sendBeacon(API, new Blob([cuerpo], { type: "text/plain;charset=utf-8" }))); } catch (e) {}
@@ -1691,7 +1694,7 @@
     const codigoPedido = registrarPedidoWhatsapp([{ id: p.id, talla: talla || "", precio: p.precio, link: linkProducto(p) }]);
     e.currentTarget.href = waLink(
       `¡Hola Shoetam! Me interesa este par (pedido ${codigoPedido}):\n` +
-      `Modelo: ${p.marca} · ${p.codigo} (${p.estilo}${p.color ? ", " + p.color : ""})\n` +
+      `Tenis: ${p.marca} · ${p.codigo} (${p.estilo}${p.color ? ", " + p.color : ""})\n` +
       `Talla: ${talla || "por confirmar"}\n` +
       `Precio: ${precio}\n` +
       `(Aparto con ${fmt(CONFIG.MONTO_ADELANTO)} · Saldo al recibir: ${fmt(p.saldo)})\n` +
