@@ -179,6 +179,7 @@
   .badge.oferta{background:var(--rojo)}
   .badge.nuevo{background:var(--turquesa);color:var(--carbon)}
   .badge.vendido{background:#3182ce}
+  .badge.urgente{background:var(--carbon)}
   .btn-card-cart{margin:0 12px 12px;min-height:40px;border-radius:10px;border:none;background:var(--turquesa);color:var(--carbon);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 8px;cursor:pointer}
   .btn-card-cart:hover{background:var(--turquesa-osc)}
   .btn-card-cart .en{display:none}
@@ -725,7 +726,7 @@
             <option value="automaticas">Letra leída de la foto (para revisar)</option>
             <option value="sugerencias">Con sugerencia sin usar</option>
             <option value="sinletra">Sin letra</option>
-            <option value="nuevos">Nuevos de esta semana</option>
+            <option value="nuevos">Con etiqueta</option>
             <option value="todos">Todos los modelos</option>
             <option value="visibles">Visibles en la web</option>
             <option value="ocultos">Ocultos</option>
@@ -758,7 +759,7 @@
             <button class="btn btn-ghost btn-sm" data-lote="Deportiva">Deportiva</button>
             <button class="btn btn-ghost btn-sm" data-lote="ocultar">Ocultar</button>
             <button class="btn btn-ghost btn-sm" data-lote="mostrar">Mostrar</button>
-            <button class="btn btn-ghost btn-sm" data-lote="sinnuevo" id="loteSinNuevo">Quitar "Nuevo"</button>
+            <select id="loteEtiqueta" aria-label="Etiqueta para los elegidos"><option value="">Etiqueta…</option></select>
           </div>
         </div>
 
@@ -812,7 +813,7 @@
 
       <!-- AJUSTES -->
       <div class="adm-pane" id="tabAjustes" hidden>
-        <div class="caja">
+        <div class="caja" hidden>
           <h3>Etiqueta "Nuevo"</h3>
           <label class="adm-check"><input type="checkbox" id="admMostrarNuevo"> Mostrar "Nuevo" en los modelos que llegaron en los últimos 7 días</label>
           <p id="admNuevoInfo"></p>
@@ -830,7 +831,7 @@
           <input id="admCarTitulo" maxlength="120">
           <label class="adm-lbl" for="admCarSub">Subtítulo</label>
           <input id="admCarSub" maxlength="160">
-          <p>En el carrusel salen los modelos marcados para el carrusel, los que tienen oferta y los de insignia "Nuevo Ingreso".</p>
+          <p>En el carrusel salen los modelos marcados para el carrusel, los que tienen oferta y los que tienen la etiqueta "Nuevo".</p>
           <div><button class="btn btn-primary btn-sm" id="btnGuardarCarrusel">Guardar carrusel</button></div>
         </div>
         <form class="caja" id="formClave">
@@ -892,6 +893,8 @@
     DIA_LIMITE: "sábado", HORA_LIMITE: "10:00 a.m.",
     DIA_CORTE: 6, HORA_CORTE: 10, MINUTO_CORTE: 0,       // 0 = domingo … 6 = sábado, hora de Costa Rica
     MOSTRAR_CALIDAD: true,
+    // Etiquetas para elegir en el panel (también se puede escribir otra). Nunca "original".
+    ETIQUETAS: ["Nuevo", "Más vendido", "Últimos pares", "Tendencia", "Recomendado", "Edición limitada", "Disponible ya", "Precio especial"],
     MARCAS_DESTACADAS: ["Nike", "Adidas", "New Balance", "Jordan", "Puma"],
     POR_PAGINA: 24,
     ADMIN_POR_PAGINA: 15,
@@ -904,7 +907,8 @@
     CLAVE_SESION: "shoetam_sesion_v2",
     CLAVE_TALLA: "shoetam_mi_talla_v1",
     // Borra de las fotos las etiquetas blancas del proveedor (letra de precio y tallas). false = mostrar las fotos tal cual.
-    LIMPIAR_FOTOS: true,
+    // Apagado el 1-dic a pedido del dueño: las fotos se muestran exactamente como están en Drive.
+    LIMPIAR_FOTOS: false,
     // Opiniones reales de clientes (si está vacío no se muestra la sección). Ejemplo:
     // { texto: "Me llegaron rapidísimo y en la talla exacta.", nombre: "María", lugar: "Cartago" },
     RESENAS: []
@@ -1013,18 +1017,6 @@
   function urlFoto(p, ancho) {
     const id = idFoto(p.foto);
     return id ? "https://lh3.googleusercontent.com/d/" + id + "=w" + ancho : p.foto;
-  }
-  // Vista pública: si el programa "Fotos Shoetam" ya dejó solo los tenis, se usa esa foto (no se vuelve a limpiar).
-  // El panel de admin sigue con urlFoto (la original, con letra y tallas).
-  const urlsYaLimpias = new Set();
-  function urlFotoVista(p, ancho) {
-    if (!p.fotoLimpia) return urlFoto(p, ancho);
-    const u = "https://lh3.googleusercontent.com/d/" + p.fotoLimpia + "=w" + ancho;
-    urlsYaLimpias.add(u);
-    return u;
-  }
-  function urlRespaldoVista(p, ancho) {
-    return p.fotoLimpia ? "https://drive.google.com/thumbnail?id=" + p.fotoLimpia + "&sz=w" + ancho : urlFotoRespaldo(p, ancho);
   }
   function urlFotoRespaldo(p, ancho) {
     const id = idFoto(p.foto);
@@ -1207,9 +1199,8 @@
   }, true);
   // <img> lista para limpiar: si ya se limpió antes, se usa directo
   function imgFoto(src, alt, extra) {
-    const attrs = extra || "";
-    if (urlsYaLimpias.has(src)) return `<img class="js-limpiar" data-limpia="1" src="${esc(src)}" alt="${esc(alt)}" ${attrs}>`;
     const hecha = CONFIG.LIMPIAR_FOTOS ? fotosLimpias.get(src) : undefined;
+    const attrs = extra || "";
     if (hecha !== undefined) return `<img class="js-limpiar" data-limpia="1" src="${esc(hecha || src)}" alt="${esc(alt)}" ${attrs}>`;
     return `<img class="js-limpiar cargando"${CONFIG.LIMPIAR_FOTOS ? ' crossorigin="anonymous"' : ""} src="${esc(src)}" alt="${esc(alt)}" ${attrs}>`;
   }
@@ -1360,7 +1351,7 @@
     if (miTalla && !tallas.includes(miTalla)) miTalla = "";
     $("fTalla").value = miTalla;
     pintarChipsTalla(tallas);
-    $("lblNuevos").hidden = !productos.some(p => p.nuevo);
+    $("lblNuevos").hidden = !productos.some(esNuevo);
   }
 
   // ── Mi talla: el cliente ve primero lo que hay en su número (queda recordada) ──
@@ -1386,7 +1377,7 @@
     const soloOfertas = $("soloOfertas").checked, soloNuevos = $("soloNuevos").checked;
     const lista = productos.filter(p =>
       (!soloOfertas || p.esOferta) &&
-      (!soloNuevos || p.nuevo) &&
+      (!soloNuevos || esNuevo(p)) &&
       (marcaActiva === "Todas" || p.marca === marcaActiva) &&
       (!estilo || p.estilo === estilo) &&
       (!color || p.color === color) &&
@@ -1407,7 +1398,7 @@
     $("tdiaAntes").textContent = p.esOferta ? fmt(p.precioBase) : "";
     $("tdiaAhora").textContent = fmt(p.precio);
     $("tdiaAhorro").textContent = (p.esOferta ? `Ahorrás ${fmt(p.precioBase - p.precio)} · ` : "") + (p.tallas.length ? "Tallas " + formatearTallas(p.tallas, "–") : "Tallas por confirmar");
-    $("tdiaFoto").innerHTML = imgFoto(urlFotoVista(p, 600), `Tenis ${p.marca} ${p.codigo}`, `data-alt="${esc(urlRespaldoVista(p, 600))}" fetchpriority="high"`);
+    $("tdiaFoto").innerHTML = imgFoto(urlFoto(p, 600), `Tenis ${p.marca} ${p.codigo}`, `data-alt="${esc(urlFotoRespaldo(p, 600))}" fetchpriority="high"`);
     relojTenisDia();
   }
   function relojTenisDia() {
@@ -1422,11 +1413,15 @@
   $("tdiaVer").addEventListener("click", () => ofertaDia && abrirDetalle(ofertaDia.id));
   $("tdiaFoto").addEventListener("click", () => ofertaDia && abrirDetalle(ofertaDia.id));
 
+  const esNuevo = p => !!p.nuevo || /^nuevo/i.test(String(p.badge || ""));
   function badgeHTML(p) {
     if (p.esOferta && p.oferta === "Tenis del día") return `<span class="badge oferta">Tenis del día</span>`;
     if (p.esOferta) return `<span class="badge oferta">${esc(p.oferta === "Oferta" ? "Oferta" : "Oferta " + p.oferta)}</span>`;
-    if (p.badge === "Más Vendido") return `<span class="badge vendido">Más vendido</span>`;
-    if (p.badge === "Nuevo Ingreso") return `<span class="badge nuevo">Nuevo ingreso</span>`;
+    if (p.badge) {
+      const t = p.badge === "Más Vendido" ? "Más vendido" : p.badge === "Nuevo Ingreso" ? "Nuevo ingreso" : p.badge;
+      const clase = /^nuevo/i.test(t) ? " nuevo" : /^más vendido/i.test(t) ? " vendido" : /^(últimos|ultimos|disponible)/i.test(t) ? " urgente" : "";
+      return `<span class="badge${clase}">${esc(t)}</span>`;
+    }
     if (p.nuevo) return `<span class="badge nuevo">Nuevo</span>`;
     return "";
   }
@@ -1440,7 +1435,7 @@
     const alt = `Tenis ${p.marca} ${p.codigo}${p.color ? ", color " + p.color : ""}`;
     return `<article class="card" data-id="${esc(p.id)}">
       <div class="card-open" role="button" tabindex="0" data-abrir="${esc(p.id)}" aria-label="Ver ${esc(p.marca)} ${esc(p.codigo)}">
-        <div class="photo">${imgFoto(urlFotoVista(p, 400), alt, `data-alt="${esc(urlRespaldoVista(p, 400))}" ${prioridad === true ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"`)}${badgeHTML(p)}${pill}</div>
+        <div class="photo">${imgFoto(urlFoto(p, 400), alt, `data-alt="${esc(urlFotoRespaldo(p, 400))}" ${prioridad === true ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"`)}${badgeHTML(p)}${pill}</div>
         <div class="card-body">
           <div class="pills"><span class="pill">${esc(p.marca)}</span><span class="pill pill-2">${esc(p.estilo)}</span></div>
           <strong>${esc(p.codigo)}</strong>
@@ -1469,7 +1464,7 @@
   }
 
   function renderCarrusel() {
-    const destacados = productos.filter(p => p.carrusel || p.esOferta || p.badge === "Nuevo Ingreso").slice(0, 30);
+    const destacados = productos.filter(p => p.carrusel || p.esOferta || esNuevo(p)).slice(0, 30);
     $("secCarousel").hidden = !destacados.length;
     $("carouselList").innerHTML = destacados.map(p => tarjetaHTML(p, false)).join("");
   }
@@ -1559,10 +1554,10 @@
     if (!p) return;
     detalle = p;
     estProd(p).v = (estProd(p).v || 0) + 1;
-    const foto = $("mFoto"), srcFoto = urlFotoVista(p, 1000), hecha = urlsYaLimpias.has(srcFoto) ? "" : CONFIG.LIMPIAR_FOTOS ? fotosLimpias.get(srcFoto) : undefined;
+    const foto = $("mFoto"), srcFoto = urlFoto(p, 1000), hecha = CONFIG.LIMPIAR_FOTOS ? fotosLimpias.get(srcFoto) : undefined;
     foto.classList.add("js-limpiar");
     delete foto.dataset.limpia;
-    foto.dataset.alt = urlRespaldoVista(p, 1000);
+    foto.dataset.alt = urlFotoRespaldo(p, 1000);
     if (hecha !== undefined) { foto.dataset.limpia = "1"; foto.removeAttribute("crossorigin"); foto.classList.remove("cargando"); foto.src = hecha || srcFoto; }
     else { if (CONFIG.LIMPIAR_FOTOS) foto.setAttribute("crossorigin", "anonymous"); foto.classList.add("cargando"); foto.src = srcFoto; }
     foto.alt = `Tenis ${p.marca} ${p.codigo}${p.color ? ", color " + p.color : ""}`;
@@ -1622,7 +1617,7 @@
     const lista = candidatos.slice(0, 8);
     $("mSimilares").hidden = !lista.length;
     $("mSimilaresFila").innerHTML = lista.map(o => `<button type="button" class="mini" data-sim="${esc(o.id)}">
-        <div class="mini-foto">${imgFoto(urlFotoVista(o, 240), "Tenis " + o.marca + " " + o.codigo, `data-alt="${esc(urlRespaldoVista(o, 240))}" loading="lazy"`)}</div>
+        <div class="mini-foto">${imgFoto(urlFoto(o, 240), "Tenis " + o.marca + " " + o.codigo, `data-alt="${esc(urlFotoRespaldo(o, 240))}" loading="lazy"`)}</div>
         <strong>${fmt(o.precio)}</strong><span class="meta">${esc(o.marca)}</span></button>`).join("");
   }
   $("mSimilaresFila").addEventListener("click", e => { const b = e.target.closest("[data-sim]"); if (b) abrirDetalle(b.dataset.sim); });
@@ -1644,7 +1639,7 @@
     const f = detalle && carrito.find(x => x.id === detalle.id);
     if (f) { f.talla = $("mTalla").value; guardarCarrito(); }
   });
-  $("mFoto").addEventListener("click", () => detalle && abrirFoto($("mFoto").dataset.limpia === "1" ? $("mFoto").src : urlFotoVista(detalle, 1600), urlRespaldoVista(detalle, 1600), $("mFoto").alt));
+  $("mFoto").addEventListener("click", () => detalle && abrirFoto($("mFoto").dataset.limpia === "1" ? $("mFoto").src : urlFoto(detalle, 1600), urlFotoRespaldo(detalle, 1600), $("mFoto").alt));
 
   $("mPedir").addEventListener("click", e => {
     if (!detalle) return;
@@ -1739,7 +1734,7 @@
     $("btnVaciarCarrito").hidden = !items.length;
     $("carritoLista").innerHTML = items.map(({ f, p }) => `
       <div class="cart-item" data-id="${esc(p.id)}">
-        <div class="cart-thumb">${imgFoto(urlFotoVista(p, 200), "Tenis " + p.marca + " " + p.codigo, `data-alt="${esc(urlRespaldoVista(p, 200))}" loading="lazy"`)}</div>
+        <div class="cart-thumb">${imgFoto(urlFoto(p, 200), "Tenis " + p.marca + " " + p.codigo, `data-alt="${esc(urlFotoRespaldo(p, 200))}" loading="lazy"`)}</div>
         <div class="cart-details">
           <strong>${esc(p.marca)} · ${esc(p.codigo)}</strong>
           <span style="font-weight:700;color:${p.esOferta ? "var(--rojo)" : "#1d7f79"}">${fmt(p.precio)}</span>
@@ -2002,7 +1997,7 @@
         case "sugerencias": return tieneSugerencia(p);
         case "automaticas": return esAutomatica(p);
         case "sinletra": return !val(p, "letra");
-        case "nuevos": return p.nuevo;
+        case "nuevos": return !!val(p, "insignia");
         case "visibles": return !val(p, "oculto") && !!val(p, "letra");
         case "ocultos": return !!val(p, "oculto");
         case "carrusel": return !!val(p, "carrusel");
@@ -2074,7 +2069,7 @@
           </div>
         </div>
         <details class="adm-mas">
-          <summary>Oferta, insignia, "Nuevo", carrusel y ocultar</summary>
+          <summary>Oferta, etiqueta, carrusel y ocultar</summary>
           <div class="adm-fila2">
             <div class="adm-sec">
               <label class="adm-lbl">Oferta <small>(10% o un precio como 24000)</small></label>
@@ -2082,11 +2077,12 @@
               <span class="adm-oferta-prev"></span>
             </div>
             <div class="adm-sec">
-              <label class="adm-lbl">Insignia</label>
-              <select class="adm-input js-insignia"><option value="">Ninguna</option><option value="Nuevo Ingreso">Nuevo Ingreso</option><option value="Más Vendido">Más Vendido</option></select>
+              <label class="adm-lbl">Etiqueta <small>(sale sobre la foto)</small></label>
+              <select class="adm-input js-insignia"><option value="">Ninguna</option>${CONFIG.ETIQUETAS.map(t => `<option>${esc(t)}</option>`).join("")}<option value="__otra">Otra (escribir)…</option></select>
+              <input class="adm-input js-insignia-otra" maxlength="20" placeholder="Escribí la etiqueta" autocomplete="off" hidden>
             </div>
           </div>
-          <label class="adm-check"><input type="checkbox" class="js-nuevo"> Etiqueta "Nuevo" <small class="js-nuevo-nota"></small></label>
+          <label class="adm-check" hidden><input type="checkbox" class="js-nuevo"> Etiqueta "Nuevo" <small class="js-nuevo-nota"></small></label>
           <label class="adm-check"><input type="checkbox" class="js-carrusel"> Mostrar en el carrusel</label>
           <label class="adm-check"><input type="checkbox" class="js-oculto"> Ocultar de la web</label>
         </details>
@@ -2133,7 +2129,14 @@
     card.querySelectorAll(".js-pill").forEach(b => b.setAttribute("aria-pressed", tallas.includes(b.dataset.t)));
     card.querySelectorAll(".js-estilo").forEach(b => b.setAttribute("aria-pressed", b.dataset.e === estilo));
     card.querySelector(".js-color-sel").value = CONFIG.COLORES.includes(color) ? color : "";
-    card.querySelector(".js-insignia").value = val(p, "insignia") || "";
+    const etiquetaGuardada = val(p, "insignia") || "", selEt = card.querySelector(".js-insignia"), otraEt = card.querySelector(".js-insignia-otra");
+    const etiqueta = { "Nuevo Ingreso": "Nuevo", "Más Vendido": "Más vendido" }[etiquetaGuardada] || etiquetaGuardada;   // las de antes
+    const enLista = !etiqueta || CONFIG.ETIQUETAS.includes(etiqueta);
+    if (document.activeElement !== otraEt) {
+      selEt.value = enLista ? etiqueta : "__otra";
+      otraEt.hidden = enLista;
+      if (!enLista) otraEt.value = etiqueta;
+    }
     const nuevo = !!val(p, "nuevo"), cbNuevo = card.querySelector(".js-nuevo");
     cbNuevo.checked = nuevo && admin.mostrarNuevo;
     cbNuevo.disabled = !admin.nuevoSoportado || !admin.mostrarNuevo;
@@ -2205,7 +2208,12 @@
     if (!card) return;
     const id = card.dataset.id;
     if (e.target.matches(".js-color-sel") && e.target.value) { setCambio(id, "color", e.target.value); card.querySelector(".js-color").value = e.target.value; }
-    else if (e.target.matches(".js-insignia")) setCambio(id, "insignia", e.target.value);
+    else if (e.target.matches(".js-insignia")) {
+      const otra = e.target.closest(".adm-sec").querySelector(".js-insignia-otra");
+      if (e.target.value === "__otra") { otra.hidden = false; otra.focus(); }
+      else { otra.hidden = true; otra.value = ""; setCambio(id, "insignia", e.target.value); }
+    }
+    else if (e.target.matches(".js-insignia-otra")) setCambio(id, "insignia", e.target.value.trim());
     else if (e.target.matches(".js-carrusel")) setCambio(id, "carrusel", e.target.checked);
     else if (e.target.matches(".js-nuevo")) setCambio(id, "nuevo", e.target.checked);
     else if (e.target.matches(".js-oculto")) setCambio(id, "oculto", e.target.checked);
@@ -2403,11 +2411,21 @@
     const a = b.dataset.lote;
     if (a === "ocultar") aplicarLote("oculto", true, "{n} modelos ocultos");
     else if (a === "mostrar") aplicarLote("oculto", false, "{n} modelos visibles");
-    else if (a === "sinnuevo") {
-      if (!admin.nuevoSoportado) { toast("Primero actualizá Código.gs en Apps Script (Nueva versión)", 5000); return; }
-      aplicarLote("nuevo", false, '"Nuevo" quitado de {n} modelos. Tocá Guardar.');
-    }
     else aplicarLote("estilo", a, `Estilo ${a} para {n} modelos`);
+  });
+  $("loteEtiqueta").innerHTML = '<option value="">Etiqueta…</option>' + CONFIG.ETIQUETAS.map(t => `<option>${esc(t)}</option>`).join("") +
+    '<option value="__otra">Otra (escribir)…</option><option value="__quitar">Quitar etiqueta</option>';
+  $("loteEtiqueta").addEventListener("change", e => {
+    let v = e.target.value;
+    e.target.value = "";
+    if (!v) return;
+    if (v === "__otra") {
+      v = (prompt("Escribí la etiqueta (máximo 20 letras):") || "").trim().slice(0, 20);
+      if (!v) return;
+      if (/original/i.test(v)) { toast('No se permite "original" en las etiquetas'); return; }
+    }
+    if (v === "__quitar") aplicarLote("insignia", "", "Etiqueta quitada de {n} modelos. Tocá Guardar.");
+    else aplicarLote("insignia", v, `Etiqueta "${v}" para {n} modelos. Tocá Guardar.`);
   });
 
   // ── Guardar ──
