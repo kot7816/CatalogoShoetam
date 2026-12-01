@@ -140,6 +140,41 @@
   .tags.cabe{justify-content:center}
   .mi-talla .chips{scrollbar-width:none}
 
+  /* Cuenta Shoetam (D71): crear cuenta, entrar y "Mi cuenta" */
+  .btn-cuenta .nombre-cuenta{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .promo-cuenta{display:flex;align-items:center;gap:10px 12px;justify-content:space-between;flex-wrap:wrap;background:#fff7f3;border:1.5px solid #ffd5c6;border-radius:var(--radio);padding:10px 14px;margin:0 auto;max-width:640px;text-align:left}
+  .promo-cuenta p{margin:0;font-size:14px;display:flex;gap:8px;align-items:center}
+  .promo-cuenta p .ico{color:#e0603c;flex:none}
+  .promo-cuenta b{color:#c2410c}
+  .cta-tabs{display:flex;gap:6px;background:var(--gris);border-radius:999px;padding:4px;margin:4px 0 14px}
+  .cta-tabs button{flex:1;border:0;background:transparent;border-radius:999px;min-height:40px;font-weight:600;font-size:14px;color:var(--texto2);cursor:pointer;font-family:inherit}
+  .cta-tabs button[aria-selected="true"]{background:#fff;color:var(--carbon);box-shadow:var(--sombra)}
+  .cta-form{display:grid;gap:12px}
+  .cta-form label{display:grid;gap:4px;font-size:13px;color:var(--texto2);font-weight:600}
+  .cta-form input:not([type=checkbox]),.cta-form select{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--borde);background:#fff;padding:8px 12px;font:inherit;font-size:16px;color:var(--carbon)}
+  .cta-form .fila2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cta-aviso{background:#e6f6f5;border:1px solid #bceae6;border-radius:12px;padding:10px 12px;font-size:13px;color:#176d67;line-height:1.45}
+  .cta-form .cta-check{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--carbon);font-size:14px}
+  .cta-check input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--turquesa)}
+  .cta-check a{color:#1d7f79;font-weight:700}
+  .cta-error{color:var(--rojo);font-size:13px;font-weight:600}
+  .cta-error:empty{display:none}
+  .cta-benef{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:6px}
+  .cta-benef li{display:flex;gap:10px;align-items:center;background:var(--gris);border-radius:12px;padding:9px 12px;font-size:14px;line-height:1.3}
+  .cta-benef li .ico{color:#1d7f79;flex:none}
+  .cta-benef small{color:var(--texto2);font-size:12px}
+  .cta-benef b{margin-left:auto;color:#1d7f79;white-space:nowrap;padding-left:8px}
+  .sellos{display:flex;gap:10px;margin:4px 0 8px}
+  .sello{width:44px;height:44px;border-radius:50%;border:2px dashed var(--borde);display:flex;align-items:center;justify-content:center;color:#fff}
+  .sello.lleno{background:var(--turquesa);border:2px solid var(--turquesa)}
+  .cta-seccion{border-top:1.5px solid var(--gris);padding-top:12px;margin-top:14px}
+  .cta-seccion h4{font-size:15px;margin:0 0 8px}
+  .cta-pedido{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:7px 0;border-bottom:1px dashed var(--gris)}
+  .cta-pedido span:last-child{color:#1d7f79;font-weight:600;text-align:right}
+  .cart-benef{border-top:1px dashed var(--borde);margin-top:8px;padding-top:8px;display:grid;gap:4px}
+  .cart-benef .pago-row strong{color:#1d7f79}
+  .promo-carrito{background:#fff7f3;border:1px solid #ffd5c6;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:10px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
   /* Flecha para volver al inicio de los tenis (no hasta arriba del todo) */
   .volver-tenis{position:fixed;right:14px;bottom:18px;z-index:95;width:48px;height:48px;border-radius:50%;border:0;background:var(--turquesa);color:var(--carbon);box-shadow:var(--sombra-lg);display:flex;align-items:center;justify-content:center;cursor:pointer}
   .volver-tenis[hidden]{display:none}
@@ -478,6 +513,8 @@
   <symbol id="i-basura" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></symbol>
   <symbol id="i-abajo" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.4"/></symbol>
+  <symbol id="i-usuario" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.8 4.2-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></symbol>
+  <symbol id="i-regalo" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5C10.6 5 6.5 4.6 6.5 7c0 1.5 2.4 1.5 5.5 1.5zM12 8.5c1.4-3.5 5.5-3.9 5.5-1.5 0 1.5-2.4 1.5-5.5 1.5z"/></symbol>
   <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3a2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
 </svg>
 
@@ -488,6 +525,9 @@
       <span class="logo-text">shoetam</span>
     </a>
     <div class="header-actions">
+      <button class="btn btn-ghost btn-sm btn-cuenta" id="btnCuenta" aria-label="Mi cuenta Shoetam">
+        <svg class="ico" aria-hidden="true"><use href="#i-usuario"/></svg><span class="hide-mobile nombre-cuenta" id="btnCuentaTxt">Mi cuenta</span>
+      </button>
       <button class="btn btn-ghost btn-sm btn-cart-badge" id="btnCarrito" aria-label="Ver mi carrito de compras">
         <svg class="ico" aria-hidden="true"><use href="#i-carrito"/></svg> <span class="hide-mobile">Mi </span>Carrito <span class="badge-cnt" id="carritoCount" hidden>0</span>
       </button>
@@ -510,6 +550,7 @@
     <span class="tag clottam"><svg class="ico" aria-hidden="true"><use href="#i-tienda"/></svg> Retiro gratis en sucursal Clottam (Paraíso de Cartago) · <a id="linkMapsClottam" target="_blank" rel="noopener">Ver en Maps</a></span>
     <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-camion"/></svg> Envío gratis a todo Costa Rica por Correos</span>
     <span class="tag"><svg class="ico ico-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg> Pedidos por WhatsApp</span>
+    <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg> Creá tu cuenta Shoetam: ₡2.000 en tu primera compra</span>
     <span class="tag" id="tagCalidad"><svg class="ico" aria-hidden="true"><use href="#i-etiqueta"/></svg> Calidad 1.1 · Réplicas, no originales</span>
   </div>
 </section>
@@ -521,6 +562,10 @@
     <div class="hero-cta">
       <a class="btn btn-primary" href="#catalogo" id="btnVerCatalogo">Ver los tenis <svg class="ico" aria-hidden="true"><use href="#i-abajo"/></svg></a>
       <a class="btn btn-outline" id="btnHeroWa" target="_blank" rel="noopener"><svg class="ico ico-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg> Consultar por WhatsApp</a>
+    </div>
+    <div class="promo-cuenta" id="promoCuenta">
+      <p><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg><span id="promoCuentaTxt">Creá tu cuenta gratis y ganá <b>₡2.000</b> en tu primera compra.</span></p>
+      <button class="btn btn-primary btn-sm" id="promoCuentaBtn" type="button">Crear mi cuenta</button>
     </div>
   </section>
 
@@ -689,6 +734,7 @@
       <div class="pago-row"><span>Total de los pares:</span><strong id="carritoTotal">₡0</strong></div>
       <div class="pago-row"><span>Adelanto para apartar:</span><strong id="carritoAdelanto">₡0</strong></div>
       <div class="pago-row total"><span>Pagás al recibir:</span><strong id="carritoSaldo" style="color:#1d7f79">₡0</strong></div>
+      <div id="carritoBenef"></div>
       <small class="nota-adelanto">Si anulás antes de que hagamos el pedido al proveedor, te devolvemos el adelanto. Después ya no se devuelve.</small>
       <a class="btn btn-wa" id="btnPedirCarrito" target="_blank" rel="noopener" style="margin-top:12px"><svg class="ico ico-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg> Pedir mi carrito por WhatsApp</a>
     </div>
@@ -696,6 +742,16 @@
       <p style="margin:0 0 10px">Tu carrito está vacío.</p>
       <small>Tocá <b>Agregar al carrito</b> en cualquier par para pedir varios a la vez.</small>
     </div>
+  </div>
+</div>
+
+<div class="modal" id="modalCuenta" role="dialog" aria-modal="true" aria-labelledby="cuentaTitulo">
+  <div class="sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px">
+      <h3 id="cuentaTitulo" style="font-size:18px;display:flex;gap:8px;align-items:center"><svg class="ico" aria-hidden="true"><use href="#i-usuario"/></svg> Mi cuenta Shoetam</h3>
+      <button class="btn btn-ghost btn-sm" data-cerrar="modalCuenta" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+    </div>
+    <div id="cuentaCuerpo"></div>
   </div>
 </div>
 
@@ -1634,18 +1690,271 @@
   // menos de 30 minutos, se reusa el mismo código y el mismo id, y se vuelve a mandar: si ya había llegado,
   // el Apps Script lo reconoce y no lo duplica; si no había llegado (sin señal, error), llega ahora.
   function registrarPedidoWhatsapp(lineas) {
-    const firma = JSON.stringify(lineas.map(l => [l.id, l.talla]));
+    const firma = JSON.stringify([lineas.map(l => [l.id, l.talla]), cuenta ? cuenta.token.slice(0, 8) : ""]);
     let previo = null;
     try { previo = JSON.parse(almacen.get("shoetam_ultimo_pedido_wa") || "null"); } catch (e) {}
     const repetido = previo && previo.firma === firma && previo.id && Date.now() - previo.t < 30 * 60000;
     const pedido = repetido ? { codigo: previo.codigo, id: previo.id } : { codigo: "S-" + azar(5), id: uuidNuevo() };
     if (!repetido) almacen.set("shoetam_ultimo_pedido_wa", JSON.stringify({ firma: firma, t: Date.now(), codigo: pedido.codigo, id: pedido.id }));
-    const cuerpo = JSON.stringify({ accion: "pedidoWhatsapp", codigo: pedido.codigo, id: pedido.id, cliente: idNavegador(), lineas: lineas });
+    const cuerpo = JSON.stringify({ accion: "pedidoWhatsapp", codigo: pedido.codigo, id: pedido.id, cliente: idNavegador(), lineas: lineas,
+                                    sesion: cuenta ? cuenta.token : "" });   // D71: el pedido viaja con la cuenta
     let mandado = false;
     try { mandado = !!(navigator.sendBeacon && navigator.sendBeacon(API, new Blob([cuerpo], { type: "text/plain;charset=utf-8" }))); } catch (e) {}
     if (!mandado) { try { fetch(API, { method: "POST", body: cuerpo, keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" } }).catch(() => {}); } catch (e) {} }
     return pedido.codigo;
   }
+
+
+  // ═══════════════ CUENTA SHOETAM (D71) ═══════════════
+  // El cliente crea su cuenta con su número de WhatsApp y un PIN de 4 números. La cuenta y los beneficios
+  // viven en el ERP (el Apps Script hace de puente): aquí solo se muestran y se estima el ahorro del carrito.
+  // El número se confirma cuando el cliente pide por WhatsApp desde ese mismo número.
+  const CLAVE_CUENTA = "shoetam_cuenta";
+  const BENEFICIOS_BASE = { bienvenida: 2000, cumpleanos: 2000, premio: 5000, varios: 2500, tope: 3000, sellos: 4 };
+  const MESES_CTA = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "setiembre", "octubre", "noviembre", "diciembre"];
+  let cuenta = null;          // {token, datos}
+  let vistaCuenta = "crear";  // "crear" | "entrar" (sin sesión)
+  try { cuenta = JSON.parse(almacen.get(CLAVE_CUENTA) || "null"); } catch (e) {}
+  if (!cuenta || !/^[0-9a-f]{64}$/.test(String(cuenta.token || "")) || !cuenta.datos) cuenta = null;
+
+  const ico = n => `<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  const telLindo = t => /^\d{8}$/.test(String(t)) ? String(t).slice(0, 4) + "-" + String(t).slice(4) : String(t || "");
+  const primerNombre = n => String(n || "").trim().split(/\s+/)[0];
+  function fechaCta(v) {
+    const m = String(v || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const d = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(v);
+    return isNaN(d) ? "" : d.toLocaleDateString("es-CR", { day: "numeric", month: "short" });
+  }
+
+  function guardarCuenta(token, datos) {
+    cuenta = token && datos ? { token: token, datos: datos } : null;
+    if (cuenta) almacen.set(CLAVE_CUENTA, JSON.stringify(cuenta)); else almacen.del(CLAVE_CUENTA);
+    pintarEstadoCuenta();
+    if ($("modalCarrito").classList.contains("open")) renderCarrito();
+  }
+  async function llamarCuenta(datos) {
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(Object.assign({ accion: "cuenta", cliente: idNavegador(), sesion: cuenta ? cuenta.token : "" }, datos)) });
+    const j = await r.json().catch(() => null);
+    if (j && j.sesion === false && cuenta) guardarCuenta(null);
+    return j || { ok: false, error: "No pudimos conectarnos. Probá de nuevo." };
+  }
+  async function refrescarCuenta() {
+    if (!cuenta) return;
+    try {
+      const j = await llamarCuenta({ tipo: "mia" });
+      if (j.ok && j.cuenta && cuenta) {
+        guardarCuenta(cuenta.token, j.cuenta);
+        if ($("modalCuenta").classList.contains("open")) pintarCuenta();
+      }
+    } catch (e) { /* sin conexión: queda lo guardado */ }
+  }
+
+  // Mismo reparto que el ERP (_sugerir_beneficios): el par más caro lleva el premio de sellos (solo);
+  // los demás, "varios pares"; un solo descuento principal (el más alto) en el primer par sin premio, y
+  // ninguno si algún par ya está en oferta. Es un estimado: el ERP lo confirma al apartar.
+  function estimarBeneficios(pares, b) {
+    b = b || {};
+    const orden = pares.map((x, i) => ({ precio: Number(x.precio) || 0, oferta: !!x.oferta, i: i })).sort((a, z) => z.precio - a.precio || a.i - z.i);
+    const principal = pares.some(x => x.oferta) ? null : (b.principales || []).slice().sort((a, z) => z.monto - a.monto)[0] || null;
+    const premio = Number(b.premio_sellos) || 0, varios = Number(b.varios_pares) || 0, tope = Number(b.tope_par) || BENEFICIOS_BASE.tope;
+    const lineas = [];
+    let puesto = false;
+    const sumar = (tipo, nombre, monto) => { const y = lineas.find(l => l.tipo === tipo); if (y) { y.monto += monto; y.n++; } else lineas.push({ tipo: tipo, nombre: nombre, monto: monto, n: 1 }); };
+    orden.forEach((x, k) => {
+      if (k === 0 && premio > 0) { sumar("premio", "Premio de tu tarjeta de sellos", premio); return; }
+      if (k > 0 && varios > 0) sumar("varios", "Varios pares", varios);
+      if (principal && !puesto) { sumar(principal.tipo, principal.nombre, Math.min(Number(principal.monto) || 0, tope)); puesto = true; }
+    });
+    return { lineas: lineas, total: lineas.reduce((s, l) => s + l.monto, 0) };
+  }
+  const beneficiosCuentaNueva = () => ({ principales: [{ tipo: "bienvenida", nombre: "Bienvenida", monto: BENEFICIOS_BASE.bienvenida }],
+    premio_sellos: 0, varios_pares: BENEFICIOS_BASE.varios, tope_par: BENEFICIOS_BASE.tope });
+  const paresDe = ps => ps.map(p => ({ precio: p.precio, oferta: !!p.esOferta }));
+
+  function pintarBeneficiosCarrito(items) {
+    const cont = $("carritoBenef");
+    if (!items.length) { cont.innerHTML = ""; return; }
+    const saldo = items.reduce((s, x) => s + x.p.saldo, 0);
+    if (cuenta) {
+      const est = estimarBeneficios(paresDe(items.map(x => x.p)), cuenta.datos.beneficios);
+      cont.innerHTML = est.total ? `<div class="cart-benef">
+          ${est.lineas.map(l => `<div class="pago-row"><span>${esc(l.nombre)}${l.n > 1 ? ` (${l.n})` : ""}</span><strong>−${fmt(l.monto)}</strong></div>`).join("")}
+          <div class="pago-row total"><span>Pagás al recibir con tus beneficios:</span><strong style="color:#1d7f79">${fmt(Math.max(0, saldo - est.total))}</strong></div>
+          <small class="nota-adelanto">${cuenta.datos.estado === "confirmada" ? "Es un estimado: lo confirmamos cuando apartás." : "Se activan cuando confirmemos tu número con este pedido por WhatsApp."}</small></div>`
+        : `<small class="nota-adelanto">Con este pedido sumás sellos en tu cuenta (${ico("usuario")} ${esc(primerNombre(cuenta.datos.nombre))}).</small>`;
+    } else {
+      const est = estimarBeneficios(paresDe(items.map(x => x.p)), beneficiosCuentaNueva());
+      cont.innerHTML = est.total ? `<div class="promo-carrito"><span>${ico("regalo")} Con tu cuenta Shoetam gratis te ahorrás <b>${fmt(est.total)}</b> en este pedido.</span><button class="btn btn-primary btn-sm" type="button" data-crear-cuenta>Crear cuenta</button></div>` : "";
+    }
+  }
+  $("carritoBenef").addEventListener("click", e => { if (e.target.closest("[data-crear-cuenta]")) abrirCuenta("crear"); });
+
+  // Líneas para el mensaje de WhatsApp (el ERP recibe la cuenta aparte, con el pedido).
+  function lineasCuentaMensaje(ps) {
+    if (!cuenta) return "";
+    const est = estimarBeneficios(paresDe(ps), cuenta.datos.beneficios);
+    return `\n\nMi cuenta Shoetam: ${telLindo(cuenta.datos.telefono)}` +
+      (est.total ? `\nMis beneficios: −${fmt(est.total)} (${est.lineas.map(l => l.nombre.toLowerCase()).join(", ")})` : "");
+  }
+
+  // Encabezado e invitación del inicio
+  function pintarEstadoCuenta() {
+    $("btnCuentaTxt").textContent = cuenta ? primerNombre(cuenta.datos.nombre) : "Mi cuenta";
+    const b = cuenta ? cuenta.datos.beneficios || {} : null;
+    const paraUsar = b ? (b.principales || []).reduce((s, x) => s + (Number(x.monto) || 0), 0) + (Number(b.premio_sellos) || 0) : 0;
+    $("promoCuenta").hidden = !!cuenta && !paraUsar;
+    $("promoCuentaTxt").innerHTML = !cuenta ? "Creá tu cuenta gratis y ganá <b>₡2.000</b> en tu primera compra."
+      : `${esc(primerNombre(cuenta.datos.nombre))}, tenés <b>${fmt(paraUsar)}</b> en beneficios para tu próximo pedido.`;
+    $("promoCuentaBtn").textContent = cuenta ? "Ver mi cuenta" : "Crear mi cuenta";
+  }
+
+  function abrirCuenta(vista) {
+    if (vista) vistaCuenta = vista;
+    pintarCuenta();
+    abrirModal("modalCuenta");
+    refrescarCuenta();
+  }
+  function pintarCuenta() {
+    $("cuentaCuerpo").innerHTML = cuenta ? htmlMiCuenta(cuenta.datos) : `
+      <p style="margin:0 0 10px;font-size:14px">Creá tu cuenta <b>gratis</b> con tu número de WhatsApp y ganá:</p>
+      <ul class="cta-benef">
+        <li>${ico("regalo")}<span>Bienvenida, en tu primera compra</span><b>−${fmt(BENEFICIOS_BASE.bienvenida)}</b></li>
+        <li>${ico("regalo")}<span>Tu cumpleaños, una vez al año</span><b>−${fmt(BENEFICIOS_BASE.cumpleanos)}</b></li>
+        <li>${ico("check")}<span>Tarjeta de sellos: con ${BENEFICIOS_BASE.sellos} pares, el siguiente</span><b>−${fmt(BENEFICIOS_BASE.premio)}</b></li>
+        <li>${ico("carrito")}<span>Cada par extra en el mismo pedido</span><b>−${fmt(BENEFICIOS_BASE.varios)}</b></li>
+      </ul>
+      <div class="cta-tabs" role="tablist">
+        <button type="button" role="tab" data-vista="crear" aria-selected="${vistaCuenta === "crear"}">Crear cuenta</button>
+        <button type="button" role="tab" data-vista="entrar" aria-selected="${vistaCuenta === "entrar"}">Ya tengo cuenta</button>
+      </div>
+      ${vistaCuenta === "crear" ? htmlCrearCuenta() : htmlEntrarCuenta()}`;
+  }
+  function htmlCrearCuenta() {
+    return `<form class="cta-form" id="formCrearCuenta" novalidate>
+      <label>Tu nombre<input name="nombre" autocomplete="name" maxlength="80"></label>
+      <label>Tu número de WhatsApp<input name="telefono" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="8888-8888" maxlength="20"></label>
+      <div class="cta-aviso">${ico("whatsapp")} Usá el <b>mismo número con el que nos vas a escribir por WhatsApp</b> para pedir. Así confirmamos que es tuyo y se activan tus beneficios.</div>
+      <div class="fila2">
+        <label>PIN de 4 números<input name="pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4"></label>
+        <label>Repetí el PIN<input name="pin2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4"></label>
+      </div>
+      <div class="fila2">
+        <label>Día de tu cumpleaños<select name="dia"><option value="">Día</option>${Array.from({ length: 31 }, (_, i) => `<option>${i + 1}</option>`).join("")}</select></label>
+        <label>Mes<select name="mes"><option value="">Mes</option>${MESES_CTA.map((m, i) => `<option value="${i + 1}">${m}</option>`).join("")}</select></label>
+      </div>
+      <label>Correo (opcional)<input name="correo" type="email" autocomplete="email" maxlength="120" placeholder="Para avisarte si un beneficio está por vencer"></label>
+      <label class="cta-check"><input type="checkbox" name="ofertas"><span>Quiero recibir ofertas y novedades de Shoetam</span></label>
+      <label class="cta-check"><input type="checkbox" name="privacidad"><span>Acepto el <a href="#" data-aviso>aviso de privacidad</a></span></label>
+      <div class="cta-aviso" id="avisoPrivacidad" hidden><b>Aviso de privacidad.</b> Shoetam guarda tu nombre, tu número de WhatsApp, tu cumpleaños y, si lo das, tu correo, solo para manejar tus pedidos y tus beneficios. Si aceptás recibir ofertas, también para enviártelas; lo podés quitar cuando quieras en "Mi cuenta". No vendemos ni compartimos tus datos. Podés pedir verlos, corregirlos o borrarlos escribiéndonos por WhatsApp (Ley 8968 de Costa Rica). Tu PIN se guarda cifrado: nadie de Shoetam lo puede ver.</div>
+      <div class="cta-error" role="alert"></div>
+      <button class="btn btn-primary" type="submit">Crear mi cuenta</button>
+      <small class="nota-adelanto">Tu cumpleaños no se puede cambiar después: revisalo bien.</small>
+    </form>`;
+  }
+  function htmlEntrarCuenta() {
+    return `<form class="cta-form" id="formEntrarCuenta" novalidate>
+      <label>Tu número de WhatsApp<input name="telefono" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="8888-8888" maxlength="20"></label>
+      <label>Tu PIN<input name="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4"></label>
+      <div class="cta-error" role="alert"></div>
+      <button class="btn btn-primary" type="submit">Entrar</button>
+      <a class="nota-adelanto" style="text-align:center" target="_blank" rel="noopener" href="${esc(waLink("¡Hola Shoetam! Olvidé el PIN de mi cuenta."))}">¿Olvidaste tu PIN? Escribinos por WhatsApp</a>
+    </form>`;
+  }
+  const ETAPAS_CTA = { pendiente_adelanto: "Esperando el adelanto", confirmado: "Apartado", solicitado_proveedor: "Pedido al proveedor",
+    recibido_bodega: "En bodega", listo_entrega: "Listo para entregar", en_ruta: "En camino", entregado: "Entregado", anulado: "Anulado" };
+  function estadoPedidoCuenta(p) {
+    if (p.estado === "convertida") return ETAPAS_CTA[p.etapa] || "Aprobado";
+    return ({ recibida: "Lo estamos revisando", en_revision: "Lo estamos revisando", rechazada: "No se pudo", anulada: "Anulado", vencida: "Venció" })[p.estado] || "";
+  }
+  function htmlMiCuenta(d) {
+    const b = d.beneficios || {};
+    const para = Number(b.sellos_para_premio) || BENEFICIOS_BASE.sellos, tiene = Math.min(Number(b.sellos) || 0, para);
+    const items = (b.principales || []).map(x => `<li>${ico("regalo")}<span>${esc(x.nombre)}<br><small>${esc(x.detalle || "")}${x.vence ? " · vence el " + esc(fechaCta(x.vence)) : ""}</small></span><b>−${fmt(x.monto)}</b></li>`);
+    if (Number(b.premio_sellos) > 0) items.unshift(`<li>${ico("check")}<span>Premio de tu tarjeta de sellos<br><small>En tu próximo par</small></span><b>−${fmt(b.premio_sellos)}</b></li>`);
+    items.push(`<li>${ico("carrito")}<span>Varios pares<br><small>Por cada par extra en el mismo pedido</small></span><b>−${fmt(b.varios_pares || BENEFICIOS_BASE.varios)}</b></li>`);
+    return `
+      <p style="font-size:16px;margin:0 0 10px">¡Hola, <b>${esc(primerNombre(d.nombre))}</b>!</p>
+      ${d.estado !== "confirmada" ? `<div class="cta-aviso">Tu número <b>${esc(telLindo(d.telefono))}</b> se confirma con tu primer pedido por WhatsApp desde ese mismo número. Ahí se activan tus beneficios.</div>` : ""}
+      <div class="cta-seccion"><h4>Tenés para usar</h4><ul class="cta-benef">${items.join("")}</ul>
+        <small class="nota-adelanto">Se usa un descuento principal por pedido (el más alto) y los demás quedan guardados. Se rebajan del saldo, no del adelanto.</small></div>
+      <div class="cta-seccion"><h4>Tu tarjeta de sellos</h4>
+        <div class="sellos">${Array.from({ length: para }, (_, i) => `<span class="sello ${i < tiene ? "lleno" : ""}">${i < tiene ? ico("check") : ""}</span>`).join("")}</div>
+        <small class="nota-adelanto">${Number(b.premio_sellos) > 0 ? `¡Completaste tu tarjeta! Tu próximo par lleva ${fmt(b.premio_sellos)} menos.`
+          : `Llevás ${tiene} de ${para}. Ganás 1 sello por cada par entregado y pagado; con ${para}, el siguiente par lleva ${fmt(BENEFICIOS_BASE.premio)} menos.`}</small></div>
+      ${(d.pedidos || []).length ? `<div class="cta-seccion"><h4>Mis pedidos</h4>${d.pedidos.map(p => `<div class="cta-pedido"><span><b>${esc(p.codigo || "")}</b> · ${esc(fechaCta(p.fecha))} · ${Number(p.pares) || 0} ${Number(p.pares) === 1 ? "par" : "pares"}</span><span>${esc(estadoPedidoCuenta(p))}</span></div>`).join("")}</div>` : ""}
+      <div class="cta-seccion"><h4>Mis datos</h4>
+        <p style="font-size:13px;margin:0 0 10px;color:var(--texto2)">WhatsApp ${esc(telLindo(d.telefono))} · Cumpleaños: ${Number(d.cumple_dia)} de ${MESES_CTA[Number(d.cumple_mes) - 1] || ""}</p>
+        <form class="cta-form" id="formDatosCuenta" novalidate>
+          <label>Correo (para avisarte si un beneficio está por vencer)<input name="correo" type="email" autocomplete="email" maxlength="120" value="${esc(d.correo || "")}" placeholder="tucorreo@gmail.com"></label>
+          <label class="cta-check"><input type="checkbox" name="ofertas" ${d.acepta_ofertas ? "checked" : ""}><span>Quiero recibir ofertas y novedades de Shoetam</span></label>
+          <details><summary style="cursor:pointer;font-size:13px;font-weight:600">Cambiar mi PIN</summary>
+            <div class="fila2" style="margin-top:8px">
+              <label>PIN actual<input name="pinActual" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4"></label>
+              <label>PIN nuevo<input name="pinNuevo" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4"></label>
+            </div></details>
+          <div class="cta-error" role="alert"></div>
+          <button class="btn btn-outline" type="submit">Guardar cambios</button>
+        </form>
+      </div>
+      <button class="btn btn-ghost" id="btnSalirCuenta" type="button" style="margin-top:14px;width:100%">Salir de mi cuenta</button>`;
+  }
+
+  // Eventos de la ventana (se repinta entera, por eso van delegados)
+  $("cuentaCuerpo").addEventListener("click", e => {
+    const tab = e.target.closest("[data-vista]");
+    if (tab) { vistaCuenta = tab.dataset.vista; pintarCuenta(); return; }
+    if (e.target.closest("[data-aviso]")) { e.preventDefault(); $("avisoPrivacidad").hidden = !$("avisoPrivacidad").hidden; return; }
+    if (e.target.closest("#btnSalirCuenta")) {
+      llamarCuenta({ tipo: "salir" }).catch(() => {});
+      guardarCuenta(null);
+      vistaCuenta = "entrar";
+      pintarCuenta();
+      toast("Saliste de tu cuenta");
+    }
+  });
+  $("cuentaCuerpo").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.target, v = n => (f.elements[n] ? String(f.elements[n].value || "").trim() : "");
+    const errorEl = f.querySelector(".cta-error"), btn = f.querySelector("[type=submit]");
+    const error = m => { errorEl.textContent = m; };
+    error("");
+    const tel = v("telefono").replace(/[^\d+]/g, "").replace(/^\+?506(?=\d{8}$)/, "");
+    let datos;
+    if (f.id === "formCrearCuenta") {
+      if (v("nombre").length < 2) return error("Escribí tu nombre.");
+      if (!/^\d{8}$/.test(tel) && !/^\+\d{8,15}$/.test(tel)) return error("Tu número de WhatsApp debe tener 8 dígitos.");
+      if (!/^\d{4}$/.test(v("pin"))) return error("El PIN debe tener 4 números.");
+      if (v("pin") !== v("pin2")) return error("Los dos PIN no coinciden.");
+      if (!v("dia") || !v("mes")) return error("Elegí el día y el mes de tu cumpleaños.");
+      if (!f.elements.privacidad.checked) return error("Para crear tu cuenta tenés que aceptar el aviso de privacidad.");
+      datos = { tipo: "registrar", nombre: v("nombre"), telefono: tel, pin: v("pin"), cumpleDia: Number(v("dia")), cumpleMes: Number(v("mes")),
+                correo: v("correo"), ofertas: f.elements.ofertas.checked, privacidad: true };
+    } else if (f.id === "formEntrarCuenta") {
+      if (!/^\d{8}$/.test(tel) && !/^\+\d{8,15}$/.test(tel)) return error("Tu número de WhatsApp debe tener 8 dígitos.");
+      if (!/^\d{4}$/.test(v("pin"))) return error("Tu PIN tiene 4 números.");
+      datos = { tipo: "entrar", telefono: tel, pin: v("pin") };
+    } else if (f.id === "formDatosCuenta") {
+      datos = { tipo: "actualizar", correo: v("correo"), ofertas: f.elements.ofertas.checked };
+      if (v("pinNuevo") || v("pinActual")) {
+        if (!/^\d{4}$/.test(v("pinNuevo"))) return error("El PIN nuevo debe tener 4 números.");
+        datos.pinActual = v("pinActual"); datos.pinNuevo = v("pinNuevo");
+      }
+    } else return;
+    const txt = btn.textContent;
+    btn.disabled = true; btn.textContent = "Un momento…";
+    try {
+      const j = await llamarCuenta(datos);
+      if (!j.ok) return error(j.error || "No se pudo. Probá de nuevo.");
+      guardarCuenta(j.token || (cuenta && cuenta.token), j.cuenta);
+      pintarCuenta();
+      toast(datos.tipo === "registrar" ? "¡Listo! Tu cuenta quedó creada." : datos.tipo === "entrar" ? `¡Hola, ${primerNombre(j.cuenta.nombre)}!` : "Guardado");
+    } catch (err) {
+      error("No pudimos conectarnos. Revisá tu internet y probá de nuevo.");
+    } finally {
+      if (btn.isConnected) { btn.disabled = false; btn.textContent = txt; }
+    }
+  });
 
   function abrirDetalle(id) {
     const p = porId[id];
@@ -1778,7 +2087,7 @@
       `Talla: ${talla || "por confirmar"}\n` +
       `Precio: ${precio}\n` +
       `(Aparto con ${fmt(CONFIG.MONTO_ADELANTO)} · Saldo al recibir: ${fmt(p.saldo)})\n` +
-      `Foto: ${linkProducto(p)}\n\n¿Está disponible?`);
+      `Foto: ${linkProducto(p)}` + lineasCuentaMensaje([p]) + `\n\n¿Está disponible?`);
   });
 
   $("mCompartir").addEventListener("click", async () => {
@@ -1862,6 +2171,7 @@
     $("carritoTotal").textContent = fmt(total);
     $("carritoAdelanto").textContent = fmt(adelanto);
     $("carritoSaldo").textContent = fmt(items.reduce((s, x) => s + x.p.saldo, 0));
+    pintarBeneficiosCarrito(items);
   }
 
   $("carritoLista").addEventListener("change", e => {
@@ -1900,6 +2210,7 @@
     msg += `\n\nTotal: ${fmt(items.reduce((s, x) => s + x.p.precio, 0))}`;
     msg += `\nAparto con: ${fmt(items.length * CONFIG.MONTO_ADELANTO)}`;
     msg += `\nSaldo al recibir: ${fmt(items.reduce((s, x) => s + x.p.saldo, 0))}`;
+    msg += lineasCuentaMensaje(items.map(x => x.p));
     msg += `\n\n¿Cuáles tienen disponibles?`;
     e.currentTarget.href = waLink(msg);
     items.forEach(({ f, p }) => { estProd(p).w = (estProd(p).w || 0) + 1; estSumar(est.t, f.talla); });
@@ -2851,6 +3162,7 @@
   function revisarHash() {
     const h = decodeURIComponent(location.hash || "");
     if (/^#\/?admin$/i.test(h)) { history.replaceState(null, "", location.pathname + location.search); entrarAdmin(); return; }
+    if (/^#\/?cuenta$/i.test(h)) { history.replaceState(null, "", location.pathname + location.search); abrirCuenta(); return; }   // link para compartir
     const m = h.match(/^#p=(.+)$/);
     if (m && porId[m[1]] && (!detalle || detalle.id !== m[1] || !$("modal").classList.contains("open"))) abrirDetalle(m[1]);
   }
@@ -2868,6 +3180,9 @@
   $("linkMapsClottam").href = CONFIG.MAPS_CLOTTAM;
   $("faqDia").textContent = $("bannerDia").textContent = CONFIG.DIA_LIMITE;
   $("tagCalidad").hidden = !CONFIG.MOSTRAR_CALIDAD;
+  pintarEstadoCuenta();
+  $("btnCuenta").addEventListener("click", () => abrirCuenta());
+  $("promoCuentaBtn").addEventListener("click", () => abrirCuenta(cuenta ? null : "crear"));
   ["tiraInfo", "chipsMarcas", "chipsTalla"].forEach(id => activarTira($(id)));
   if (!sinMovimiento) requestAnimationFrame(moverTiras);
 
@@ -2893,6 +3208,7 @@
     try {
       aplicarDatos(await descargarCatalogo());
       $("estadoConexion").hidden = true;
+      if (cuenta) refrescarCuenta();   // sellos y beneficios al día
     } catch (e) {
       const el = $("estadoConexion");
       el.hidden = false;
