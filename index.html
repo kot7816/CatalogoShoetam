@@ -195,6 +195,9 @@
   .price{font-weight:700;font-size:16px}
   .oferta-precio{color:var(--rojo)}
   .old-price{font-size:12px;color:#8795a1;text-decoration:line-through;font-weight:500}
+  .price.por-confirmar{font-size:14px;color:var(--texto2)}
+  #mPrecio.por-confirmar{font-size:18px;color:var(--texto2)}
+  a.btn-card-cart{text-decoration:none}
   .abono-tag{font-size:11px;color:#1d7f79;font-weight:600;background:#e6f6f5;padding:2px 6px;border-radius:6px;margin-top:2px;line-height:1.3}
   .ver-mas{display:flex;justify-content:center;margin:18px 0}
   .empty{text-align:center;padding:40px 16px;background:var(--gris);border-radius:var(--radio);margin:10px 0}
@@ -722,9 +725,9 @@
         <div class="adm-toolbar">
           <input type="search" id="admBuscar" placeholder="Buscar por marca, código o color" autocomplete="off">
           <select id="admFiltro">
+            <option value="sugerencias">Por aprobar (leídos de la foto)</option>
             <option value="pendientes">Pendientes (sin letra o sin tallas)</option>
-            <option value="automaticas">Letra leída de la foto (para revisar)</option>
-            <option value="sugerencias">Con sugerencia sin usar</option>
+            <option value="automaticas">Aprobados con la letra leída de la foto</option>
             <option value="sinletra">Sin letra</option>
             <option value="nuevos">Con etiqueta</option>
             <option value="todos">Todos los modelos</option>
@@ -740,12 +743,12 @@
         <div class="adm-resumen">
           <span id="admResumen"></span>
           <span style="display:flex;gap:6px;flex-wrap:wrap">
-            <button class="btn btn-primary btn-sm" id="admUsarSug" hidden>Usar las sugerencias de la lista</button>
+            <button class="btn btn-primary btn-sm" id="admUsarSug" hidden>Aprobar lo leído en la lista</button>
             <button class="btn btn-outline btn-sm" id="admColores" title="Mira la foto de cada modelo sin color y le pone el color principal">Detectar colores</button>
             <button class="btn btn-outline btn-sm" id="admSelTodos">Elegir todos los de la lista</button>
           </span>
         </div>
-        <div class="adm-tip">Tocá la letra que dice la foto y escribí las tallas tal como aparecen (36-40 · 30 al 33 · 40/41/43). Con <b>Enter</b> pasás al siguiente. En computadora también podés tocar la letra en el teclado.</div>
+        <div class="adm-tip">Los modelos nuevos salen en la web sin precio hasta que los aprobás: filtro <b>Por aprobar</b> → revisá letra y tallas → <b>Aprobar</b> → <b>Guardar</b>. Para corregir, tocá la letra que dice la foto y escribí las tallas tal como aparecen (36-40 · 30 al 33 · 40/41/43). Con <b>Enter</b> pasás al siguiente. En computadora también podés tocar la letra en el teclado.</div>
 
         <div class="adm-lote" id="admLote" hidden>
           <div class="adm-lote-top"><strong id="loteCuenta">0 elegidos</strong><button class="btn btn-sm btn-ghost" id="loteQuitar">Quitar selección</button></div>
@@ -1266,6 +1269,7 @@
       tallasTexto: textoTallas(tallas),
       precio: precio,
       precioBase: precioBase,
+      sinPrecio: !precio,   // letra y tallas todavía por aprobar: se ve la foto y se consulta por WhatsApp
       esOferta: !!p.oferta && precio < precioBase,
       saldo: Math.max(0, precio - CONFIG.MONTO_ADELANTO),
       buscable: norm([p.marca, p.codigo, p.id, p.color, p.estilo].join(" "))
@@ -1383,15 +1387,16 @@
       (!color || p.color === color) &&
       (!talla || p.tallas.includes(talla)) &&
       palabras.every(w => p.buscable.includes(w)));
-    if (orden === "mayor") lista.sort((a, b) => b.precio - a.precio);
-    else if (orden === "nuevos") lista.sort((a, b) => String(b.alta || "").localeCompare(String(a.alta || "")) || a.precio - b.precio);
-    else lista.sort((a, b) => a.precio - b.precio);
+    const sp = (a, b) => a.sinPrecio - b.sinPrecio;   // los que todavía no tienen precio van al final
+    if (orden === "mayor") lista.sort((a, b) => sp(a, b) || b.precio - a.precio);
+    else if (orden === "nuevos") lista.sort((a, b) => sp(a, b) || String(b.alta || "").localeCompare(String(a.alta || "")) || a.precio - b.precio);
+    else lista.sort((a, b) => sp(a, b) || a.precio - b.precio);
     return lista;
   }
 
   // ── Tenis del día (lo elige el panel → Ofertas; el descuento ya viene en el precio) ──
   function pintarTenisDia() {
-    const p = ofertaDia && porId[ofertaDia.id];
+    const p = ofertaDia && porId[ofertaDia.id] && !porId[ofertaDia.id].sinPrecio ? porId[ofertaDia.id] : null;
     $("secTenisDia").hidden = !p;
     if (!p) return;
     $("h-tdia").textContent = `${p.marca} · ${p.codigo}`;
@@ -1440,13 +1445,21 @@
           <div class="pills"><span class="pill">${esc(p.marca)}</span><span class="pill pill-2">${esc(p.estilo)}</span></div>
           <strong>${esc(p.codigo)}</strong>
           <span class="meta">${p.color ? "Color: " + esc(p.color) : ""}${!p.tallas.length ? (p.color ? "<br>" : "") + "Tallas: consultar" : ""}</span>
+          ${p.sinPrecio ? `<div class="price-container"><span class="price por-confirmar">Precio por confirmar</span></div>` : `
           <div class="price-container">${p.esOferta ? `<span class="old-price">${fmt(p.precioBase)}</span>` : ""}<span class="price ${p.esOferta ? "oferta-precio" : ""}">${fmt(p.precio)}</span></div>
           ${p.esOferta ? `<span class="ahorro">Ahorrás ${fmt(p.precioBase - p.precio)}</span>` : ""}
-          <span class="abono-tag">Apartás con ${fmt(CONFIG.MONTO_ADELANTO)} · Saldo al recibir: ${fmt(p.saldo)}</span>
+          <span class="abono-tag">Apartás con ${fmt(CONFIG.MONTO_ADELANTO)} · Saldo al recibir: ${fmt(p.saldo)}</span>`}
         </div>
       </div>
-      <button type="button" class="btn-card-cart" data-carrito="${esc(p.id)}" aria-pressed="${item}" aria-label="Agregar ${esc(p.marca)} ${esc(p.codigo)} al carrito"><span class="agregar"><svg class="ico" aria-hidden="true"><use href="#i-carrito"/></svg> Agregar<span class="hide-mobile"> al carrito</span></span><span class="en"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> En el carrito</span></button>
+      ${p.sinPrecio ? `<a class="btn-card-cart" href="${esc(waLink(textoConsulta(p)))}" target="_blank" rel="noopener" data-consultar="${esc(p.id)}"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg> Consultar precio</a>` : `<button type="button" class="btn-card-cart" data-carrito="${esc(p.id)}" aria-pressed="${item}" aria-label="Agregar ${esc(p.marca)} ${esc(p.codigo)} al carrito"><span class="agregar"><svg class="ico" aria-hidden="true"><use href="#i-carrito"/></svg> Agregar<span class="hide-mobile"> al carrito</span></span><span class="en"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> En el carrito</span></button>`}
     </article>`;
+  }
+
+  // Modelos sin precio todavía (letra y tallas por aprobar): el cliente pregunta por WhatsApp, con el link de la foto.
+  function textoConsulta(p) {
+    return `¡Hola Shoetam! Me interesa este par:\n` +
+      `Modelo: ${p.marca} · ${p.codigo}${p.color ? " (" + p.color + ")" : ""}\n` +
+      `Foto: ${linkProducto(p)}\n\n¿Qué precio tiene y en qué tallas lo hay?`;
   }
 
   function render(reiniciar) {
@@ -1471,6 +1484,8 @@
 
   // Clics en tarjetas (catálogo y carrusel)
   function manejarClicTarjeta(e) {
+    const k = e.target.closest("[data-consultar]");
+    if (k) { const p = porId[k.dataset.consultar]; if (p) { estProd(p).w = (estProd(p).w || 0) + 1; estEnviar(); } return; }
     const c = e.target.closest("[data-carrito]");
     if (c) { e.stopPropagation(); alternarCarrito(c.dataset.carrito); return; }
     const a = e.target.closest("[data-abrir]");
@@ -1577,6 +1592,16 @@
       $("mPrecio").textContent = fmt(p.precio);
     }
     $("mSaldo").textContent = fmt(p.saldo);
+    if (p.sinPrecio) {   // todavía sin aprobar: sin precio, sin carrito ni apartado; se consulta por WhatsApp
+      $("mOldPrice").hidden = true;
+      $("mPrecio").className = "por-confirmar";
+      $("mPrecio").textContent = "Precio por confirmar";
+      $("mTallas").textContent = "Precio y tallas: te los confirmamos por WhatsApp";
+    }
+    $("modal").querySelector(".pago-box").hidden = p.sinPrecio;
+    $("modal").querySelector(".sizeblock").hidden = p.sinPrecio;
+    $("mCarrito").hidden = p.sinPrecio;
+    $("mPedir").textContent = p.sinPrecio ? "Consultar precio por WhatsApp" : "Pedir por WhatsApp";
     const item = carrito.find(f => f.id === p.id);
     $("mTalla").innerHTML = p.tallas.length
       ? `<option value="">Elegí tu talla</option>` + p.tallas.map(t => `<option value="${esc(t)}">Talla ${esc(t)}</option>`).join("")
@@ -1618,7 +1643,7 @@
     $("mSimilares").hidden = !lista.length;
     $("mSimilaresFila").innerHTML = lista.map(o => `<button type="button" class="mini" data-sim="${esc(o.id)}">
         <div class="mini-foto">${imgFoto(urlFoto(o, 240), "Tenis " + o.marca + " " + o.codigo, `data-alt="${esc(urlFotoRespaldo(o, 240))}" loading="lazy"`)}</div>
-        <strong>${fmt(o.precio)}</strong><span class="meta">${esc(o.marca)}</span></button>`).join("");
+        <strong>${o.sinPrecio ? "Por confirmar" : fmt(o.precio)}</strong><span class="meta">${esc(o.marca)}</span></button>`).join("");
   }
   $("mSimilaresFila").addEventListener("click", e => { const b = e.target.closest("[data-sim]"); if (b) abrirDetalle(b.dataset.sim); });
 
@@ -1644,6 +1669,12 @@
   $("mPedir").addEventListener("click", e => {
     if (!detalle) return;
     const p = detalle;
+    if (p.sinPrecio) {
+      estProd(p).w = (estProd(p).w || 0) + 1;
+      estEnviar();
+      e.currentTarget.href = waLink(textoConsulta(p));
+      return;
+    }
     const talla = $("mTalla").value;
     if (p.tallas.length && !talla) {
       e.preventDefault();
@@ -1671,7 +1702,7 @@
     if (!detalle) return;
     const url = linkProducto(detalle);
     if (navigator.share) {
-      try { await navigator.share({ title: `${detalle.marca} · ${detalle.codigo} | Shoetam`, text: `Mirá este par en Shoetam: ${detalle.marca} a ${fmt(detalle.precio)}`, url: url }); } catch (e) {}
+      try { await navigator.share({ title: `${detalle.marca} · ${detalle.codigo} | Shoetam`, text: `Mirá este par en Shoetam: ${detalle.marca}${detalle.sinPrecio ? "" : " a " + fmt(detalle.precio)}`, url: url }); } catch (e) {}
       return;
     }
     try { await navigator.clipboard.writeText(url); toast("Link copiado"); }
@@ -1698,7 +1729,7 @@
   function guardarCarrito() { almacen.set(CONFIG.CLAVE_CARRITO, JSON.stringify(carrito)); pintarContadorCarrito(); }
   function pintarContadorCarrito() {
     const b = $("carritoCount"); b.textContent = carrito.length; b.hidden = !carrito.length;
-    const conocidos = carrito.map(f => porId[f.id]).filter(Boolean);
+    const conocidos = carrito.map(f => porId[f.id]).filter(p => p && !p.sinPrecio);
     const total = conocidos.reduce((s, p) => s + p.precio, 0);
     $("barraCarrito").hidden = !carrito.length;
     document.body.classList.toggle("con-barra", carrito.length > 0);
@@ -1711,6 +1742,7 @@
   }
 
   function alternarCarrito(id, talla) {
+    if (!enCarrito(id) && porId[id] && porId[id].sinPrecio) { toast("Este par todavía no tiene precio: consultalo por WhatsApp"); return; }
     if (enCarrito(id)) { carrito = carrito.filter(f => f.id !== id); toast("Quitado del carrito"); }
     else {
       const p = porId[id];
@@ -1728,7 +1760,7 @@
   }
 
   function renderCarrito() {
-    const items = carrito.map(f => ({ f: f, p: porId[f.id] })).filter(x => x.p);
+    const items = carrito.map(f => ({ f: f, p: porId[f.id] })).filter(x => x.p && !x.p.sinPrecio);
     $("carritoVacio").hidden = items.length > 0;
     $("carritoResumen").hidden = !items.length;
     $("btnVaciarCarrito").hidden = !items.length;
@@ -1766,7 +1798,7 @@
     document.querySelectorAll("[data-carrito]").forEach(b => b.setAttribute("aria-pressed", "false"));
   });
   $("btnPedirCarrito").addEventListener("click", e => {
-    const items = carrito.map(f => ({ f: f, p: porId[f.id] })).filter(x => x.p);
+    const items = carrito.map(f => ({ f: f, p: porId[f.id] })).filter(x => x.p && !x.p.sinPrecio);
     // Igual que al pedir un solo par: cada uno necesita su talla
     const sinTalla = items.filter(({ f, p }) => p.tallas.length && !f.talla);
     if (sinTalla.length) {
@@ -1930,11 +1962,12 @@
     const pendientes = admin.productos.filter(esPendiente).length;
     const conSug = admin.productos.filter(tieneSugerencia).length;
     const automaticas = admin.productos.filter(esAutomatica).length;
-    $("admFiltro").value = pendientes ? "pendientes" : conSug ? "sugerencias" : "todos";
-    $("admFiltro").options[0].textContent = `Pendientes (sin letra o sin tallas): ${pendientes}`;
-    $("admFiltro").options[1].textContent = `Letra leída de la foto (para revisar): ${automaticas}`;
-    $("admFiltro").options[2].textContent = `Con sugerencia sin usar: ${conSug}`;
-    $("admFiltro").options[2].hidden = !conSug;
+    const opcion = v => $("admFiltro").querySelector(`option[value="${v}"]`);
+    $("admFiltro").value = conSug ? "sugerencias" : pendientes ? "pendientes" : "todos";
+    opcion("sugerencias").textContent = `Por aprobar (leídos de la foto): ${conSug}`;
+    opcion("sugerencias").hidden = !conSug;
+    opcion("pendientes").textContent = `Pendientes (sin letra o sin tallas): ${pendientes}`;
+    opcion("automaticas").textContent = `Aprobados con la letra leída de la foto: ${automaticas}`;
     $("loteLetras").innerHTML = admin.letras.map(l => `<button type="button" class="adm-letra" data-lote-letra="${l}" title="${fmt(admin.precios[l])}">${l}</button>`).join("");
     renderPrecios();
     renderAjustes();
@@ -1998,7 +2031,7 @@
         case "automaticas": return esAutomatica(p);
         case "sinletra": return !val(p, "letra");
         case "nuevos": return !!val(p, "insignia");
-        case "visibles": return !val(p, "oculto") && !!val(p, "letra");
+        case "visibles": return !val(p, "oculto");   // los sin letra también se ven (sin precio)
         case "ocultos": return !!val(p, "oculto");
         case "carrusel": return !!val(p, "carrusel");
         case "ofertas": return !!val(p, "oferta");
@@ -2020,7 +2053,7 @@
     $("admResumen").textContent = `Mostrando ${Math.min(admin.mostrados, n)} de ${n} · Total en la hoja: ${admin.productos.length}`;
     const sugEnLista = admin.lista.filter(p => tieneSugerencia(p) && !val(p, "letra")).length;
     $("admUsarSug").hidden = !sugEnLista;
-    $("admUsarSug").textContent = `Usar las ${sugEnLista} sugerencias de la lista`;
+    $("admUsarSug").textContent = `Aprobar lo leído en los ${sugEnLista} de la lista`;
     $("admVerMas").hidden = admin.mostrados >= n;
     $("admVerMas").textContent = `Ver más modelos (${n - admin.mostrados} más)`;
   }
@@ -2113,10 +2146,10 @@
     // Lo que se leyó de la foto
     const sug = card.querySelector(".adm-sug");
     sug.classList.remove("aviso");
-    const textoSug = [p.letraSugerida ? `letra <b>${esc(p.letraSugerida)}</b>` : "", p.tallasSugeridas.length ? `tallas <b>${esc(formatearTallas(p.tallasSugeridas))}</b>` : ""].filter(Boolean).join(" · ");
+    const textoSug = [p.letraSugerida ? `letra <b>${esc(p.letraSugerida)}</b> (${fmt(admin.precios[p.letraSugerida])})` : "", p.tallasSugeridas.length ? `tallas <b>${esc(formatearTallas(p.tallasSugeridas))}</b>` : ""].filter(Boolean).join(" · ");
     const yaUsada = (!p.letraSugerida || letra === p.letraSugerida) && (!p.tallasSugeridas.length || tallas.length);
     if (!p.letra && textoSug && !yaUsada) {
-      sug.innerHTML = `<span>La foto dice: ${textoSug}</span><button type="button" class="btn btn-primary btn-sm js-usar-sug">Usar</button>`;
+      sug.innerHTML = `<span>Leído de la foto: ${textoSug}</span><button type="button" class="btn btn-primary btn-sm js-usar-sug">Aprobar</button>`;
     } else if (!letra && p.lectura.indexOf("ERROR") === 0) {
       sug.classList.add("aviso");
       sug.textContent = "No se pudo leer esta foto automáticamente.";
@@ -2150,7 +2183,7 @@
     const base = Number(admin.precios[letra]) || 0;
     const o = parsearOferta(oferta);
     const final = base ? calcularPrecio(base, o) : 0;
-    card.querySelector(".adm-precio").innerHTML = !letra ? `<span class="adm-sinletra">Sin letra</span>`
+    card.querySelector(".adm-precio").innerHTML = !letra ? `<span class="adm-sinletra" title="En la web sale con Precio por confirmar">Sin precio en la web</span>`
       : o ? `<s>${fmt(base)}</s> <b class="rojo">${fmt(final)}</b>` : `<b>${fmt(base)}</b>`;
     card.querySelector(".adm-oferta-prev").textContent = !o ? "" : letra ? "Precio de oferta: " + fmt(final) : "Asigná una letra para calcularlo";
     const b = [];
@@ -2173,7 +2206,7 @@
     const id = card.dataset.id, p = admin.porId[id];
     const letra = e.target.closest(".js-letra");
     if (letra) { setCambio(id, "letra", letra.dataset.l); return; }
-    if (e.target.closest(".js-usar-sug")) { usarSugerencia(p); return; }
+    if (e.target.closest(".js-usar-sug")) { usarSugerencia(p); toast("Aprobado. Tocá Guardar para publicar el precio."); return; }
     if (e.target.closest(".js-tdia")) {
       const m = admin.ofertaDia.modelos, i = m.indexOf(id);
       if (i >= 0) m.splice(i, 1); else m.push(id);
@@ -2268,7 +2301,7 @@
     lista.forEach(usarSugerencia);
     renderAdmin(false);
     $("admUsarSug").hidden = true;
-    toast(`Sugerencias puestas en ${lista.length} modelos. Revisá las fotos y tocá Guardar.`, 5000);
+    toast(`Letra y tallas aprobadas en ${lista.length} modelos. Revisá las fotos y tocá Guardar para publicarlos.`, 5000);
   });
   // ── Detector de color: mira los píxeles de la foto y elige el color principal del tenis ──
   // Saca el fondo (los colores que dominan el borde de la foto) y cuenta el resto por color.
