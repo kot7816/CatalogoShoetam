@@ -29,7 +29,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --blanco:#FFFFFF; --gris:#EEF3F5; --gris2:#e2ebef; --borde:#d5e0e4; --turquesa:#2BA8A0; --turquesa-osc:#24968f;
+    --blanco:#FFFFFF; --gris:#EEF3F5; --gris2:#e2ebef; --borde:#d5e0e4; --turquesa:#2BA8A0; --turquesa-osc:#24968f; --alto-tira:40px;
     --carbon:#1F2933; --texto2:#4b5a66; --coral:#FF7A59; --rojo:#e53e3e;
     --radio:16px; --sombra:0 2px 10px rgba(31,41,51,.06); --sombra-lg:0 8px 24px rgba(31,41,51,.12);
   }
@@ -93,7 +93,7 @@
   .hero .sub{margin:0 auto 14px;max-width:560px;color:var(--texto2);font-size:15px}
   .hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
   .hero-cta .btn{min-height:46px;padding:10px 20px;font-size:15px}
-  #catalogo{scroll-margin-top:130px}
+  #catalogo{scroll-margin-top:calc(130px + var(--alto-tira))}
   .mi-talla{margin:14px 0 2px}
   .mi-talla-tit{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
   .mi-talla .chip{min-width:48px}
@@ -132,6 +132,23 @@
   .tag.clottam{background:#e6f6f5;border:1px solid #bceae6;color:#176d67}
   .nota{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px;margin:12px auto 0;max-width:760px;font-size:12px;color:#475569}
 
+  /* Tira de información general: queda fija debajo del encabezado al bajar y avanza sola si no cabe */
+  .info-tira{position:sticky;top:64px;z-index:45;height:var(--alto-tira);background:#e6f6f5;border-bottom:1px solid #bceae6}
+  .info-tira .tags{height:100%;align-items:center;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;gap:8px;margin:0 auto;padding:0 12px;max-width:1200px}
+  .info-tira .tags::-webkit-scrollbar{display:none}
+  .info-tira .tag{flex:0 0 auto;white-space:nowrap;background:#fff;padding:3px 12px;font-size:12.5px}
+  .tags.cabe{justify-content:center}
+  .mi-talla .chips{scrollbar-width:none}
+
+  /* Flecha para volver al inicio de los tenis (no hasta arriba del todo) */
+  .volver-tenis{position:fixed;right:14px;bottom:18px;z-index:95;width:48px;height:48px;border-radius:50%;border:0;background:var(--turquesa);color:var(--carbon);box-shadow:var(--sombra-lg);display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .volver-tenis[hidden]{display:none}
+  .volver-tenis .ico{width:24px;height:24px;transform:rotate(180deg)}
+  .barra-carrito:not([hidden]) ~ .volver-tenis{bottom:84px}
+  body.con-admin .volver-tenis{bottom:76px}
+  body.con-admin .barra-carrito:not([hidden]) ~ .volver-tenis{bottom:150px}
+  body.modal-abierto .volver-tenis{display:none}
+
   .carousel-section{margin:18px 0 24px}
   .section-header{margin-bottom:12px}
   .section-header h2{font-size:19px}
@@ -147,7 +164,7 @@
   .step-n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--turquesa);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
   .steps small{display:block;color:var(--texto2);font-size:13px}
 
-  .brands{position:sticky;top:64px;z-index:40;background:var(--blanco);padding:10px 0;border-bottom:1px solid var(--gris)}
+  .brands{position:sticky;top:calc(64px + var(--alto-tira));z-index:40;background:var(--blanco);padding:10px 0;border-bottom:1px solid var(--gris)}
   .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto;min-height:38px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--borde);background:#fff;font-weight:600;font-size:13px;white-space:nowrap}
@@ -487,6 +504,16 @@
   <span class="timer-box" id="timerBox">–</span>
 </div>
 
+<section class="info-tira" aria-label="Información general">
+  <div class="tags" id="tiraInfo">
+    <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-ubicacion"/></svg> Entrega gratis en Cartago centro y San José</span>
+    <span class="tag clottam"><svg class="ico" aria-hidden="true"><use href="#i-tienda"/></svg> Retiro gratis en sucursal Clottam (Paraíso de Cartago) · <a id="linkMapsClottam" target="_blank" rel="noopener">Ver en Maps</a></span>
+    <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-camion"/></svg> Envío gratis a todo Costa Rica por Correos</span>
+    <span class="tag"><svg class="ico ico-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg> Pedidos por WhatsApp</span>
+    <span class="tag" id="tagCalidad"><svg class="ico" aria-hidden="true"><use href="#i-etiqueta"/></svg> Calidad 1.1 · Réplicas, no originales</span>
+  </div>
+</section>
+
 <main class="wrap">
   <section class="hero" aria-labelledby="h-hero">
     <h1 id="h-hero">Tenis por pedido en Costa Rica</h1>
@@ -494,13 +521,6 @@
     <div class="hero-cta">
       <a class="btn btn-primary" href="#catalogo" id="btnVerCatalogo">Ver los tenis <svg class="ico" aria-hidden="true"><use href="#i-abajo"/></svg></a>
       <a class="btn btn-outline" id="btnHeroWa" target="_blank" rel="noopener"><svg class="ico ico-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg> Consultar por WhatsApp</a>
-    </div>
-    <div class="tags">
-      <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-ubicacion"/></svg> Entrega gratis en Cartago centro y San José</span>
-      <span class="tag clottam"><svg class="ico" aria-hidden="true"><use href="#i-tienda"/></svg> Retiro gratis en sucursal Clottam (Paraíso de Cartago) · <a id="linkMapsClottam" target="_blank" rel="noopener">Ver en Maps</a></span>
-      <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-camion"/></svg> Envío gratis a todo Costa Rica por Correos</span>
-      <span class="tag"><svg class="ico ico-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg> Pedidos por WhatsApp</span>
-      <span class="tag" id="tagCalidad"><svg class="ico" aria-hidden="true"><use href="#i-etiqueta"/></svg> Calidad 1.1 · Réplicas, no originales</span>
     </div>
   </section>
 
@@ -874,6 +894,7 @@
   <button class="btn btn-primary btn-sm" id="barraCarritoBtn">Ver carrito →</button>
 </div>
 
+<button type="button" class="volver-tenis" id="btnVolverTenis" aria-label="Volver al inicio de los tenis" hidden><svg class="ico" aria-hidden="true"><use href="#i-abajo"/></svg></button>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -1340,6 +1361,7 @@
     const resto = nombres.filter(m => !destacadas.includes(m)).sort((a, b) => a.localeCompare(b, "es"));
     const chip = (m, n) => `<button class="chip" data-marca="${esc(m)}" aria-pressed="${marcaActiva === m}">${esc(m)}<span class="cnt">${n}</span></button>`;
     $("chipsMarcas").innerHTML = chip("Todas", productos.length) + [...destacadas, ...resto].map(m => chip(m, conteo[m])).join("");
+    prepararTira($("chipsMarcas"));
   }
 
   function llenarSelect(id, etiqueta, valores, formato) {
@@ -1360,12 +1382,70 @@
     $("lblNuevos").hidden = !productos.some(esNuevo);
   }
 
+  // ── Tiras que avanzan solas (información general, marcas y tallas) ──
+  // Solo se mueven si no caben en la pantalla. Se detienen mientras el cliente las toca o pasa el mouse,
+  // y siguen solas unos segundos después. Para dar la vuelta sin saltos se agrega al final una copia
+  // de los botones (oculta para lectores de pantalla); los clics en la copia funcionan igual.
+  const TIRA_VELOCIDAD = 30;   // píxeles por segundo
+  const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tiras = new Map();
+  function prepararTira(el) {
+    const s = tiras.get(el);
+    if (!s) return;
+    el.querySelectorAll("[data-copia]").forEach(n => n.remove());
+    s.mitad = 0; s.pos = null;
+    const originales = [...el.children];
+    const visibles = originales.filter(n => !n.hidden);
+    const cabe = el.scrollWidth <= el.clientWidth + 2;
+    el.classList.toggle("cabe", cabe);
+    if (cabe || sinMovimiento || !visibles.length || !el.clientWidth) return;
+    originales.forEach(n => {
+      const c = n.cloneNode(true);
+      c.dataset.copia = "1";
+      c.setAttribute("aria-hidden", "true");
+      [c, ...c.querySelectorAll("*")].forEach(x => { x.removeAttribute("id"); if (x.matches("a,button")) x.tabIndex = -1; });
+      el.appendChild(c);
+    });
+    s.mitad = el.querySelector("[data-copia]:not([hidden])").offsetLeft - visibles[0].offsetLeft;
+  }
+  function activarTira(el) {
+    const s = { mitad: 0, pos: null, hasta: 0, visible: true };
+    tiras.set(el, s);
+    const pausa = ms => { s.hasta = ms === Infinity ? Infinity : performance.now() + ms; };
+    el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") pausa(Infinity); });
+    el.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") pausa(800); });
+    el.addEventListener("touchstart", () => pausa(Infinity), { passive: true });
+    el.addEventListener("touchend", () => pausa(3500), { passive: true });
+    el.addEventListener("touchcancel", () => pausa(3500), { passive: true });
+    el.addEventListener("wheel", () => pausa(3000), { passive: true });
+    el.addEventListener("click", () => { if (s.hasta !== Infinity) pausa(3000); });
+    el.addEventListener("focusin", e => { try { if (e.target.matches(":focus-visible")) pausa(Infinity); } catch (x) {} });
+    el.addEventListener("focusout", () => { if (s.hasta === Infinity) pausa(1500); });
+    if ("ResizeObserver" in window) new ResizeObserver(() => prepararTira(el)).observe(el);
+    if ("IntersectionObserver" in window) new IntersectionObserver(e => { s.visible = e[e.length - 1].isIntersecting; }).observe(el);
+    prepararTira(el);
+  }
+  let tiraAntes = 0;
+  function moverTiras(t) {
+    const dt = tiraAntes ? Math.min(50, t - tiraAntes) : 0;
+    tiraAntes = t;
+    tiras.forEach((s, el) => {
+      if (!s.mitad || !s.visible || s.hasta > t) { s.pos = null; return; }
+      if (s.pos == null) s.pos = el.scrollLeft;
+      s.pos += TIRA_VELOCIDAD * dt / 1000;
+      while (s.pos >= s.mitad) s.pos -= s.mitad;
+      el.scrollLeft = s.pos;
+    });
+    requestAnimationFrame(moverTiras);
+  }
+
   // ── Mi talla: el cliente ve primero lo que hay en su número (queda recordada) ──
   function pintarChipsTalla(tallas) {
     tallas = tallas || [...new Set(productos.flatMap(p => p.tallas))].sort((a, b) => parseFloat(a) - parseFloat(b));
     $("miTallaBox").hidden = tallas.length < 2;
     const chip = (t, txt) => `<button class="chip" data-talla="${esc(t)}" aria-pressed="${miTalla === t}">${esc(txt)}</button>`;
     $("chipsTalla").innerHTML = chip("", "Todas") + tallas.map(t => chip(t, t)).join("");
+    prepararTira($("chipsTalla"));
   }
   function elegirMiTalla(t) {
     miTalla = t || "";
@@ -1503,7 +1583,7 @@
     if (!b) return;
     marcaActiva = b.dataset.marca;
     if (marcaActiva !== "Todas") estSumar(est.b, marcaActiva);
-    document.querySelectorAll("#chipsMarcas .chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+    document.querySelectorAll("#chipsMarcas .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.marca === marcaActiva));
     b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
     render(true);
   });
@@ -2788,6 +2868,19 @@
   $("linkMapsClottam").href = CONFIG.MAPS_CLOTTAM;
   $("faqDia").textContent = $("bannerDia").textContent = CONFIG.DIA_LIMITE;
   $("tagCalidad").hidden = !CONFIG.MOSTRAR_CALIDAD;
+  ["tiraInfo", "chipsMarcas", "chipsTalla"].forEach(id => activarTira($(id)));
+  if (!sinMovimiento) requestAnimationFrame(moverTiras);
+
+  // Flecha: aparece cuando el cliente ya bajó por la lista y lo lleva al inicio de los tenis
+  // (marcas, talla y buscador a la vista), no hasta arriba del todo.
+  let flechaPendiente = false;
+  function revisarFlecha() {
+    flechaPendiente = false;
+    const inicio = $("catalogo").getBoundingClientRect().top + scrollY;
+    $("btnVolverTenis").hidden = scrollY < inicio + innerHeight;
+  }
+  addEventListener("scroll", () => { if (!flechaPendiente) { flechaPendiente = true; requestAnimationFrame(revisarFlecha); } }, { passive: true });
+  $("btnVolverTenis").addEventListener("click", () => $("catalogo").scrollIntoView({ behavior: "smooth", block: "start" }));
   document.querySelectorAll(".js-adelanto").forEach(el => { el.textContent = fmt(CONFIG.MONTO_ADELANTO); });
   $("siteLogo").addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
