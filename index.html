@@ -152,7 +152,7 @@
   .cta-form{display:grid;gap:12px}
   .cta-form label{display:grid;gap:4px;font-size:13px;color:var(--texto2);font-weight:600}
   .cta-form input:not([type=checkbox]),.cta-form select{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--borde);background:#fff;padding:8px 12px;font:inherit;font-size:16px;color:var(--carbon)}
-  .cta-form .fila2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cta-form .fila2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
   .cta-aviso{background:#e6f6f5;border:1px solid #bceae6;border-radius:12px;padding:10px 12px;font-size:13px;color:#176d67;line-height:1.45}
   .cta-form .cta-check{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--carbon);font-size:14px}
   .cta-check input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--turquesa)}
@@ -1706,7 +1706,7 @@
 
 
   // ═══════════════ CUENTA SHOETAM (D71) ═══════════════
-  // El cliente crea su cuenta con su número de WhatsApp y un PIN de 4 números. La cuenta y los beneficios
+  // El cliente crea su cuenta con su número de WhatsApp y una clave de 4 números que él mismo inventa (no hay códigos por SMS). La cuenta y los beneficios
   // viven en el ERP (el Apps Script hace de puente): aquí solo se muestran y se estima el ahorro del carrito.
   // El número se confirma cuando el cliente pide por WhatsApp desde ese mismo número.
   const CLAVE_CUENTA = "shoetam_cuenta";
@@ -1739,6 +1739,13 @@
     if (j && j.sesion === false && cuenta) guardarCuenta(null);
     return j || { ok: false, error: "No pudimos conectarnos. Probá de nuevo." };
   }
+  // El ERP habla de "PIN"; al cliente se le dice "clave" (para que no espere un código por SMS).
+  const textoClave = m => String(m || "")
+    .replace("Ese PIN es muy fácil de adivinar. Elegí otro.", "Esa clave es muy fácil (como 1111 o 1234). Elegí otra.")
+    .replace(/El PIN nuevo debe tener/g, "La clave nueva debe tener").replace(/El PIN debe tener/g, "Tu clave debe tener")
+    .replace(/Tu PIN actual no es correcto/g, "Tu clave actual no es correcta")
+    .replace(/^PIN equivocado/, "Clave equivocada").replace(/PIN equivocado/g, "clave equivocada")
+    .replace(/\btu PIN\b/g, "tu clave").replace(/\bPIN\b/g, "clave");
   async function refrescarCuenta() {
     if (!cuenta) return;
     try {
@@ -1781,11 +1788,11 @@
       cont.innerHTML = est.total ? `<div class="cart-benef">
           ${est.lineas.map(l => `<div class="pago-row"><span>${esc(l.nombre)}${l.n > 1 ? ` (${l.n})` : ""}</span><strong>−${fmt(l.monto)}</strong></div>`).join("")}
           <div class="pago-row total"><span>Pagás al recibir con tus beneficios:</span><strong style="color:#1d7f79">${fmt(Math.max(0, saldo - est.total))}</strong></div>
-          <small class="nota-adelanto">${cuenta.datos.estado === "confirmada" ? "Es un estimado: lo confirmamos cuando apartás." : "Se activan cuando confirmemos tu número con este pedido por WhatsApp."}</small></div>`
-        : `<small class="nota-adelanto">Con este pedido sumás sellos en tu cuenta (${ico("usuario")} ${esc(primerNombre(cuenta.datos.nombre))}).</small>`;
+          <small class="nota-adelanto">Se confirma al apartar.</small></div>`
+        : `<small class="nota-adelanto">Con este pedido sumás sellos.</small>`;
     } else {
       const est = estimarBeneficios(paresDe(items.map(x => x.p)), beneficiosCuentaNueva());
-      cont.innerHTML = est.total ? `<div class="promo-carrito"><span>${ico("regalo")} Con tu cuenta Shoetam gratis te ahorrás <b>${fmt(est.total)}</b> en este pedido.</span><button class="btn btn-primary btn-sm" type="button" data-crear-cuenta>Crear cuenta</button></div>` : "";
+      cont.innerHTML = est.total ? `<div class="promo-carrito"><span>${ico("regalo")} Con una cuenta gratis te ahorrás <b>${fmt(est.total)}</b>.</span><button class="btn btn-primary btn-sm" type="button" data-crear-cuenta>Crear cuenta</button></div>` : "";
     }
   }
   $("carritoBenef").addEventListener("click", e => { if (e.target.closest("[data-crear-cuenta]")) abrirCuenta("crear"); });
@@ -1805,7 +1812,7 @@
     const paraUsar = b ? (b.principales || []).reduce((s, x) => s + (Number(x.monto) || 0), 0) + (Number(b.premio_sellos) || 0) : 0;
     $("promoCuenta").hidden = !!cuenta && !paraUsar;
     $("promoCuentaTxt").innerHTML = !cuenta ? "Creá tu cuenta gratis y ganá <b>₡2.000</b> en tu primera compra."
-      : `${esc(primerNombre(cuenta.datos.nombre))}, tenés <b>${fmt(paraUsar)}</b> en beneficios para tu próximo pedido.`;
+      : `${esc(primerNombre(cuenta.datos.nombre))}, tenés <b>${fmt(paraUsar)}</b> de descuento para tu próximo pedido.`;
     $("promoCuentaBtn").textContent = cuenta ? "Ver mi cuenta" : "Crear mi cuenta";
   }
 
@@ -1817,12 +1824,12 @@
   }
   function pintarCuenta() {
     $("cuentaCuerpo").innerHTML = cuenta ? htmlMiCuenta(cuenta.datos) : `
-      <p style="margin:0 0 10px;font-size:14px">Creá tu cuenta <b>gratis</b> con tu número de WhatsApp y ganá:</p>
+      <p style="margin:0 0 10px;font-size:14px">Creá tu cuenta <b>gratis</b> y ganá:</p>
       <ul class="cta-benef">
-        <li>${ico("regalo")}<span>Bienvenida, en tu primera compra</span><b>−${fmt(BENEFICIOS_BASE.bienvenida)}</b></li>
-        <li>${ico("regalo")}<span>Tu cumpleaños, una vez al año</span><b>−${fmt(BENEFICIOS_BASE.cumpleanos)}</b></li>
-        <li>${ico("check")}<span>Tarjeta de sellos: con ${BENEFICIOS_BASE.sellos} pares, el siguiente</span><b>−${fmt(BENEFICIOS_BASE.premio)}</b></li>
-        <li>${ico("carrito")}<span>Cada par extra en el mismo pedido</span><b>−${fmt(BENEFICIOS_BASE.varios)}</b></li>
+        <li>${ico("regalo")}<span>Tu primera compra</span><b>−${fmt(BENEFICIOS_BASE.bienvenida)}</b></li>
+        <li>${ico("regalo")}<span>Tu cumpleaños</span><b>−${fmt(BENEFICIOS_BASE.cumpleanos)}</b></li>
+        <li>${ico("check")}<span>Cada ${BENEFICIOS_BASE.sellos} pares, el siguiente</span><b>−${fmt(BENEFICIOS_BASE.premio)}</b></li>
+        <li>${ico("carrito")}<span>Cada par extra del mismo pedido</span><b>−${fmt(BENEFICIOS_BASE.varios)}</b></li>
       </ul>
       <div class="cta-tabs" role="tablist">
         <button type="button" role="tab" data-vista="crear" aria-selected="${vistaCuenta === "crear"}">Crear cuenta</button>
@@ -1834,31 +1841,31 @@
     return `<form class="cta-form" id="formCrearCuenta" novalidate>
       <label>Tu nombre<input name="nombre" autocomplete="name" maxlength="80"></label>
       <label>Tu número de WhatsApp<input name="telefono" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="8888-8888" maxlength="20"></label>
-      <div class="cta-aviso">${ico("whatsapp")} Usá el <b>mismo número con el que nos vas a escribir por WhatsApp</b> para pedir. Así confirmamos que es tuyo y se activan tus beneficios.</div>
+      <div class="cta-aviso">${ico("whatsapp")} Usá el <b>mismo número con el que nos escribís</b>.</div>
       <div class="fila2">
-        <label>PIN de 4 números<input name="pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4"></label>
-        <label>Repetí el PIN<input name="pin2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4"></label>
+        <label>Creá tu clave<input name="pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4" placeholder="4 números"></label>
+        <label>Repetí tu clave<input name="pin2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4" placeholder="4 números"></label>
       </div>
+      <small class="nota-adelanto" style="margin-top:-6px">Es tu contraseña para entrar.</small>
       <div class="fila2">
-        <label>Día de tu cumpleaños<select name="dia"><option value="">Día</option>${Array.from({ length: 31 }, (_, i) => `<option>${i + 1}</option>`).join("")}</select></label>
-        <label>Mes<select name="mes"><option value="">Mes</option>${MESES_CTA.map((m, i) => `<option value="${i + 1}">${m}</option>`).join("")}</select></label>
+        <label>Cumpleaños<select name="dia"><option value="">Día</option>${Array.from({ length: 31 }, (_, i) => `<option>${i + 1}</option>`).join("")}</select></label>
+        <label>&nbsp;<select name="mes"><option value="">Mes</option>${MESES_CTA.map((m, i) => `<option value="${i + 1}">${m}</option>`).join("")}</select></label>
       </div>
-      <label>Correo (opcional)<input name="correo" type="email" autocomplete="email" maxlength="120" placeholder="Para avisarte si un beneficio está por vencer"></label>
-      <label class="cta-check"><input type="checkbox" name="ofertas"><span>Quiero recibir ofertas y novedades de Shoetam</span></label>
+      <label>Correo (opcional)<input name="correo" type="email" autocomplete="email" maxlength="120" placeholder="tucorreo@gmail.com"></label>
+      <label class="cta-check"><input type="checkbox" name="ofertas"><span>Quiero recibir ofertas</span></label>
       <label class="cta-check"><input type="checkbox" name="privacidad"><span>Acepto el <a href="#" data-aviso>aviso de privacidad</a></span></label>
-      <div class="cta-aviso" id="avisoPrivacidad" hidden><b>Aviso de privacidad.</b> Shoetam guarda tu nombre, tu número de WhatsApp, tu cumpleaños y, si lo das, tu correo, solo para manejar tus pedidos y tus beneficios. Si aceptás recibir ofertas, también para enviártelas; lo podés quitar cuando quieras en "Mi cuenta". No vendemos ni compartimos tus datos. Podés pedir verlos, corregirlos o borrarlos escribiéndonos por WhatsApp (Ley 8968 de Costa Rica). Tu PIN se guarda cifrado: nadie de Shoetam lo puede ver.</div>
+      <div class="cta-aviso" id="avisoPrivacidad" hidden>Usamos tus datos solo para tus pedidos, tus beneficios y, si aceptás, para enviarte ofertas. No los compartimos. Si querés que los borremos, escribinos por WhatsApp (Ley 8968). Tu clave se guarda cifrada.</div>
       <div class="cta-error" role="alert"></div>
       <button class="btn btn-primary" type="submit">Crear mi cuenta</button>
-      <small class="nota-adelanto">Tu cumpleaños no se puede cambiar después: revisalo bien.</small>
     </form>`;
   }
   function htmlEntrarCuenta() {
     return `<form class="cta-form" id="formEntrarCuenta" novalidate>
       <label>Tu número de WhatsApp<input name="telefono" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="8888-8888" maxlength="20"></label>
-      <label>Tu PIN<input name="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4"></label>
+      <label>Tu clave<input name="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4"></label>
       <div class="cta-error" role="alert"></div>
       <button class="btn btn-primary" type="submit">Entrar</button>
-      <a class="nota-adelanto" style="text-align:center" target="_blank" rel="noopener" href="${esc(waLink("¡Hola Shoetam! Olvidé el PIN de mi cuenta."))}">¿Olvidaste tu PIN? Escribinos por WhatsApp</a>
+      <a class="nota-adelanto" style="text-align:center" target="_blank" rel="noopener" href="${esc(waLink("¡Hola Shoetam! Olvidé la clave de mi cuenta."))}">¿Olvidaste tu clave? Escribinos</a>
     </form>`;
   }
   const ETAPAS_CTA = { pendiente_adelanto: "Esperando el adelanto", confirmado: "Apartado", solicitado_proveedor: "Pedido al proveedor",
@@ -1872,32 +1879,31 @@
     const para = Number(b.sellos_para_premio) || BENEFICIOS_BASE.sellos, tiene = Math.min(Number(b.sellos) || 0, para);
     const items = (b.principales || []).map(x => `<li>${ico("regalo")}<span>${esc(x.nombre)}<br><small>${esc(x.detalle || "")}${x.vence ? " · vence el " + esc(fechaCta(x.vence)) : ""}</small></span><b>−${fmt(x.monto)}</b></li>`);
     if (Number(b.premio_sellos) > 0) items.unshift(`<li>${ico("check")}<span>Premio de tu tarjeta de sellos<br><small>En tu próximo par</small></span><b>−${fmt(b.premio_sellos)}</b></li>`);
-    items.push(`<li>${ico("carrito")}<span>Varios pares<br><small>Por cada par extra en el mismo pedido</small></span><b>−${fmt(b.varios_pares || BENEFICIOS_BASE.varios)}</b></li>`);
+    items.push(`<li>${ico("carrito")}<span>Varios pares<br><small>Por cada par extra</small></span><b>−${fmt(b.varios_pares || BENEFICIOS_BASE.varios)}</b></li>`);
     return `
       <p style="font-size:16px;margin:0 0 10px">¡Hola, <b>${esc(primerNombre(d.nombre))}</b>!</p>
-      ${d.estado !== "confirmada" ? `<div class="cta-aviso">Tu número <b>${esc(telLindo(d.telefono))}</b> se confirma con tu primer pedido por WhatsApp desde ese mismo número. Ahí se activan tus beneficios.</div>` : ""}
-      <div class="cta-seccion"><h4>Tenés para usar</h4><ul class="cta-benef">${items.join("")}</ul>
-        <small class="nota-adelanto">Se usa un descuento principal por pedido (el más alto) y los demás quedan guardados. Se rebajan del saldo, no del adelanto.</small></div>
+      ${d.estado !== "confirmada" ? `<div class="cta-aviso">Tus descuentos se activan con tu primer pedido por WhatsApp desde el <b>${esc(telLindo(d.telefono))}</b>.</div>` : ""}
+      <div class="cta-seccion"><h4>Tenés para usar</h4><ul class="cta-benef">${items.join("")}</ul></div>
       <div class="cta-seccion"><h4>Tu tarjeta de sellos</h4>
         <div class="sellos">${Array.from({ length: para }, (_, i) => `<span class="sello ${i < tiene ? "lleno" : ""}">${i < tiene ? ico("check") : ""}</span>`).join("")}</div>
-        <small class="nota-adelanto">${Number(b.premio_sellos) > 0 ? `¡Completaste tu tarjeta! Tu próximo par lleva ${fmt(b.premio_sellos)} menos.`
-          : `Llevás ${tiene} de ${para}. Ganás 1 sello por cada par entregado y pagado; con ${para}, el siguiente par lleva ${fmt(BENEFICIOS_BASE.premio)} menos.`}</small></div>
+        <small class="nota-adelanto">${Number(b.premio_sellos) > 0 ? `¡Tarjeta llena! Tu próximo par lleva ${fmt(b.premio_sellos)} menos.`
+          : `1 sello por par. Con ${para}, el siguiente lleva ${fmt(BENEFICIOS_BASE.premio)} menos.`}</small></div>
       ${(d.pedidos || []).length ? `<div class="cta-seccion"><h4>Mis pedidos</h4>${d.pedidos.map(p => `<div class="cta-pedido"><span><b>${esc(p.codigo || "")}</b> · ${esc(fechaCta(p.fecha))} · ${Number(p.pares) || 0} ${Number(p.pares) === 1 ? "par" : "pares"}</span><span>${esc(estadoPedidoCuenta(p))}</span></div>`).join("")}</div>` : ""}
       <div class="cta-seccion"><h4>Mis datos</h4>
         <p style="font-size:13px;margin:0 0 10px;color:var(--texto2)">WhatsApp ${esc(telLindo(d.telefono))} · Cumpleaños: ${Number(d.cumple_dia)} de ${MESES_CTA[Number(d.cumple_mes) - 1] || ""}</p>
         <form class="cta-form" id="formDatosCuenta" novalidate>
-          <label>Correo (para avisarte si un beneficio está por vencer)<input name="correo" type="email" autocomplete="email" maxlength="120" value="${esc(d.correo || "")}" placeholder="tucorreo@gmail.com"></label>
-          <label class="cta-check"><input type="checkbox" name="ofertas" ${d.acepta_ofertas ? "checked" : ""}><span>Quiero recibir ofertas y novedades de Shoetam</span></label>
-          <details><summary style="cursor:pointer;font-size:13px;font-weight:600">Cambiar mi PIN</summary>
+          <label>Correo<input name="correo" type="email" autocomplete="email" maxlength="120" value="${esc(d.correo || "")}" placeholder="tucorreo@gmail.com"></label>
+          <label class="cta-check"><input type="checkbox" name="ofertas" ${d.acepta_ofertas ? "checked" : ""}><span>Quiero recibir ofertas</span></label>
+          <details><summary style="cursor:pointer;font-size:13px;font-weight:600">Cambiar mi clave</summary>
             <div class="fila2" style="margin-top:8px">
-              <label>PIN actual<input name="pinActual" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4"></label>
-              <label>PIN nuevo<input name="pinNuevo" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4"></label>
+              <label>Clave actual<input name="pinActual" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4"></label>
+              <label>Clave nueva<input name="pinNuevo" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4"></label>
             </div></details>
           <div class="cta-error" role="alert"></div>
           <button class="btn btn-outline" type="submit">Guardar cambios</button>
         </form>
       </div>
-      <button class="btn btn-ghost" id="btnSalirCuenta" type="button" style="margin-top:14px;width:100%">Salir de mi cuenta</button>`;
+      <button class="btn btn-ghost" id="btnSalirCuenta" type="button" style="margin-top:14px;width:100%">Salir</button>`;
   }
 
   // Eventos de la ventana (se repinta entera, por eso van delegados)
@@ -1924,20 +1930,20 @@
     if (f.id === "formCrearCuenta") {
       if (v("nombre").length < 2) return error("Escribí tu nombre.");
       if (!/^\d{8}$/.test(tel) && !/^\+\d{8,15}$/.test(tel)) return error("Tu número de WhatsApp debe tener 8 dígitos.");
-      if (!/^\d{4}$/.test(v("pin"))) return error("El PIN debe tener 4 números.");
-      if (v("pin") !== v("pin2")) return error("Los dos PIN no coinciden.");
+      if (!/^\d{4}$/.test(v("pin"))) return error("Tu clave debe tener 4 números.");
+      if (v("pin") !== v("pin2")) return error("Las dos claves no son iguales.");
       if (!v("dia") || !v("mes")) return error("Elegí el día y el mes de tu cumpleaños.");
       if (!f.elements.privacidad.checked) return error("Para crear tu cuenta tenés que aceptar el aviso de privacidad.");
       datos = { tipo: "registrar", nombre: v("nombre"), telefono: tel, pin: v("pin"), cumpleDia: Number(v("dia")), cumpleMes: Number(v("mes")),
                 correo: v("correo"), ofertas: f.elements.ofertas.checked, privacidad: true };
     } else if (f.id === "formEntrarCuenta") {
       if (!/^\d{8}$/.test(tel) && !/^\+\d{8,15}$/.test(tel)) return error("Tu número de WhatsApp debe tener 8 dígitos.");
-      if (!/^\d{4}$/.test(v("pin"))) return error("Tu PIN tiene 4 números.");
+      if (!/^\d{4}$/.test(v("pin"))) return error("Tu clave tiene 4 números.");
       datos = { tipo: "entrar", telefono: tel, pin: v("pin") };
     } else if (f.id === "formDatosCuenta") {
       datos = { tipo: "actualizar", correo: v("correo"), ofertas: f.elements.ofertas.checked };
       if (v("pinNuevo") || v("pinActual")) {
-        if (!/^\d{4}$/.test(v("pinNuevo"))) return error("El PIN nuevo debe tener 4 números.");
+        if (!/^\d{4}$/.test(v("pinNuevo"))) return error("La clave nueva debe tener 4 números.");
         datos.pinActual = v("pinActual"); datos.pinNuevo = v("pinNuevo");
       }
     } else return;
@@ -1945,7 +1951,7 @@
     btn.disabled = true; btn.textContent = "Un momento…";
     try {
       const j = await llamarCuenta(datos);
-      if (!j.ok) return error(j.error || "No se pudo. Probá de nuevo.");
+      if (!j.ok) return error(textoClave(j.error) || "No se pudo. Probá de nuevo.");
       guardarCuenta(j.token || (cuenta && cuenta.token), j.cuenta);
       pintarCuenta();
       toast(datos.tipo === "registrar" ? "¡Listo! Tu cuenta quedó creada." : datos.tipo === "entrar" ? `¡Hola, ${primerNombre(j.cuenta.nombre)}!` : "Guardado");
