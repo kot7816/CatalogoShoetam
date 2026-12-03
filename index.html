@@ -553,7 +553,6 @@
     <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-camion"/></svg> Envío gratis a todo Costa Rica por Correos</span>
     <span class="tag"><svg class="ico ico-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg> Pedidos por WhatsApp</span>
     <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg> Creá tu cuenta Shoetam: ₡2.000 en tu primera compra</span>
-    <span class="tag" id="tagCalidad"><svg class="ico" aria-hidden="true"><use href="#i-etiqueta"/></svg> Calidad 1.1 · Réplicas, no originales</span>
   </div>
 </section>
 
@@ -669,7 +668,6 @@
     <details class="q"><summary>¿Dónde puedo retirar o recibir mi pedido?</summary><p>Tenés 3 opciones: entrega personal gratis en Cartago centro y San José (día y hora a coordinar); retiro gratis en la sucursal de Clottam en Paraíso de Cartago (solo entrega de pedidos previamente apartados; tenés 7 días para retirarlo desde que te avisamos que está listo); o envío gratis a todo el país por Correos de Costa Rica.</p></details>
     <details class="q"><summary>¿Puedo hacer cambios?</summary><p>Solo por defecto de producto, dentro de 7 días de la entrega y con fotos del defecto.</p></details>
     <details class="q"><summary>¿Puedo anular mi pedido?</summary><p>Sí, mientras todavía no hayamos hecho el pedido al proveedor: en ese caso te devolvemos el adelanto completo. Una vez hecho el pedido al proveedor, el adelanto ya no se devuelve.</p></details>
-    <details class="q"><summary>¿Qué calidad tienen?</summary><p>Réplicas calidad 1.1, no originales. Cada par se revisa antes de entregarse.</p></details>
   </section>
 </main>
 
@@ -988,7 +986,6 @@
     // Corte semanal: lo que se aparta antes del sábado 10:00 a.m. entra en el retiro de ese sábado
     DIA_LIMITE: "sábado", HORA_LIMITE: "10:00 a.m.",
     DIA_CORTE: 6, HORA_CORTE: 10, MINUTO_CORTE: 0,       // 0 = domingo … 6 = sábado, hora de Costa Rica
-    MOSTRAR_CALIDAD: true,
     // Etiquetas para elegir en el panel (también se puede escribir otra). Nunca "original".
     ETIQUETAS: ["Nuevo", "Más vendido", "Últimos pares", "Tendencia", "Recomendado", "Edición limitada", "Disponible ya", "Precio especial"],
     MARCAS_DESTACADAS: ["Nike", "Adidas", "New Balance", "Jordan", "Puma"],
@@ -3248,7 +3245,6 @@
   $("footIg").href = CONFIG.INSTAGRAM;
   $("linkMapsClottam").href = CONFIG.MAPS_CLOTTAM;
   $("faqDia").textContent = $("bannerDia").textContent = CONFIG.DIA_LIMITE;
-  $("tagCalidad").hidden = !CONFIG.MOSTRAR_CALIDAD;
   pintarEstadoCuenta();
   $("btnCuenta").addEventListener("click", () => abrirCuenta());
   $("promoCuentaBtn").addEventListener("click", () => abrirCuenta(cuenta ? null : "crear"));
