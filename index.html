@@ -1080,6 +1080,27 @@
   .pe-pasos li:nth-child(3) .pe-n{background:var(--amarillo)}
   .pe-seguir{width:100%;margin-top:10px;min-height:48px}
 
+  /* Aviso "Estamos actualizando el catálogo" (lo enciende el dueño) */
+  .aviso-act{display:flex;align-items:center;gap:10px;background:var(--amarillo);color:var(--carbon);border-bottom:2.5px solid var(--carbon);padding:9px 16px;font-size:14px;line-height:1.35}
+  .aviso-act[hidden]{display:none}
+  .aviso-act > .ico{flex:0 0 22px;width:22px;height:22px;animation:girar-aviso 2.4s linear infinite}
+  @keyframes girar-aviso{to{transform:rotate(360deg)}}
+  .aviso-act > span{flex:1;min-width:0}
+  .aviso-act-wa{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;background:var(--carbon);color:#fff;border-radius:10px;padding:7px 11px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+  .aviso-act-wa .ico{width:16px;height:16px}
+  .aviso-act-grid{border:2px solid var(--carbon);border-radius:14px;box-shadow:var(--sombra);margin:0 0 14px}
+  @media (min-width:900px){.aviso-act:not(.aviso-act-grid){justify-content:center}.aviso-act:not(.aviso-act-grid) > span{flex:0 1 auto}}
+  @media (prefers-reduced-motion:reduce){.aviso-act > .ico{animation:none}}
+
+  /* Carrito: el botón de pedir queda fijo abajo, siempre a la vista */
+  .cart-pedir{position:sticky;bottom:calc(-28px - env(safe-area-inset-bottom));margin:14px -18px calc(-28px - env(safe-area-inset-bottom));padding:10px 18px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:2.5px solid var(--carbon);z-index:3;display:grid;gap:6px}
+  .cart-pedir[hidden]{display:none}
+  .cart-pedir-txt{display:flex;justify-content:center;align-items:baseline;gap:4px;font-size:13px;color:var(--texto2)}
+  .cart-pedir-txt b{font-size:16px;color:var(--carbon)}
+  .cart-pedir .btn-wa{width:100%;min-height:52px;font-size:16px}
+  #carritoCorte .cart-aviso{margin:12px 0 0;font-size:12px}
+  @media (min-width:640px){.cart-pedir{bottom:-24px;margin:14px -24px -24px;padding:10px 24px 14px}}
+
   /* Mapa del local de Ícor, al final */
   a.tira-retiro{color:inherit;text-decoration:none}
   a.tira-retiro[href]{cursor:pointer}
@@ -1206,6 +1227,13 @@
   </div>
 </section>
 
+<!-- Aviso "Estamos actualizando el catálogo": lo enciende y apaga el dueño desde el menú de la hoja (👟 Shoetam → 📢) -->
+<div class="aviso-act" id="avisoAct" role="status" hidden>
+  <svg class="ico" aria-hidden="true"><use href="#i-recargar"/></svg>
+  <span><b>Estamos actualizando el catálogo.</b> <span class="js-aviso-act-txt">Pronto vas a ver todos los precios. Si tenés dudas, escribinos.</span></span>
+  <a class="aviso-act-wa js-aviso-act-wa" target="_blank" rel="noopener"><svg class="ico ico-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg> Escribinos</a>
+</div>
+
 <!-- PORTADA (diseño urbano): va afuera del <main> para que el fondo negro y la cinta ocupen todo el ancho -->
 <div class="portada">
  <div class="wrap">
@@ -1317,6 +1345,11 @@
     </div>
 
     <div class="notice" id="estadoConexion" hidden></div>
+    <div class="aviso-act aviso-act-grid" id="avisoActGrid" role="note" hidden>
+      <svg class="ico" aria-hidden="true"><use href="#i-recargar"/></svg>
+      <span><b>Catálogo en actualización:</b> <span class="js-aviso-act-txt">Pronto vas a ver todos los precios. Si tenés dudas, escribinos.</span></span>
+      <a class="aviso-act-wa js-aviso-act-wa" target="_blank" rel="noopener"><svg class="ico ico-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg> Escribinos</a>
+    </div>
     <!-- Pantallas de aviso (sin internet, error de carga, catálogo actualizándose): las llena mostrarPantalla() -->
     <div class="pantalla" id="pantallaEstado" hidden role="status" aria-live="polite">
       <div class="pantalla-ilu" aria-hidden="true">
@@ -1514,13 +1547,18 @@
           <button type="button" class="ee-op" data-entrega="correos" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-camion"/></svg><span><b>Envío por Correos</b><small>Gratis a todo el país</small></span></button>
         </div>
       </div>
-      <small class="nota-adelanto">Si anulás antes de que hagamos el pedido al proveedor, te devolvemos el adelanto. Después ya no se devuelve.</small>
-      <a class="btn btn-wa" id="btnPedirCarrito" target="_blank" rel="noopener" style="margin-top:12px"><svg class="ico ico-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg> Pedir mi carrito por WhatsApp</a>
       <button class="btn btn-sinpe" id="btnSinpeCarrito" type="button" hidden>Apartar ya con SINPE Móvil</button>
+      <small class="nota-adelanto">Si anulás antes de que hagamos el pedido al proveedor, te devolvemos el adelanto. Después ya no se devuelve.</small>
+      <div id="carritoCorte"></div>
     </div>
     <div id="carritoVacio" style="text-align:center;padding:36px 16px;color:var(--texto2)">
       <p style="margin:0 0 10px">Tu carrito está vacío.</p>
       <small>Tocá <b>Agregar al carrito</b> en cualquier par para pedir varios a la vez.</small>
+    </div>
+    <!-- Pedir: fijo abajo del carrito, siempre a la vista aunque el cliente no baje -->
+    <div class="cart-pedir" id="carritoPedir" hidden>
+      <div class="cart-pedir-txt"><span id="carritoPedirN"></span><b id="carritoPedirTotal"></b></div>
+      <a class="btn btn-wa" id="btnPedirCarrito" target="_blank" rel="noopener"><svg class="ico ico-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg> Pedir mi carrito por WhatsApp</a>
     </div>
   </div>
 </div>
@@ -2311,7 +2349,18 @@
     return data;
   }
 
+  // "Estamos actualizando el catálogo": el dueño lo enciende desde la hoja (👟 Shoetam → 📢). Llega como data.aviso:
+  // 1 = texto de siempre; un texto = ese mensaje (se pone con textContent, nunca como HTML); 0 o nada = apagado.
+  function pintarAvisoActualizando(aviso) {
+    const on = !!aviso;
+    const texto = typeof aviso === "string" && aviso.trim() ? quitarEmojis(aviso).trim().slice(0, 200)
+      : "Pronto vas a ver todos los precios. Si tenés dudas, escribinos.";
+    document.querySelectorAll(".js-aviso-act-txt").forEach(e => { e.textContent = texto; });
+    document.querySelectorAll(".js-aviso-act-wa").forEach(e => { e.href = waLink("¡Hola Shoetam! Vi que están actualizando el catálogo. Tengo una consulta:"); });
+    $("avisoAct").hidden = $("avisoActGrid").hidden = !on;
+  }
   function aplicarDatos(data) {
+    pintarAvisoActualizando(data.aviso);
     const firma = JSON.stringify([data.productos || data.filas, data.carrusel, data.ofertaDia]);
     if (firma === firmaDatos) return false;
     firmaDatos = firma;
@@ -3659,8 +3708,9 @@
     }
     if (hayPares) {
       const e = fechasEntrega();
-      html += `<div class="cart-aviso corte"><span><svg class="ico ico-sm" aria-hidden="true"><use href="#i-reloj"/></svg> Tus pares quedan guardados hasta el corte del <b>${e.corte}, ${CONFIG.HORA_LIMITE}</b>: después entra el catálogo nuevo y pueden ya no estar. ¡Apartalos antes!</span></div>`;
-    }
+      // Va al final del carrito, debajo de la entrega: no es lo primero que tiene que ver para pedir
+      $("carritoCorte").innerHTML = `<div class="cart-aviso corte"><span><svg class="ico ico-sm" aria-hidden="true"><use href="#i-reloj"/></svg> Tus pares quedan guardados hasta el corte del <b>${e.corte}, ${CONFIG.HORA_LIMITE}</b>: después entra el catálogo nuevo y pueden ya no estar. ¡Apartalos antes!</span></div>`;
+    } else $("carritoCorte").innerHTML = "";
     $("carritoAvisos").innerHTML = html;
   }
   $("carritoAvisos").addEventListener("click", e => {
@@ -3676,6 +3726,7 @@
     pintarAvisosCarrito(items.length > 0);
     $("carritoVacio").hidden = items.length > 0;
     $("carritoResumen").hidden = !items.length;
+    $("carritoPedir").hidden = !items.length;
     $("btnVaciarCarrito").hidden = !items.length;
     $("carritoLista").innerHTML = items.map(({ f, p }) => `
       <div class="cart-item" data-id="${esc(p.id)}">
@@ -3692,6 +3743,8 @@
     const adelanto = items.length * CONFIG.MONTO_ADELANTO;
     $("carritoTotal").textContent = fmt(total);
     $("carritoAdelanto").textContent = fmt(adelanto);
+    $("carritoPedirN").textContent = items.length === 1 ? "1 par · total " : items.length + " pares · total ";
+    $("carritoPedirTotal").textContent = fmt(total);
     $("carritoSaldo").textContent = fmt(items.reduce((s, x) => s + x.p.saldo, 0));
     pintarBeneficiosCarrito(items);
   }
