@@ -207,6 +207,11 @@
   fieldset.elegir-estrellas input:checked~label{color:#e0a100}
   @media (hover:hover){fieldset.elegir-estrellas label:hover,fieldset.elegir-estrellas label:hover~label{color:#e0a100}}
   fieldset.elegir-estrellas input:focus-visible+label{outline:2px solid var(--turquesa);border-radius:8px}
+  .avisame{width:100%;max-width:360px;margin-top:10px}
+  .avisame summary{cursor:pointer;font-size:14px;font-weight:600;color:#1d7f79;padding:8px 0;list-style:none;text-align:center;text-decoration:underline}
+  .avisame summary::-webkit-details-marker{display:none}
+  .avisame form{background:var(--gris);border-radius:14px;padding:12px;text-align:left}
+  .avisame .talla-chip{min-width:46px;min-height:42px;font-size:14px}
   .resenas-vacio{text-align:center;font-size:14px;color:var(--texto2);margin:0}
   .dejar-resena{max-width:420px;margin:14px auto 0}
   .dejar-resena summary{list-style:none;display:flex;width:100%;cursor:pointer}
@@ -269,7 +274,7 @@
   .cta-tabs button[aria-selected="true"]{background:#fff;color:var(--carbon);box-shadow:var(--sombra)}
   .cta-form{display:grid;gap:12px}
   .cta-form label{display:grid;gap:4px;font-size:13px;color:var(--texto2);font-weight:600}
-  .cta-form input:not([type=checkbox]),.cta-form select{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--borde);background:#fff;padding:8px 12px;font:inherit;font-size:16px;color:var(--carbon)}
+  .cta-form input:not([type=checkbox]):not([type=radio]),.cta-form select,.cta-form textarea{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--borde);background:#fff;padding:8px 12px;font:inherit;font-size:16px;color:var(--carbon)}
   .cta-form .fila2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
   .cta-aviso{background:#e6f6f5;border:1px solid #bceae6;border-radius:12px;padding:10px 12px;font-size:13px;color:#176d67;line-height:1.45}
   .cta-form .cta-check{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--carbon);font-size:14px}
@@ -545,6 +550,12 @@
   .adm-input.js-tallas{font-weight:700;font-size:16px}
   .adm-tallas-prev{font-size:12px;color:#1d7f79;font-weight:600}
   .adm-pills{display:flex;flex-wrap:wrap;gap:5px}
+  .adm-rango{margin:2px 0 4px}
+  .adm-rango-lbl{font-size:12.5px;color:var(--texto2)}
+  .adm-rango-lbl b{color:var(--carbon)}
+  .adm-rango-ext{display:flex;justify-content:space-between;padding:0 calc(100% / (2 * var(--n)));margin-top:-6px;font-size:12px;font-weight:700;color:var(--texto2)}
+  .adm-rango-ext span{transform:translateX(-50%)}
+  .adm-rango-ext span:last-child{transform:translateX(50%)}
   .adm-pill{min-width:38px;min-height:36px;border-radius:8px;border:1.5px solid var(--borde);background:#fff;font-size:13px;font-weight:600}
   .adm-pill[aria-pressed="true"]{background:var(--turquesa);border-color:var(--turquesa)}
   .adm-fila2{display:grid;grid-template-columns:1fr;gap:10px}
@@ -1117,6 +1128,10 @@
   #mapaIcor .mapa-botones{margin-top:16px}
   #mapaIcor .btn-outline{background:transparent;color:#fff;border-color:#fff}
 
+  /* "¿No está tu talla? Te avisamos" (solo en esta copia) con el estilo urbano */
+  .avisame summary{color:var(--carbon);text-decoration-thickness:2px;text-underline-offset:3px}
+  .avisame form{background:var(--papel);border:2px solid var(--carbon);box-shadow:var(--sombra)}
+
   /* Par que ya no está */
   .ne-sheet{max-width:560px;text-align:center}
   #neTit{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(32px,9vw,44px);line-height:.95;letter-spacing:.4px;margin:4px 0 10px}
@@ -1489,6 +1504,16 @@
         <small class="ayuda-talla">¿Tenés duda con la talla? Tocá "No estoy seguro" y te ayudamos a elegirla.</small>
         <select id="mTalla" class="sr" tabindex="-1" aria-hidden="true"></select>
       </div>
+      <details class="avisame" id="mAvisame" hidden>
+        <summary>¿No está tu talla? Te avisamos</summary>
+        <form class="cta-form" id="formAvisame" novalidate>
+          <div class="tallas-chips" id="avTallas" role="group" aria-label="Tu talla"></div>
+          <label id="avTelCampo">Tu WhatsApp<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="8888-8888"></label>
+          <div class="cta-error" role="alert"></div>
+          <button class="btn btn-primary" type="submit">Avisame</button>
+          <small class="nota-adelanto" id="avNota"></small>
+        </form>
+      </details>
       <div class="entrega-est" id="mEntrega"></div>
       <div class="elige-entrega" data-ee>
         <div class="ee-tit">¿Cómo lo querés recibir? <small>Opcional · todo es gratis · lo podés cambiar después</small></div>
@@ -2247,6 +2272,32 @@
   const hoyCR = () => new Date(Date.now() - 6 * 3600000).toISOString().slice(0, 10);
   const sumarDias = (f, n) => new Date(Date.parse(f) + n * 86400000).toISOString().slice(0, 10);
   const fechaCorta = f => Number(f.slice(8, 10)) + " " + MESES[Number(f.slice(5, 7)) - 1];
+
+  // ── De dónde llegó el cliente (D83): link con ?de=instagram, la página de la que viene o el código de un amigo ──
+  // Se recuerda 30 días y viaja solo con su pedido. Sin datos personales.
+  const canal = (() => {
+    const q = new URLSearchParams(location.search), ua = navigator.userAgent || "";
+    const limpio = v => String(v || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 20);
+    const corto = { ig: "instagram", insta: "instagram", fb: "facebook", tt: "tiktok", wa: "whatsapp" };
+    let c = limpio(q.get("de") || q.get("utm_source"));
+    c = corto[c] || c;
+    if (!c && /^#amigo=/i.test(location.hash)) c = "amigo";
+    if (!c) {
+      let host = "";
+      try { host = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
+      const pistas = [["instagram", /(^|\.)instagram\.com$/, /Instagram/], ["tiktok", /(^|\.)tiktok\.com$/, /TikTok|musical_ly|Bytedance/i],
+        ["facebook", /(^|\.)(facebook\.com|fb\.com|fb\.me)$/, /FBAN|FBAV/], ["google", /(^|\.)google\.[a-z.]+$/, null], ["whatsapp", /(^|\.)(whatsapp\.com|wa\.me)$/, null]];
+      const p = pistas.find(x => x[1].test(host)) || pistas.find(x => x[2] && x[2].test(ua));
+      if (p) c = p[0];
+    }
+    if (["de", "utm_source", "utm_medium", "utm_campaign", "fbclid", "igsh"].some(k => q.has(k))) {   // deja el link limpio para compartir
+      ["de", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "igsh"].forEach(k => q.delete(k));
+      try { history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); } catch (e) {}
+    }
+    if (c) { almacen.set("shoetam_canal", JSON.stringify({ c: c, t: Date.now() })); return c; }
+    try { const g = JSON.parse(almacen.get("shoetam_canal") || "null"); if (g && limpio(g.c) && Date.now() - g.t < 30 * 86400000) return limpio(g.c); } catch (e) {}
+    return "directo";
+  })();
 
   // ── Estadísticas anónimas: un solo resumen por visita, al salir de la página ──
   const est = { p: {}, t: {}, b: {}, q: {} };
@@ -3118,7 +3169,7 @@
     if (!repetido) almacen.set("shoetam_ultimo_pedido_wa", JSON.stringify({ firma: firma, t: Date.now(), codigo: pedido.codigo, id: pedido.id }));
     const cuerpo = JSON.stringify({ accion: "pedidoWhatsapp", codigo: pedido.codigo, id: pedido.id, cliente: idNavegador(), lineas: lineas,
                                     entrega: entregaElegida,   // opcional: cartago | icor | correos
-                                    sesion: cuenta ? cuenta.token : "" });   // D71: el pedido viaja con la cuenta
+                                    sesion: cuenta ? cuenta.token : "", canal: codigoAmigoLink ? "amigo" : canal });   // D71: el pedido viaja con la cuenta
     let mandado = false;
     try { mandado = !!(navigator.sendBeacon && navigator.sendBeacon(API, new Blob([cuerpo], { type: "text/plain;charset=utf-8" }))); } catch (e) {}
     if (!mandado) { try { fetch(API, { method: "POST", body: cuerpo, keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" } }).catch(() => {}); } catch (e) {} }
@@ -3176,7 +3227,8 @@
       const j = await llamarCuenta({ tipo: "mia" });
       if (j.ok && j.cuenta && cuenta) {
         guardarCuenta(cuenta.token, j.cuenta);
-        if ($("modalCuenta").classList.contains("open")) pintarCuenta();
+        const escribiendo = document.activeElement && document.activeElement.closest("#cuentaCuerpo form");   // no borrarle lo que está escribiendo
+        if ($("modalCuenta").classList.contains("open") && !escribiendo) pintarCuenta();
       }
     } catch (e) { /* sin conexión: queda lo guardado */ }
   }
@@ -3349,6 +3401,15 @@
     return `
       <p style="font-size:16px;margin:0 0 10px">¡Hola, <b>${esc(primerNombre(d.nombre))}</b>!</p>
       ${d.estado !== "confirmada" ? `<div class="cta-aviso">Tus descuentos se activan con tu primer pedido por WhatsApp desde el <b>${esc(telLindo(d.telefono))}</b>.</div>` : ""}
+      ${d.puede_resenar ? `<div class="cta-seccion"><h4>¿Qué tal tus tenis?</h4>
+        <form class="cta-form" id="formResena" novalidate>
+          <fieldset class="elegir-estrellas" aria-label="Estrellas">${[5, 4, 3, 2, 1].map(n => `<input type="radio" name="estrellas" id="est${n}" value="${n}"><label for="est${n}" title="${n} de 5"><span aria-hidden="true">★</span><span class="sr">${n} de 5</span></label>`).join("")}</fieldset>
+          <label>Tu opinión<textarea name="texto" rows="3" maxlength="400"></textarea></label>
+          <label>Foto (opcional)<input name="foto" type="file" accept="image/*"></label>
+          <label class="cta-check"><input type="checkbox" name="acepta"><span>Pueden publicarla con mi primer nombre</span></label>
+          <div class="cta-error" role="alert"></div>
+          <button class="btn btn-primary" type="submit">Enviar</button>
+        </form></div>` : ""}
       <div class="cta-seccion"><h4>Tenés para usar</h4><ul class="cta-benef">${items.join("")}</ul>
         <small class="nota-adelanto">Por cada par podés usar <b>hasta ${fmt(b.tope_par || BENEFICIOS_BASE.tope)}</b> entre bienvenida, cumpleaños y créditos. El premio de sellos y el descuento por par extra van aparte.</small></div>
       ${d.codigo_amigo ? `<div class="cta-seccion"><h4>Invitá a tus amigos</h4>
@@ -3375,6 +3436,15 @@
         </form>
       </div>
       <button class="btn btn-ghost" id="btnSalirCuenta" type="button" style="margin-top:14px;width:100%">Salir</button>`;
+  }
+
+  // Achica la foto en el celular del cliente (máx. 80 KB). De paso se le quitan los datos de ubicación.
+  async function fotoResena(archivo) {
+    const img = await createImageBitmap(archivo), e = Math.min(1, 720 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(img.width * e)); c.height = Math.max(1, Math.round(img.height * e));
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    for (const q of [0.8, 0.65, 0.5, 0.35]) { const u = c.toDataURL("image/jpeg", q); if (u.length < 108000) return u; }
+    throw new Error("foto");
   }
 
   // Eventos de la ventana (se repinta entera, por eso van delegados)
@@ -3417,15 +3487,24 @@
         if (!/^\d{4}$/.test(v("pinNuevo"))) return error("La clave nueva debe tener 4 números.");
         datos.pinActual = v("pinActual"); datos.pinNuevo = v("pinNuevo");
       }
+    } else if (f.id === "formResena") {
+      if (!v("estrellas")) return error("Elegí las estrellas.");
+      if (v("texto").length < 5) return error("Contanos qué te parecieron.");
+      if (!f.elements.acepta.checked) return error("Marcá que la podemos publicar.");
+      datos = { accion: "resena", tipo: "resena", estrellas: Number(v("estrellas")), texto: v("texto"), acepta: true };
     } else return;
     const txt = btn.textContent;
     btn.disabled = true; btn.textContent = "Un momento…";
     try {
+      if (f.id === "formResena" && f.elements.foto.files[0]) {
+        datos.foto = await fotoResena(f.elements.foto.files[0]).catch(() => "");
+        if (!datos.foto) return error("Esa foto no se pudo leer. Probá con otra.");
+      }
       const j = await llamarCuenta(datos);
       if (!j.ok) return error(textoClave(j.error) || "No se pudo. Probá de nuevo.");
       guardarCuenta(j.token || (cuenta && cuenta.token), j.cuenta);
       pintarCuenta();
-      toast(datos.tipo === "registrar" ? "¡Listo! Tu cuenta quedó creada." : datos.tipo === "entrar" ? `¡Hola, ${primerNombre(j.cuenta.nombre)}!` : "Guardado");
+      toast(datos.tipo === "registrar" ? "¡Listo! Tu cuenta quedó creada." : datos.tipo === "entrar" ? `¡Hola, ${primerNombre(j.cuenta.nombre)}!` : datos.tipo === "resena" ? "¡Gracias por tu opinión!" : "Guardado");
       if (pedidoTrasCuenta && (datos.tipo === "registrar" || datos.tipo === "entrar")) abrirModal("modalSeguirPedido");
     } catch (err) {
       error("No pudimos conectarnos. Revisá tu internet y probá de nuevo.");
@@ -3491,6 +3570,7 @@
     else if (miTalla && p.tallas.includes(miTalla)) $("mTalla").value = miTalla;
     marcarFaltaTalla(false);
     pintarChipsDetalle();
+    prepararAvisame(p);
     pintarSimilares(p);
     pintarBotonCarrito();
     abrirModal("modal");
@@ -3518,6 +3598,42 @@
     $("mTalla").dispatchEvent(new Event("change"));
     pintarChipsDetalle();
   });
+  // ── "¿No está tu talla? Te avisamos" (D83): llega al ERP → Del catálogo → Tallas que piden ──
+  let avTalla = "";
+  function prepararAvisame(p) {
+    const faltan = (esNino(p.carpeta || p.marca) ? CONFIG.TALLAS_NINO : CONFIG.TALLAS_ADULTO).filter(t => !p.tallas.includes(t));
+    const caja = $("mAvisame");
+    caja.hidden = p.sinPrecio || !p.tallas.length || !faltan.length;
+    caja.open = false;
+    avTalla = faltan.includes(miTalla) ? miTalla : "";
+    $("avTallas").innerHTML = faltan.map(t => `<button type="button" class="talla-chip" data-av="${esc(t)}" aria-pressed="${t === avTalla}">${esc(t)}</button>`).join("");
+    $("avTelCampo").hidden = !!cuenta;
+    $("avNota").textContent = cuenta ? `Te escribimos al ${telLindo(cuenta.datos.telefono)}.` : "Solo usamos tu número para avisarte.";
+    $("formAvisame").querySelector(".cta-error").textContent = "";
+  }
+  $("avTallas").addEventListener("click", e => {
+    const b = e.target.closest("[data-av]");
+    if (!b) return;
+    avTalla = b.dataset.av;
+    $("avTallas").querySelectorAll("[data-av]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  });
+  $("formAvisame").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.currentTarget, p = detalle, btn = f.querySelector("[type=submit]"), errorEl = f.querySelector(".cta-error");
+    errorEl.textContent = "";
+    const tel = cuenta ? cuenta.datos.telefono : f.elements.telefono.value.replace(/[^\d+]/g, "").replace(/^\+?506(?=\d{8}$)/, "");
+    if (!avTalla) { errorEl.textContent = "Elegí tu talla."; return; }
+    if (!/^\d{8}$/.test(tel) && !/^\+\d{8,15}$/.test(tel)) { errorEl.textContent = "Tu número de WhatsApp debe tener 8 dígitos."; return; }
+    btn.disabled = true; btn.textContent = "Un momento…";
+    try {
+      const r = await apiPost({ accion: "avisoTalla", id: p.id, talla: avTalla, telefono: tel, nombre: cuenta ? primerNombre(cuenta.datos.nombre) : "", cliente: idNavegador() });
+      if (!r.ok) { errorEl.textContent = r.error || "No se pudo. Probá de nuevo."; return; }
+      $("mAvisame").open = false;
+      toast(`Listo. Te escribimos cuando haya talla ${avTalla}.`, 4000);
+    } catch (err) { errorEl.textContent = "No pudimos conectarnos. Revisá tu internet."; }
+    finally { btn.disabled = false; btn.textContent = "Avisame"; }
+  });
+
   // "También te puede gustar": misma marca primero, después precio parecido; si eligió su talla, solo los que la tienen
   function pintarSimilares(p) {
     const candidatos = productos.filter(o => o.id !== p.id && (!miTalla || o.tallas.includes(miTalla)));
@@ -4073,6 +4189,29 @@
     actualizarBarraGuardar();
   }
 
+  // Barra de tallas de la tarjeta: dos círculos marcan de la primera a la última talla (los botoncitos de abajo
+  // sirven para huecos, como 40, 41, 43). Usa los mismos números que los botoncitos.
+  function pintarBarraTallas(card, tallas) {
+    const nums = [...card.querySelectorAll(".js-pill")].map(b => b.dataset.t), ult = nums.length - 1;
+    const idx = tallas.map(t => nums.indexOf(String(t))).filter(i => i >= 0);
+    const a = idx.length ? Math.min(...idx) : 0, b = idx.length ? Math.max(...idx) : ult;
+    const desde = card.querySelector(".js-desde"), hasta = card.querySelector(".js-hasta");
+    if (!desde) return;
+    desde.value = a;
+    hasta.value = b;
+    desde.style.zIndex = a >= ult ? 3 : 2;   // si los dos quedan al final, se puede agarrar el de "desde"
+    card.querySelector(".js-relleno").style.cssText = idx.length ? `left:${a / (ult || 1) * 100}%;right:${100 - b / (ult || 1) * 100}%` : "display:none";
+    card.querySelector(".adm-barra").classList.toggle("vacia", !idx.length);
+    const huecos = idx.length && idx.length < b - a + 1;
+    card.querySelector(".js-rango-txt").textContent = !idx.length ? "sin tallas" : a === b ? "solo " + nums[a] : `de ${nums[a]} a ${nums[b]}` + (huecos ? " (con huecos)" : "");
+  }
+  function moverBarraTallas(card, quien) {
+    const nums = [...card.querySelectorAll(".js-pill")].map(b => b.dataset.t);
+    let a = +card.querySelector(".js-desde").value, b = +card.querySelector(".js-hasta").value;
+    if (a > b) { if (quien.matches(".js-desde")) b = a; else a = b; }   // un círculo empuja al otro
+    setCambio(card.dataset.id, "tallas", parsearTallas(nums.slice(a, b + 1)));
+  }
+
   const tarjetaAdmin = id => $("admLista").querySelector(`.adm-card[data-id="${CSS.escape(id)}"]`);
 
   function filtrarAdmin() {
@@ -4143,6 +4282,15 @@
           <label class="adm-lbl" for="t_${id}">Tallas <small>(como dice la foto)</small></label>
           <input id="t_${id}" class="adm-input js-tallas" value="${esc(formatearTallas(val(p, "tallas")))}" placeholder="Ej: 36-40 · 30 al 33 · 40/41/43" autocomplete="off" enterkeyhint="next">
           <div class="adm-tallas-prev"></div>
+          <div class="adm-rango">
+            <div class="adm-rango-lbl">Arrastrá los círculos: <b class="js-rango-txt"></b></div>
+            <div class="rr-barra adm-barra" style="--n:${pills.length}">
+              <div class="rr-riel"><i class="js-relleno"></i></div>
+              <input type="range" class="js-desde" min="0" max="${pills.length - 1}" step="1" aria-label="Talla más pequeña">
+              <input type="range" class="js-hasta" min="0" max="${pills.length - 1}" step="1" aria-label="Talla más grande">
+            </div>
+            <div class="adm-rango-ext" style="--n:${pills.length}"><span>${pills[0]}</span><span>${pills[pills.length - 1]}</span></div>
+          </div>
           <div class="adm-pills">${pills.map(t => `<button type="button" class="adm-pill js-pill" data-t="${t}" aria-pressed="false">${t}</button>`).join("")}</div>
         </div>
         <div class="adm-fila2">
@@ -4224,6 +4372,7 @@
       sug.innerHTML = "";
     }
     card.querySelectorAll(".js-pill").forEach(b => b.setAttribute("aria-pressed", tallas.includes(b.dataset.t)));
+    pintarBarraTallas(card, tallas);
     card.querySelectorAll(".js-estilo").forEach(b => b.setAttribute("aria-pressed", b.dataset.e === estilo));
     card.querySelector(".js-color-sel").value = CONFIG.COLORES.includes(color) ? color : "";
     const etiquetaGuardada = val(p, "insignia") || "", selEt = card.querySelector(".js-insignia"), otraEt = card.querySelector(".js-insignia-otra");
@@ -4297,6 +4446,7 @@
     if (!card) return;
     const id = card.dataset.id;
     if (e.target.matches(".js-tallas")) setCambio(id, "tallas", parsearTallas(e.target.value));
+    else if (e.target.matches(".js-desde, .js-hasta")) moverBarraTallas(card, e.target);
     else if (e.target.matches(".js-color")) setCambio(id, "color", e.target.value.trim());
     else if (e.target.matches(".js-marca")) setCambio(id, "marcaReal", e.target.value.trim());
     else if (e.target.matches(".js-oferta")) setCambio(id, "oferta", textoOferta(parsearOferta(e.target.value)));
