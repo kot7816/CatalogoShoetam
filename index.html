@@ -1106,6 +1106,10 @@
   /* Carrito: el botón de pedir queda fijo abajo, siempre a la vista */
   .cart-pedir{position:sticky;bottom:calc(-28px - env(safe-area-inset-bottom));margin:14px -18px calc(-28px - env(safe-area-inset-bottom));padding:10px 18px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:2.5px solid var(--carbon);z-index:3;display:grid;gap:6px}
   .cart-pedir[hidden]{display:none}
+  .cart-pendiente{opacity:.92}
+  .cart-pendiente .cart-thumb img{filter:grayscale(.6)}
+  .cart-porconf{display:inline-block;width:max-content;background:var(--amarillo);border:1.5px solid var(--carbon);border-radius:6px;padding:1px 6px;font-size:12px;font-weight:700}
+  .cart-pendiente small{color:var(--texto2);font-size:12px;line-height:1.35}
   .cart-pedir-txt{display:flex;justify-content:center;align-items:baseline;gap:4px;font-size:13px;color:var(--texto2)}
   .cart-pedir-txt b{font-size:16px;color:var(--carbon)}
   .cart-pedir .btn-wa{width:100%;min-height:52px;font-size:16px}
@@ -3839,12 +3843,24 @@
 
   function renderCarrito() {
     const items = carrito.map(f => ({ f: f, p: porId[f.id] })).filter(x => x.p && !x.p.sinPrecio);
+    // Pares que se guardaron con precio y en la actualización quedaron "por confirmar": se muestran (y se pueden quitar),
+    // pero no entran al pedido ni al total hasta que tengan precio. Antes se escondían y el carrito no se podía vaciar.
+    const pendientes = carrito.map(f => ({ f: f, p: porId[f.id] })).filter(x => x.p && x.p.sinPrecio);
     pintarAvisosCarrito(items.length > 0);
-    $("carritoVacio").hidden = items.length > 0;
+    $("carritoVacio").hidden = items.length + pendientes.length > 0;
     $("carritoResumen").hidden = !items.length;
     $("carritoPedir").hidden = !items.length;
-    $("btnVaciarCarrito").hidden = !items.length;
-    $("carritoLista").innerHTML = items.map(({ f, p }) => `
+    $("btnVaciarCarrito").hidden = !carrito.length;
+    $("carritoLista").innerHTML = pendientes.map(({ f, p }) => `
+      <div class="cart-item cart-pendiente" data-id="${esc(p.id)}">
+        <div class="cart-thumb">${imgFoto(urlFoto(p, 200, 60), "Tenis " + p.marca + " " + p.codigo, `data-alt="${esc(urlFotoRespaldo(p, 200))}" loading="lazy"`)}</div>
+        <div class="cart-details">
+          <strong>${esc(p.marca)} · ${esc(p.codigo)}</strong>
+          <span class="cart-porconf">Precio por confirmar</span>
+          <small>Estamos actualizando el catálogo: cuando tenga precio lo podés pedir.${f.talla && f.talla !== NO_SE ? " Talla " + esc(f.talla) + "." : ""}</small>
+        </div>
+        <button class="cart-remove js-cart-quitar" aria-label="Quitar del carrito"><svg class="ico" aria-hidden="true"><use href="#i-basura"/></svg></button>
+      </div>`).join("") + items.map(({ f, p }) => `
       <div class="cart-item" data-id="${esc(p.id)}">
         <div class="cart-thumb">${imgFoto(urlFoto(p, 200, 60), "Tenis " + p.marca + " " + p.codigo, `data-alt="${esc(urlFotoRespaldo(p, 200))}" loading="lazy"`)}</div>
         <div class="cart-details">
